@@ -29,6 +29,13 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CARDS_DIR = ROOT / "cards"
+OPERATORS = ["中国移动", "中国联通", "中国电信", "中国广电"]
+OPERATOR_META = {
+    "中国移动": {"class": "yidong", "anchor": "yidong"},
+    "中国联通": {"class": "liantong", "anchor": "liantong"},
+    "中国电信": {"class": "telecom", "anchor": "telecom"},
+    "中国广电": {"class": "guangdian", "anchor": "guangdian"},
+}
 
 
 def esc(value: object) -> str:
@@ -233,6 +240,8 @@ a { color: inherit; }
 }
 .pkg-op.telecom { background: #e8f0ff; color: #2857a4; }
 .pkg-op.guangdian { background: #fff1e2; color: #9c5610; }
+.pkg-op.liantong { background: #ffe8e8; color: #b42318; }
+.pkg-op.yidong { background: #e6f4ff; color: #0b63a8; }
 .pkg-name { margin: 0; font-size: 19px; line-height: 1.35; letter-spacing: -.02em; }
 .pkg-meta { margin: 0; color: var(--muted); font-size: 13.5px; }
 .pkg-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
@@ -510,6 +519,8 @@ def topbar(root: str) -> str:
     <a class="brand" href="{root}index.html"><span class="brand-mark">卡</span><span>流量卡套餐汇总</span></a>
     <nav class="nav-links" aria-label="主导航">
       <a href="{root}index.html">全部套餐</a>
+      <a href="{root}index.html#yidong">中国移动</a>
+      <a href="{root}index.html#liantong">中国联通</a>
       <a href="{root}index.html#telecom">中国电信</a>
       <a href="{root}index.html#guangdian">中国广电</a>
     </nav>
@@ -527,11 +538,11 @@ def footer(generated_at: str) -> str:
 
 
 def operator_class(op: str) -> str:
-    if op == "中国电信":
-        return "telecom"
-    if op == "中国广电":
-        return "guangdian"
-    return ""
+    return OPERATOR_META.get(op, {}).get("class", "")
+
+
+def operator_anchor(op: str) -> str:
+    return OPERATOR_META.get(op, {}).get("anchor", "")
 
 
 def make_card_page(card: dict, all_cards: list[dict], site: dict, generated_at: str) -> str:
@@ -595,7 +606,7 @@ def make_card_page(card: dict, all_cards: list[dict], site: dict, generated_at: 
     content = f"""{topbar('../')}
 <main class="container article">
   <nav class="breadcrumb" aria-label="面包屑">
-    <a href="../index.html">首页</a> / <a href="../index.html#{'telecom' if op == '中国电信' else 'guangdian'}">{esc(op)}</a> / <span>{esc(card['short_name'])}</span>
+    <a href="../index.html">首页</a> / <a href="../index.html#{operator_anchor(op)}">{esc(op)}</a> / <span>{esc(card['short_name'])}</span>
   </nav>
 
   <header class="article-head">
@@ -668,7 +679,7 @@ def make_card_page(card: dict, all_cards: list[dict], site: dict, generated_at: 
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "首页", "item": f"{base}/"},
-                    {"@type": "ListItem", "position": 2, "name": op, "item": f"{base}/#{'telecom' if op == '中国电信' else 'guangdian'}"},
+                    {"@type": "ListItem", "position": 2, "name": op, "item": f"{base}/#{operator_anchor(op)}"},
                     {"@type": "ListItem", "position": 3, "name": card["name"], "item": canonical},
                 ],
             },
@@ -681,12 +692,12 @@ def make_index_page(cards: list[dict], site: dict, generated_at: str) -> str:
     base = site["base_url"].rstrip("/")
     canonical = f"{base}/"
     op_counts = Counter(c["operator"] for c in cards)
-    operators = ["中国电信", "中国广电"]
+    operators = OPERATORS
 
     sections_html = []
     for op in operators:
         op_cards = [c for c in cards if c["operator"] == op]
-        op_id = "telecom" if op == "中国电信" else "guangdian"
+        op_id = operator_anchor(op)
         cards_html = []
         for c in op_cards:
             search_blob = " ".join([
@@ -738,6 +749,8 @@ def make_index_page(cards: list[dict], site: dict, generated_at: str) -> str:
     <input id="search" class="search-input" type="search" placeholder="搜套餐名、省份、月租或流量，例如：广东、19元、192G" aria-label="搜索套餐">
     <div class="filter-group" role="group" aria-label="按运营商筛选">
       <button class="filter-btn active" type="button" data-filter="all">全部</button>
+      <button class="filter-btn" type="button" data-filter="中国移动">中国移动</button>
+      <button class="filter-btn" type="button" data-filter="中国联通">中国联通</button>
       <button class="filter-btn" type="button" data-filter="中国电信">中国电信</button>
       <button class="filter-btn" type="button" data-filter="中国广电">中国广电</button>
     </div>
@@ -755,7 +768,7 @@ def make_index_page(cards: list[dict], site: dict, generated_at: str) -> str:
 <script>{INDEX_JS}</script>"""
 
     home_faq = [
-        ("这个站点收录什么内容？", "收录中国电信、中国广电公开在售流量卡套餐的月租、流量、通话、首充、合约和发货地区，整理成可搜索的文字页面。"),
+        ("这个站点收录什么内容？", "收录中国移动、中国联通、中国电信、中国广电公开在售流量卡套餐的月租、流量、通话、首充、合约和发货地区，并收录成都联通融合宽带，整理成可搜索的文字页面。"),
         ("页面信息多久更新一次？", f"站点每天由 GitHub Actions 自动重新生成，当前数据更新日期为 {site['updated_at']}；新增或调整套餐时更新 data/cards.json。"),
         ("套餐资费和发货地区以哪里为准？", "以运营商官方说明和下单页实时校验为准，本站仅提供信息参考，不提供办理和交易服务。"),
     ]
@@ -812,7 +825,7 @@ def make_index_page(cards: list[dict], site: dict, generated_at: str) -> str:
             },
         ],
     }
-    return page_shell(f"{site['title']}｜电信卡、广电卡月租、流量和发货地区整理", description, canonical, content, jsonld)
+    return page_shell(f"{site['title']}｜移动、联通、电信、广电套餐月租、流量和发货地区整理", description, canonical, content, jsonld)
 
 
 def make_robots(base: str) -> str:
@@ -864,7 +877,7 @@ def make_llms_txt(cards: list[dict], site: dict, generated_at: str) -> str:
         f"- [robots.txt]({base}/robots.txt)",
         "",
     ]
-    for op in ["中国电信", "中国广电"]:
+    for op in OPERATORS:
         op_cards = [c for c in cards if c["operator"] == op]
         lines.extend([f"## {op}（{len(op_cards)}款）", ""])
         for c in op_cards:
@@ -887,6 +900,8 @@ def main() -> None:
     raw_by_source = {
         "telecom": load_json(DATA / "raw" / "telecom.json"),
         "guangdian": load_json(DATA / "raw" / "guangdian.json"),
+        "liantong": load_json(DATA / "raw" / "liantong.json"),
+        "yidong": load_json(DATA / "raw" / "yidong.json"),
     }
     for c in cards:
         raw_list = raw_by_source.get(c.get("source", ""), [])
