@@ -27,7 +27,13 @@ jobs:
           python-version: "3.12"
 
       - name: Crawl shop packages
+        id: crawl
+        continue-on-error: true
         run: python3 scripts/crawl.py
+
+      - name: Note crawl status
+        if: steps.crawl.outcome != 'success'
+        run: echo "::warning::抓取步骤失败（通常是 GitHub 海外运行环境无法连接店铺接口）；本次沿用已有数据重新生成页面。"
 
       - name: Generate static pages
         run: python3 scripts/generate.py
