@@ -8,17 +8,23 @@
 - 抓取脚本：`scripts/crawl.py`
 - 生成脚本：`scripts/generate.py`
 - 抓取报告：`data/crawl_report.json`
-- 自动任务：`.github/workflows/daily.yml` 每天北京时间 08:30 抓取并重新生成提交
+- 本地抓取任务：`scripts/local_sync.sh`（国内网络环境定时执行，抓取后同步到本仓库）
+- GitHub 自动任务：`.github/workflows/daily.yml` 每天北京时间 08:30 只从仓库现有数据重新生成页面
 
-> 注意：店铺接口在国内网络可正常访问；GitHub Actions 的海外运行环境可能连接超时。此时工作流会给出 warning 并沿用现有数据重建页面，不会中断站点发布。若需要当天最新抓取结果，请在国内网络环境手动执行 `python3 scripts/crawl.py && python3 scripts/generate.py` 后提交。
+> 抓取不在 GitHub 海外机器上跑：店铺接口在国内网络可访问，海外会超时。`scripts/local_sync.sh` 负责 `crawl.py + generate.py + git push`，GitHub Actions 只做从仓库数据重建的兜底。
 
 ## 更新套餐
 
-自动抓取（国内网络环境）：
+自动抓取（国内网络环境，可手动执行）：
 
 ```bash
-python3 scripts/crawl.py
-python3 scripts/generate.py
+./scripts/local_sync.sh
+```
+
+定时任务示例（每天北京时间 07:30 抓取并推送，早于 GitHub 08:30 重建）：
+
+```cron
+30 7 * * * /home/user/Doubao/chats/14367790823426/card-summary/scripts/local_sync.sh
 ```
 
 脚本会按原商品详情页更新原始详情文本、详情链接和状态；为保留人工核实过的优惠口径，抓取脚本不会用店铺列表里的 `current_monthly` 等字段覆盖已整理的月租、流量拆分和发货说明。

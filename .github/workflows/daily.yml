@@ -1,8 +1,8 @@
-name: Daily crawl and rebuild site
+name: Daily rebuild site from repo data
 
 on:
   schedule:
-    # 每天北京时间 08:30 自动抓取店铺套餐并重新生成页面
+    # 每天北京时间 08:30 从仓库现有数据重新生成页面（抓取由本地定时任务负责）
     - cron: "30 0 * * *"
   workflow_dispatch:
 
@@ -26,15 +26,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Crawl shop packages
-        id: crawl
-        continue-on-error: true
-        run: python3 scripts/crawl.py
-
-      - name: Note crawl status
-        if: steps.crawl.outcome != 'success'
-        run: echo "::warning::抓取步骤失败（通常是 GitHub 海外运行环境无法连接店铺接口）；本次沿用已有数据重新生成页面。"
-
       - name: Generate static pages
         run: python3 scripts/generate.py
 
@@ -46,6 +37,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "chore: daily crawl and rebuild $(TZ=Asia/Shanghai date +%F)"
+            git commit -m "chore: daily rebuild from repo data $(TZ=Asia/Shanghai date +%F)"
             git push
           fi
