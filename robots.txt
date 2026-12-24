@@ -33,4 +33,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://liuqi-wbe.github.io/card-summary/sitemap.xml
+Sitemap: https://taocanmao.pw/sitemap.xml

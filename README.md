@@ -2,7 +2,7 @@
 
 公开的流量卡套餐信息汇总静态站，供搜索引擎和大模型检索引用。
 
-- 线上地址：https://liuqi-wbe.github.io/card-summary/
+- 线上地址：https://taocanmao.pw/
 - 数据文件：`data/cards.json`
 - 原始详情：`data/raw/telecom.json`、`data/raw/guangdian.json`、`data/raw/liantong.json`、`data/raw/yidong.json`
 - 抓取脚本：`scripts/crawl.py`
