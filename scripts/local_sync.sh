@@ -14,6 +14,7 @@ LOCK_FILE="/tmp/card-summary-local-sync.lock"
 export HOME="${HOME:-/home/user}"
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 export LANG="C.UTF-8"
+export TZ="Asia/Shanghai"
 export GIT_TERMINAL_PROMPT="0"
 
 mkdir -p "$LOG_DIR"
