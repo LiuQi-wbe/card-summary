@@ -312,6 +312,33 @@ a { color: inherit; }
 }
 .claim-box.missing .claim-link { color: var(--accent-dark); }
 .claim-box.missing .claim-note { color: var(--muted); }
+.sticky-claim {
+  position: fixed;
+  z-index: 50;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 13px 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0d8f6c, #08684f);
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 14px 32px rgba(13, 143, 108, .38);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.sticky-claim:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px rgba(13, 143, 108, .45);
+}
+.sticky-claim-text { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+.sticky-claim-arrow { font-size: 12px; color: rgba(255, 255, 255, .86); }
+.sticky-claim.missing {
+  background: linear-gradient(135deg, #c97b12, #a55c06);
+  box-shadow: 0 14px 32px rgba(165, 92, 6, .30);
+}
 .empty-state {
   display: none;
   margin: 26px 0;
@@ -417,7 +444,7 @@ a { color: inherit; }
   font-size: 13px;
   background: rgba(255, 255, 255, .65);
 }
-footer { padding: 22px 0 36px; color: var(--muted); font-size: 13px; }
+footer { padding: 22px 0 42px; color: var(--muted); font-size: 13px; }
 .footer-inner { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
 @media (max-width: 820px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -434,6 +461,20 @@ footer { padding: 22px 0 36px; color: var(--muted); font-size: 13px; }
   .related-grid { grid-template-columns: 1fr; }
   .panel { padding: 18px; }
   .pkg-card { min-height: 0; }
+  .article { padding-bottom: 104px; }
+  footer { padding-bottom: 104px; }
+  .sticky-claim {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 16px;
+  }
+  .sticky-claim-text { font-size: 14.5px; }
 }
 """
 
@@ -636,6 +677,22 @@ def make_card_page(card: dict, all_cards: list[dict], site: dict, generated_at: 
     else:
         claim_html = ""
 
+    sticky_html = ""
+    if detail_url:
+        sticky_html = (
+            f'<a class="sticky-claim" href="{esc(detail_url)}" target="_blank" '
+            'rel="nofollow noopener noreferrer" aria-label="领取，请你点下方链接">'
+            '<span class="sticky-claim-text">领取，请你点下方链接</span>'
+            '<span class="sticky-claim-arrow">点击前往原详情页 →</span></a>'
+        )
+    elif store_url:
+        sticky_html = (
+            f'<a class="sticky-claim missing" href="{esc(store_url)}" target="_blank" '
+            'rel="nofollow noopener noreferrer" aria-label="打开店铺首页查看领取">'
+            '<span class="sticky-claim-text">打开店铺首页看看</span>'
+            '<span class="sticky-claim-arrow">原详情页暂未匹配 →</span></a>'
+        )
+
     raw_section = ""
     if card.get("detail_status", "ok") == "ok":
         raw = card.get("_raw_detail", "")
@@ -725,6 +782,7 @@ def make_card_page(card: dict, all_cards: list[dict], site: dict, generated_at: 
   <div class="disclaimer">
     <strong>数据说明：</strong>本站只整理公开套餐信息，不直接提供办卡、充值或交易服务。点击“领取”会跳转到原商品详情页，资费、优惠期、合约、首充、发货地区及交易售后以原页面和运营商说明为准。采集时间：{esc(site['updated_at'])}。
   </div>
+  {sticky_html}
 </main>
 {footer(generated_at)}"""
 

@@ -271,6 +271,33 @@ a { color: inherit; }
 }
 .claim-box.missing .claim-link { color: var(--accent-dark); }
 .claim-box.missing .claim-note { color: var(--muted); }
+.sticky-claim {
+  position: fixed;
+  z-index: 50;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 13px 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0d8f6c, #08684f);
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 14px 32px rgba(13, 143, 108, .38);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.sticky-claim:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px rgba(13, 143, 108, .45);
+}
+.sticky-claim-text { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+.sticky-claim-arrow { font-size: 12px; color: rgba(255, 255, 255, .86); }
+.sticky-claim.missing {
+  background: linear-gradient(135deg, #c97b12, #a55c06);
+  box-shadow: 0 14px 32px rgba(165, 92, 6, .30);
+}
 .empty-state {
   display: none;
   margin: 26px 0;
@@ -376,7 +403,7 @@ a { color: inherit; }
   font-size: 13px;
   background: rgba(255, 255, 255, .65);
 }
-footer { padding: 22px 0 36px; color: var(--muted); font-size: 13px; }
+footer { padding: 22px 0 42px; color: var(--muted); font-size: 13px; }
 .footer-inner { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
 @media (max-width: 820px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -393,6 +420,20 @@ footer { padding: 22px 0 36px; color: var(--muted); font-size: 13px; }
   .related-grid { grid-template-columns: 1fr; }
   .panel { padding: 18px; }
   .pkg-card { min-height: 0; }
+  .article { padding-bottom: 104px; }
+  footer { padding-bottom: 104px; }
+  .sticky-claim {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 16px;
+  }
+  .sticky-claim-text { font-size: 14.5px; }
 }
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"移动新福卡 39元 200G+500分钟套餐详情","description":"移动新福卡 39元 200G+500分钟：39元/月（第2-7个月；之后恢复59元/月），150G全国通用+50G定向（合计200G），只发福建。福建专属，200G（150G通用+50G定向）+500分钟，前6个月39元。含首充、合约、年龄限制、常见问题和原商品详情页领取链接，信息整理自公开套餐详情。","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://liuqi-wbe.github.io/card-summary/cards/yidong-xinfuka-39-200g.html"},"author":{"@type":"Organization","name":"流量卡套餐汇总"},"publisher":{"@type":"Organization","name":"流量卡套餐汇总"},"about":{"@type":"Thing","name":"移动新福卡 39元 200G+500分钟"},"keywords":"中国移动、新福卡、福建、流量卡、套餐详情"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"新福卡一个月多少钱？","acceptedAnswer":{"@type":"Answer","text":"移动新福卡 39元 200G+500分钟 的月租为 39元/月（第2-7个月；之后恢复59元/月）。"}},{"@type":"Question","name":"新福卡的流量和通话是多少？","acceptedAnswer":{"@type":"Answer","text":"流量：150G全国通用+50G定向（合计200G）；通话：500分钟；套外0.1元/分钟。"}},{"@type":"Question","name":"新福卡发哪些地区？","acceptedAnswer":{"@type":"Answer","text":"发货地区：只发福建。实际发货范围以下单页校验为准。"}},{"@type":"Question","name":"新福卡的首充、合约和年龄要求是什么？","acceptedAnswer":{"@type":"Answer","text":"首充要求：激活后快递员处首充200元；合约期：7个月；年龄要求：18-60岁。"}},{"@type":"Question","name":"办理新福卡前要注意什么？","acceptedAnswer":{"@type":"Answer","text":"原套餐59元含30G通用+50G定向+100分钟；激活后快递员处首充200元。 首月按原套餐按天折算；首充后次月起每月月底到账20元话费（仅抵话费，有效期6个月），第2-7个月39元/月。 激活首充后叠加120G全国通用+400分钟，有效期36个月，到期按运营商政策续；第2-7个月共150G通用+50G定向+500分钟，之后恢复59元/月。 年龄18-60岁，合约期7个月，归属地随机，上门激活，工作人员上门；仅发福建。"}},{"@type":"Question","name":"新福卡在哪里领取？","acceptedAnswer":{"@type":"Answer","text":"打开原商品详情页领取：https://ec.haomifi.com/#/pages/goods/details?goods_id=75451553&share_id=1136424 。实际资费、发货范围、合约和交易以原页面为准。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://liuqi-wbe.github.io/card-summary/"},{"@type":"ListItem","position":2,"name":"中国移动","item":"https://liuqi-wbe.github.io/card-summary/#yidong"},{"@type":"ListItem","position":3,"name":"移动新福卡 39元 200G+500分钟","item":"https://liuqi-wbe.github.io/card-summary/cards/yidong-xinfuka-39-200g.html"}]}]}</script>
@@ -506,6 +547,7 @@ footer { padding: 22px 0 36px; color: var(--muted); font-size: 13px; }
   <div class="disclaimer">
     <strong>数据说明：</strong>本站只整理公开套餐信息，不直接提供办卡、充值或交易服务。点击“领取”会跳转到原商品详情页，资费、优惠期、合约、首充、发货地区及交易售后以原页面和运营商说明为准。采集时间：2026-12-25。
   </div>
+  <a class="sticky-claim" href="https://ec.haomifi.com/#/pages/goods/details?goods_id=75451553&amp;share_id=1136424" target="_blank" rel="nofollow noopener noreferrer" aria-label="领取，请你点下方链接"><span class="sticky-claim-text">领取，请你点下方链接</span><span class="sticky-claim-arrow">点击前往原详情页 →</span></a>
 </main>
 <footer>
   <div class="container footer-inner">
