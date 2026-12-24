@@ -1,8 +1,8 @@
-name: Daily rebuild site
+name: Daily crawl and rebuild site
 
 on:
   schedule:
-    # 每天北京时间 08:30 自动重新生成页面
+    # 每天北京时间 08:30 自动抓取店铺套餐并重新生成页面
     - cron: "30 0 * * *"
   workflow_dispatch:
 
@@ -16,6 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,6 +25,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Crawl shop packages
+        run: python3 scripts/crawl.py
 
       - name: Generate static pages
         run: python3 scripts/generate.py
@@ -36,6 +40,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "chore: daily rebuild $(TZ=Asia/Shanghai date +%F)"
+            git commit -m "chore: daily crawl and rebuild $(TZ=Asia/Shanghai date +%F)"
             git push
           fi
