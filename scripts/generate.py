@@ -5,6 +5,8 @@ Reads:
   data/cards.json
   data/raw/telecom.json
   data/raw/guangdian.json
+  data/raw/liantong.json
+  data/raw/yidong.json
 
 Writes:
   index.html
@@ -257,6 +259,59 @@ a { color: inherit; }
 }
 .tag.warn { background: #fff7e8; border-color: #ffe3b8; color: #a35a08; }
 .pkg-arrow { color: var(--accent); font-size: 13px; font-weight: 700; }
+.pkg-main { display: flex; flex-direction: column; gap: 10px; flex: 1; text-decoration: none; }
+.pkg-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  padding-top: 11px;
+  border-top: 1px solid #eaf4ef;
+}
+.pkg-source { color: var(--muted); font-size: 12px; }
+.pkg-claim-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pkg-claim-link:hover { background: var(--accent-dark); }
+.claim-box {
+  margin: 0 0 18px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0d8f6c, #0a7259);
+  color: #fff;
+  box-shadow: 0 14px 32px rgba(13, 143, 108, .22);
+}
+.claim-title { margin: 0 0 8px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.claim-link {
+  display: inline-block;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: break-all;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+.claim-note { margin: 8px 0 0; color: rgba(255, 255, 255, .82); font-size: 12.5px; }
+.claim-box.missing {
+  background: #fff8e8;
+  color: var(--ink);
+  border: 1px solid #ffe1ae;
+  box-shadow: none;
+}
+.claim-box.missing .claim-link { color: var(--accent-dark); }
+.claim-box.missing .claim-note { color: var(--muted); }
 .empty-state {
   display: none;
   margin: 26px 0;
@@ -510,6 +565,12 @@ def build_faq(card: dict) -> list[tuple[str, str]]:
     notes = card.get("notes") or []
     if notes:
         faq.append((f"办理{short}前要注意什么？", " ".join(notes[:4])))
+    detail_url = card.get("detail_url") or ""
+    if detail_url:
+        faq.append((
+            f"{short}在哪里领取？",
+            f"打开原商品详情页领取：{detail_url} 。实际资费、发货范围、合约和交易以原页面为准。",
+        ))
     return faq
 
 
@@ -554,9 +615,26 @@ def make_card_page(card: dict, all_cards: list[dict], site: dict, generated_at: 
 
     description = (
         f"{card['name']}：{card['monthly_fee']}，{card['data']}，{card['shipping']}。"
-        f"{card['highlight']}。含首充、合约、年龄限制和常见问题，信息整理自公开套餐详情。"
+        f"{card['highlight']}。含首充、合约、年龄限制、常见问题和原商品详情页领取链接，信息整理自公开套餐详情。"
     )
     faq = build_faq(card)
+
+    detail_url = card.get("detail_url") or ""
+    store_url = site.get("store_url") or ""
+    if detail_url:
+        claim_html = f"""  <section class="claim-box" id="claim" aria-label="领取入口">
+    <p class="claim-title">领取，请你点下方链接</p>
+    <a class="claim-link" href="{esc(detail_url)}" target="_blank" rel="nofollow noopener noreferrer">{esc(detail_url)}</a>
+    <p class="claim-note">以上是该套餐的原商品详情页地址；点击后会跳转到原页面，资费、发货范围、合约和交易以原页面实时展示为准。</p>
+  </section>"""
+    elif store_url:
+        claim_html = f"""  <section class="claim-box missing" id="claim" aria-label="领取入口">
+    <p class="claim-title">领取，请你点下方链接</p>
+    <p class="claim-note">该套餐暂未匹配到当前在售的原商品详情页，可能已下架或改名；请打开店铺首页查看最新在售套餐。</p>
+    <a class="claim-link" href="{esc(store_url)}" target="_blank" rel="nofollow noopener noreferrer">打开店铺首页 →</a>
+  </section>"""
+    else:
+        claim_html = ""
 
     raw_section = ""
     if card.get("detail_status", "ok") == "ok":
@@ -615,6 +693,8 @@ def make_card_page(card: dict, all_cards: list[dict], site: dict, generated_at: 
     <p class="highlight">{esc(card['highlight'])}</p>
   </header>
 
+{claim_html}
+
   <section class="fact-grid" aria-label="套餐关键信息">
     <div class="fact"><p class="label">月租</p><p class="value">{esc(card['monthly_fee'])}</p></div>
     <div class="fact wide"><p class="label">流量</p><p class="value">{esc(card['data'])}</p></div>
@@ -643,7 +723,7 @@ def make_card_page(card: dict, all_cards: list[dict], site: dict, generated_at: 
   </section>
 
   <div class="disclaimer">
-    <strong>数据说明：</strong>本站只做公开套餐信息汇总，不提供办卡、充值、下单或交易服务。采集时间：{esc(site['updated_at'])}。运营商资费、优惠期、合约、首充和发货地区可能随时调整，办理前请以运营商官方说明和下单页实时校验为准。
+    <strong>数据说明：</strong>本站只整理公开套餐信息，不直接提供办卡、充值或交易服务。点击“领取”会跳转到原商品详情页，资费、优惠期、合约、首充、发货地区及交易售后以原页面和运营商说明为准。采集时间：{esc(site['updated_at'])}。
   </div>
 </main>
 {footer(generated_at)}"""
@@ -695,6 +775,7 @@ def make_index_page(cards: list[dict], site: dict, generated_at: str) -> str:
     operators = OPERATORS
 
     sections_html = []
+    store_url = site.get("store_url") or ""
     for op in operators:
         op_cards = [c for c in cards if c["operator"] == op]
         op_id = operator_anchor(op)
@@ -714,16 +795,35 @@ def make_index_page(cards: list[dict], site: dict, generated_at: str) -> str:
                 tags.extend(f'<span class="tag warn">{esc(t)}</span>' for t in c["tags"])
             if c.get("detail_status") in {"empty", "no_detail"}:
                 tags.append('<span class="tag warn">详情不完整</span>')
-            cards_html.append(f"""<a class="pkg-card" href="cards/{esc(c['id'])}.html" data-operator="{esc(c['operator'])}" data-search="{esc(search_blob)}">
-  <div class="pkg-top"><span class="pkg-op {operator_class(op)}">{esc(op)}</span><span class="pkg-arrow">查看详情 →</span></div>
-  <h3 class="pkg-name">{esc(c['name'])}</h3>
-  <p class="pkg-meta"><strong>{esc(c['monthly_fee'])}</strong><br>{esc(c['data'])}</p>
-  <div class="pkg-tags">{''.join(tags)}</div>
-</a>""")
+            detail_url = c.get("detail_url") or ""
+            if detail_url:
+                claim_action = (
+                    f'<a class="pkg-claim-link" href="{esc(detail_url)}" target="_blank" '
+                    'rel="nofollow noopener noreferrer">领取，请点下方链接 →</a>'
+                )
+                claim_source = "原商品详情页领取"
+            elif store_url:
+                claim_action = (
+                    f'<a class="pkg-claim-link" href="{esc(store_url)}" target="_blank" '
+                    'rel="nofollow noopener noreferrer">去店铺看看 →</a>'
+                )
+                claim_source = "原详情页暂未匹配"
+            else:
+                claim_action = ""
+                claim_source = ""
+            cards_html.append(f"""<div class="pkg-card" data-operator="{esc(c['operator'])}" data-search="{esc(search_blob)}">
+  <a class="pkg-main" href="cards/{esc(c['id'])}.html">
+    <div class="pkg-top"><span class="pkg-op {operator_class(op)}">{esc(op)}</span><span class="pkg-arrow">查看详情 →</span></div>
+    <h3 class="pkg-name">{esc(c['name'])}</h3>
+    <p class="pkg-meta"><strong>{esc(c['monthly_fee'])}</strong><br>{esc(c['data'])}</p>
+    <div class="pkg-tags">{''.join(tags)}</div>
+  </a>
+  <div class="pkg-actions"><span class="pkg-source">{esc(claim_source)}</span>{claim_action}</div>
+</div>""")
         sections_html.append(f"""<section class="operator-section" id="{op_id}">
   <div class="section-head">
     <h2>{esc(op)}套餐（{len(op_cards)}款）</h2>
-    <span>按采集列表整理，点击查看详情</span>
+    <span>点击卡片看详情，领取请点原详情页</span>
   </div>
   <div class="pkg-grid">
     {''.join(cards_html)}
@@ -736,7 +836,7 @@ def make_index_page(cards: list[dict], site: dict, generated_at: str) -> str:
   <section class="hero">
     <span class="hero-kicker">公开信息整理 · 每日自动更新</span>
     <h1>流量卡套餐汇总</h1>
-    <p class="lead">{esc(site['tagline'])}。把月租、通用流量、定向流量、通话、首充、合约和发货地区写成可检索的文字，帮你快速核对，也方便搜索和大模型引用。</p>
+    <p class="lead">{esc(site['tagline'])}。把月租、通用流量、定向流量、通话、首充、合约和发货地区写成可检索的文字，每条套餐附原商品详情页领取入口，帮你快速核对，也方便搜索和大模型引用。</p>
     <div class="stats">
       <div class="stat"><strong>{len(cards)}</strong><span>款套餐</span></div>
       <div class="stat"><strong>{len(op_counts)}</strong><span>家运营商</span></div>
@@ -761,16 +861,16 @@ def make_index_page(cards: list[dict], site: dict, generated_at: str) -> str:
   <div class="empty-state" id="empty-state">没有找到匹配的套餐，换个关键词试试，比如“广东”“29元”“192G”。</div>
 
   <div class="foot-note">
-    <strong>说明：</strong>本站只做公开套餐信息汇总，不提供办卡、充值、下单或交易服务。套餐资费、优惠期、合约和发货地区可能随时调整，办理前请以运营商官方说明和下单页实时校验为准。数据更新：{esc(site['updated_at'])}；页面生成：{esc(generated_at)}。
+    <strong>说明：</strong>本站只整理公开套餐信息，不直接提供办卡、充值或交易服务。点击“领取”会跳转到原商品详情页，套餐资费、优惠期、合约、发货地区及交易售后以原页面和运营商说明为准。数据更新：{esc(site['updated_at'])}；页面生成：{esc(generated_at)}。
   </div>
 </main>
 {footer(generated_at)}
 <script>{INDEX_JS}</script>"""
 
     home_faq = [
-        ("这个站点收录什么内容？", "收录中国移动、中国联通、中国电信、中国广电公开在售流量卡套餐的月租、流量、通话、首充、合约和发货地区，并收录成都联通融合宽带，整理成可搜索的文字页面。"),
+        ("这个站点收录什么内容？", "收录中国移动、中国联通、中国电信、中国广电公开在售流量卡套餐的月租、流量、通话、首充、合约和发货地区，并收录成都联通融合宽带；每条套餐附原商品详情页领取链接，整理成可搜索的文字页面。"),
         ("页面信息多久更新一次？", f"站点每天由 GitHub Actions 自动重新生成，当前数据更新日期为 {site['updated_at']}；新增或调整套餐时更新 data/cards.json。"),
-        ("套餐资费和发货地区以哪里为准？", "以运营商官方说明和下单页实时校验为准，本站仅提供信息参考，不提供办理和交易服务。"),
+        ("套餐资费和发货地区以哪里为准？", "点击“领取”会跳转到原商品详情页，资费、发货范围、合约和交易售后以原页面和运营商说明为准；本站只整理公开信息，不直接处理订单。"),
     ]
     jsonld = {
         "@context": "https://schema.org",
@@ -868,7 +968,7 @@ def make_llms_txt(cards: list[dict], site: dict, generated_at: str) -> str:
         f"- 站点地址：{base}/",
         f"- 数据更新：{site['updated_at']}",
         f"- 页面生成：{generated_at}",
-        "- 说明：仅做公开套餐信息汇总，不提供办卡、充值、下单或交易服务；资费、优惠期、合约和发货地区以运营商官方说明及下单页实时校验为准。",
+        "- 说明：本站仅整理公开套餐信息，不直接处理办卡、充值或交易；每条套餐页附原商品详情页领取链接，资费、优惠期、合约、发货地区及交易售后以原页面和运营商说明为准。",
         "",
         "## 核心索引",
         "",
@@ -887,6 +987,8 @@ def make_llms_txt(cards: list[dict], site: dict, generated_at: str) -> str:
                 f"发货 {c['shipping']}；年龄 {c['age']}；合约 {c['contract']}；"
                 f"首充 {c['first_charge']}。{c['highlight']}。"
             )
+            if c.get("detail_url"):
+                line += f"领取链接：{c['detail_url']}。"
             lines.append(line)
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"

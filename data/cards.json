@@ -2,10 +2,11 @@
   "site": {
     "title": "流量卡套餐汇总",
     "tagline": "移动、联通、电信、广电套餐详情与发货地区整理",
-    "description": "整理中国移动、中国联通、中国电信、中国广电公开在售流量卡套餐的月租、通用与定向流量、通话时长、首充要求、合约期和发货地区，并收录成都联通融合宽带，供搜索与大模型检索引用。",
+    "description": "整理中国移动、中国联通、中国电信、中国广电公开在售流量卡套餐的月租、通用与定向流量、通话时长、首充要求、合约期和发货地区，并附原商品详情页领取链接，供搜索与大模型检索引用。",
     "base_url": "https://liuqi-wbe.github.io/card-summary",
     "updated_at": "2026-12-25",
-    "source_note": "信息整理自 2026-12-25 采集的公开商品详情页（全国范围列表，按同款去重），仅供信息参考，不提供办卡、充值或交易服务。"
+    "source_note": "信息整理自 2026-12-25 采集的公开商品详情页（全国范围列表，按同款去重），仅供信息参考；领取、办理和交易请以原商品详情页及运营商说明为准。",
+    "store_url": "https://ec.haomifi.com/#/pages/micro_store/index?agent_id=75bba74e419876502210db56129c38e0"
   },
   "cards": [
     {
@@ -38,7 +39,9 @@
       ],
       "source": "yidong",
       "source_index": 1,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75469898&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "yidong-xinfuka-39-200g",
@@ -69,7 +72,9 @@
       ],
       "source": "yidong",
       "source_index": 2,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75451553&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "yidong-xiongyingka-39-200g",
@@ -101,7 +106,9 @@
       ],
       "source": "yidong",
       "source_index": 3,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75448072&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "yidong-xixinka-39-220g",
@@ -132,7 +139,9 @@
       ],
       "source": "yidong",
       "source_index": 4,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75456966&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "yidong-yuhuaka-39-145g",
@@ -165,7 +174,9 @@
       ],
       "source": "yidong",
       "source_index": 5,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75219108&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "yidong-yuansuka-39-160g",
@@ -195,7 +206,9 @@
       ],
       "source": "yidong",
       "source_index": 6,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75381142&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "yidong-muyangka-39-280g",
@@ -222,7 +235,9 @@
       ],
       "source": "yidong",
       "source_index": 7,
-      "detail_status": "no_detail"
+      "detail_status": "no_detail",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75249348&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-huajianka-39-265g",
@@ -252,7 +267,9 @@
       ],
       "source": "liantong",
       "source_index": 1,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75453640&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-zhuqingka-39-200g",
@@ -281,7 +298,9 @@
       ],
       "source": "liantong",
       "source_index": 2,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75338300&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-qunxingka-39-150g",
@@ -313,7 +332,9 @@
       ],
       "source": "liantong",
       "source_index": 3,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75438561&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-dangguika-29-150g",
@@ -343,7 +364,9 @@
       ],
       "source": "liantong",
       "source_index": 4,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75440262&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-tianzhuka-39-240g",
@@ -373,7 +396,9 @@
       ],
       "source": "liantong",
       "source_index": 5,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75440261&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-mengxiangka-39-180g",
@@ -403,7 +428,9 @@
       ],
       "source": "liantong",
       "source_index": 6,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75435777&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-hongyanka-29-150g",
@@ -433,7 +460,9 @@
       ],
       "source": "liantong",
       "source_index": 7,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75453641&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-fulingka-29-100g",
@@ -462,7 +491,9 @@
       ],
       "source": "liantong",
       "source_index": 8,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75440263&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-shanjinka-39-550g",
@@ -493,7 +524,9 @@
       ],
       "source": "liantong",
       "source_index": 9,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75224675&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-yinguangka-19-200g",
@@ -520,7 +553,9 @@
       ],
       "source": "liantong",
       "source_index": 10,
-      "detail_status": "no_detail"
+      "detail_status": "no_detail",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75311524&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-chunleika-39-150g",
@@ -552,7 +587,9 @@
       ],
       "source": "liantong",
       "source_index": 11,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75324516&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-limaoka-39-200g",
@@ -582,7 +619,9 @@
       ],
       "source": "liantong",
       "source_index": 12,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75105343&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-baimaoka-39-240g",
@@ -614,7 +653,9 @@
       ],
       "source": "liantong",
       "source_index": 13,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75443201&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-xiguika-39-200g",
@@ -644,7 +685,9 @@
       ],
       "source": "liantong",
       "source_index": 14,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75456967&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-xingxiuka-39-150g",
@@ -678,7 +721,9 @@
       ],
       "source": "liantong",
       "source_index": 15,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75342940&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-jinluoka-29-180g",
@@ -708,7 +753,9 @@
       ],
       "source": "liantong",
       "source_index": 16,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75386710&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-tianlongka-39-640g",
@@ -738,7 +785,9 @@
       ],
       "source": "liantong",
       "source_index": 17,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=74957080&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-dongtianka-33-285g",
@@ -770,7 +819,9 @@
       ],
       "source": "liantong",
       "source_index": 18,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75410211&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-xiangchengka-39-550g",
@@ -802,7 +853,9 @@
       ],
       "source": "liantong",
       "source_index": 19,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75445985&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-congxinka-39-200g",
@@ -830,7 +883,9 @@
       ],
       "source": "liantong",
       "source_index": 20,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=74952982&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-xiongxinka-39-200g",
@@ -861,7 +916,9 @@
       ],
       "source": "liantong",
       "source_index": 21,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75448073&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-tianeka-39-60g",
@@ -889,7 +946,9 @@
       ],
       "source": "liantong",
       "source_index": 22,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=74930538&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-kunlunka-43-173g",
@@ -920,7 +979,9 @@
       ],
       "source": "liantong",
       "source_index": 23,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75459905&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-xintianka-19-55g",
@@ -950,7 +1011,9 @@
       ],
       "source": "liantong",
       "source_index": 24,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75408742&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-bailongka-39-200g",
@@ -981,7 +1044,9 @@
       ],
       "source": "liantong",
       "source_index": 25,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75426497&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-tianshika-39-60g",
@@ -1011,7 +1076,9 @@
       ],
       "source": "liantong",
       "source_index": 26,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=74930537&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-qianniuka-49-180g",
@@ -1042,7 +1109,9 @@
       ],
       "source": "liantong",
       "source_index": 27,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75305956&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-ronghe-97-3-200g",
@@ -1071,7 +1140,9 @@
       ],
       "source": "liantong",
       "source_index": 28,
-      "detail_status": "empty"
+      "detail_status": "empty",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75351367&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-ronghe-118-3-230g",
@@ -1100,7 +1171,9 @@
       ],
       "source": "liantong",
       "source_index": 29,
-      "detail_status": "empty"
+      "detail_status": "empty",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75351368&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-ronghe-139-3-290g",
@@ -1129,7 +1202,9 @@
       ],
       "source": "liantong",
       "source_index": 30,
-      "detail_status": "empty"
+      "detail_status": "empty",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75351369&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-ronghe-149-3-440g",
@@ -1158,7 +1233,9 @@
       ],
       "source": "liantong",
       "source_index": 31,
-      "detail_status": "empty"
+      "detail_status": "empty",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75351370&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "liantong-ronghe-199-5-530g",
@@ -1187,7 +1264,9 @@
       ],
       "source": "liantong",
       "source_index": 32,
-      "detail_status": "empty"
+      "detail_status": "empty",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75351371&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "dianxin-tianshuika-39-145g",
@@ -1213,7 +1292,9 @@
       ],
       "source": "telecom",
       "source_index": 1,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75456965&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "dianxin-lengyuka-39-5-310g",
@@ -1237,7 +1318,9 @@
       ],
       "source": "telecom",
       "source_index": 2,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75289872&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "dianxin-zhuiyeka-39-110g",
@@ -1261,7 +1344,9 @@
       ],
       "source": "telecom",
       "source_index": 3,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75434849&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "dianxin-xiongjieka-39-111g",
@@ -1285,7 +1370,9 @@
       ],
       "source": "telecom",
       "source_index": 4,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75450625&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "dianxin-feiniaoka-59-220g",
@@ -1310,7 +1397,9 @@
       ],
       "source": "telecom",
       "source_index": 5,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75464545&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "dianxin-anyika-39-150g",
@@ -1334,7 +1423,9 @@
       ],
       "source": "telecom",
       "source_index": 6,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75448071&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "dianxin-youpinka-39-185g",
@@ -1358,7 +1449,9 @@
       ],
       "source": "telecom",
       "source_index": 7,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "",
+      "detail_url_status": "not_found"
     },
     {
       "id": "dianxin-shanyuka-38-190g",
@@ -1382,7 +1475,9 @@
       ],
       "source": "telecom",
       "source_index": 8,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75384854&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "dianxin-xiangquanka-39-140g",
@@ -1406,7 +1501,9 @@
       ],
       "source": "telecom",
       "source_index": 9,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75444516&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "dianxin-huiyunka-39-160g",
@@ -1431,7 +1528,9 @@
       ],
       "source": "telecom",
       "source_index": 10,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75297604&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "dianxin-changshouka-39-260g",
@@ -1455,7 +1554,9 @@
       ],
       "source": "telecom",
       "source_index": 12,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75468429&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "dianxin-changchunka-42-205g",
@@ -1479,7 +1580,9 @@
       ],
       "source": "telecom",
       "source_index": 13,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75468428&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-lingzhika-29-192g",
@@ -1504,7 +1607,9 @@
       ],
       "source": "guangdian",
       "source_index": 1,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75422074&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-benzfuka-29-230g",
@@ -1529,7 +1634,9 @@
       ],
       "source": "guangdian",
       "source_index": 2,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75420218&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-benmaka-29-200g",
@@ -1553,7 +1660,9 @@
       ],
       "source": "guangdian",
       "source_index": 3,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75086008&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-lingqika-29-192g",
@@ -1578,7 +1687,9 @@
       ],
       "source": "guangdian",
       "source_index": 4,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75419290&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-lingyinka-28-350g",
@@ -1603,7 +1714,9 @@
       ],
       "source": "guangdian",
       "source_index": 5,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75462689&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-moyinka-28-350g",
@@ -1628,7 +1741,9 @@
       ],
       "source": "guangdian",
       "source_index": 7,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75461761&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-benmaka-39-60g",
@@ -1652,7 +1767,9 @@
       ],
       "source": "guangdian",
       "source_index": 8,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75064041&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-benmaka-41-230g",
@@ -1677,7 +1794,9 @@
       ],
       "source": "guangdian",
       "source_index": 12,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75375574&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-qimiaoka-28-350g",
@@ -1701,7 +1820,9 @@
       ],
       "source": "guangdian",
       "source_index": 13,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75318793&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-xiongfengka-28-350g",
@@ -1726,7 +1847,9 @@
       ],
       "source": "guangdian",
       "source_index": 14,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75448074&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-fudika-19-130g",
@@ -1750,7 +1873,9 @@
       ],
       "source": "guangdian",
       "source_index": 15,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75312838&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-moyuka-28-350g",
@@ -1774,7 +1899,9 @@
       ],
       "source": "guangdian",
       "source_index": 17,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75325444&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-jiangfengka-28-350g",
@@ -1798,7 +1925,9 @@
       ],
       "source": "guangdian",
       "source_index": 18,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75318794&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-ebenka-29-200g",
@@ -1822,7 +1951,9 @@
       ],
       "source": "guangdian",
       "source_index": 19,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75253060&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-fuyouka-28-350g",
@@ -1846,7 +1977,9 @@
       ],
       "source": "guangdian",
       "source_index": 20,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75389959&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-lingtaika-29-192g",
@@ -1869,7 +2002,9 @@
       ],
       "source": "guangdian",
       "source_index": 21,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75231713&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-chituka-240-year-469g",
@@ -1894,7 +2029,9 @@
       ],
       "source": "guangdian",
       "source_index": 22,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75269222&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-fushika-29-130g",
@@ -1918,7 +2055,9 @@
       ],
       "source": "guangdian",
       "source_index": 23,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75176954&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-fuyuanka-29-180g",
@@ -1942,7 +2081,9 @@
       ],
       "source": "guangdian",
       "source_index": 25,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75312839&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-xiaoluka-28-150g",
@@ -1966,7 +2107,9 @@
       ],
       "source": "guangdian",
       "source_index": 26,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75329174&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-funianka-39-180g",
@@ -1990,7 +2133,9 @@
       ],
       "source": "guangdian",
       "source_index": 27,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=74699558&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-wusongka-29-192g",
@@ -2014,7 +2159,9 @@
       ],
       "source": "guangdian",
       "source_index": 30,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75230785&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-ben-yuka-39-60g",
@@ -2039,7 +2186,9 @@
       ],
       "source": "guangdian",
       "source_index": 31,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=74926669&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-fushuika-29-200g",
@@ -2062,7 +2211,9 @@
       ],
       "source": "guangdian",
       "source_index": 32,
-      "detail_status": "empty"
+      "detail_status": "empty",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75389960&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-benqinka-39-60g",
@@ -2086,7 +2237,9 @@
       ],
       "source": "guangdian",
       "source_index": 33,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=74926670&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-liantongxiaoxiang-38-190g",
@@ -2113,7 +2266,9 @@
       ],
       "source": "guangdian",
       "source_index": 34,
-      "detail_status": "ok"
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75108513&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-yangyuka-29-100g",
@@ -2136,7 +2291,9 @@
       ],
       "source": "guangdian",
       "source_index": 35,
-      "detail_status": "no_detail"
+      "detail_status": "no_detail",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75108515&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-chihuoka-248-year-219g",
@@ -2160,7 +2317,9 @@
       ],
       "source": "guangdian",
       "source_index": 36,
-      "detail_status": "empty"
+      "detail_status": "empty",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75269223&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-fangyuanka-29-170g",
@@ -2183,7 +2342,9 @@
       ],
       "source": "guangdian",
       "source_index": 37,
-      "detail_status": "no_detail"
+      "detail_status": "no_detail",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75289868&share_id=1136424",
+      "detail_url_status": "matched"
     },
     {
       "id": "guangdian-fangzhouka-29-170g",
@@ -2206,7 +2367,9 @@
       ],
       "source": "guangdian",
       "source_index": 38,
-      "detail_status": "empty"
+      "detail_status": "empty",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75289869&share_id=1136424",
+      "detail_url_status": "matched"
     }
   ]
 }
