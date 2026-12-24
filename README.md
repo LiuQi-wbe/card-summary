@@ -37,6 +37,7 @@ python3 scripts/generate.py
 
 - `index.html`
 - `cards/<套餐id>.html`（每款套餐一个独立页面）
+- `topics/<专题>.html`（运营商、月租、大流量、全国发货和地区专题页）
 - `sitemap.xml`
 - `robots.txt`
 - `llms.txt`
@@ -47,7 +48,8 @@ python3 scripts/generate.py
 
 - 每款套餐一个独立静态 HTML 页面，正文直接输出；
 - 独立标题、description、keywords、canonical、Open Graph；
-- 首页增加热门关键词筛选区、动态长尾 FAQ；每个套餐页增加相关搜索链接；
+- 首页增加热门关键词筛选区、动态长尾 FAQ；每个套餐页增加相关专题链接；
+- 独立静态关键词专题页（运营商/19-39元月租/200G以上大流量/全国发货/发货地区），带独立标题、描述、FAQ 和 CollectionPage 结构化数据；
 - JSON-LD：`Article`、`FAQPage`、`BreadcrumbList`，首页包含 `WebSite`、`CollectionPage`、`ItemList`，并补充 `keywords`；
 - `robots.txt` 允许主流 AI 爬虫并声明 sitemap；
 - `sitemap.xml` 列出全部页面和更新时间；

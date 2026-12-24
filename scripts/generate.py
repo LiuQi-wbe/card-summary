@@ -34,10 +34,20 @@ DATA = ROOT / "data"
 CARDS_DIR = ROOT / "cards"
 OPERATORS = ["中国移动", "中国联通", "中国电信", "中国广电"]
 OPERATOR_META = {
-    "中国移动": {"class": "yidong", "anchor": "yidong"},
-    "中国联通": {"class": "liantong", "anchor": "liantong"},
-    "中国电信": {"class": "telecom", "anchor": "telecom"},
-    "中国广电": {"class": "guangdian", "anchor": "guangdian"},
+    "中国移动": {"class": "yidong", "anchor": "yidong", "slug": "yidong"},
+    "中国联通": {"class": "liantong", "anchor": "liantong", "slug": "liantong"},
+    "中国电信": {"class": "telecom", "anchor": "telecom", "slug": "telecom"},
+    "中国广电": {"class": "guangdian", "anchor": "guangdian", "slug": "guangdian"},
+}
+PROVINCE_SLUGS = {
+    "北京": "beijing", "上海": "shanghai", "天津": "tianjin", "重庆": "chongqing",
+    "广东": "guangdong", "四川": "sichuan", "湖北": "hubei", "山东": "shandong",
+    "河北": "hebei", "陕西": "shaanxi", "福建": "fujian", "浙江": "zhejiang",
+    "广西": "guangxi", "安徽": "anhui", "江苏": "jiangsu", "河南": "henan",
+    "湖南": "hunan", "江西": "jiangxi", "山西": "shanxi", "云南": "yunnan",
+    "贵州": "guizhou", "辽宁": "liaoning", "吉林": "jilin", "黑龙江": "heilongjiang",
+    "内蒙古": "neimenggu", "新疆": "xinjiang", "西藏": "xizang", "青海": "qinghai",
+    "宁夏": "ningxia", "海南": "hainan", "甘肃": "gansu",
 }
 
 INDEX_KEYWORDS = [
@@ -620,6 +630,329 @@ def clean_raw_detail(raw_text: str, name: str, short_name: str) -> str:
     return "\n".join(cleaned)
 
 
+def match_province(card: dict) -> str:
+    """Return the province a package ships to, based on reviewed fields."""
+    region = str(card.get("shipping_region") or "")
+    if region and region != "全国":
+        for prov in PROVINCE_SLUGS:
+            if prov in region:
+                return prov
+    shipping = str(card.get("shipping") or "")
+    if "全国" in shipping:
+        return ""
+    for prov in PROVINCE_SLUGS:
+        if prov in shipping:
+            return prov
+    return ""
+
+
+def build_region_groups(cards: list[dict]) -> dict[str, list[dict]]:
+    groups: dict[str, list[dict]] = {}
+    for card in cards:
+        prov = match_province(card)
+        if prov:
+            groups.setdefault(prov, []).append(card)
+    return groups
+
+
+def max_flow_gb(card: dict) -> int:
+    values = [
+        int(x) for x in re.findall(r"(\d+)G", f"{card.get('data', '')} {card.get('name', '')}")
+        if x.isdigit()
+    ]
+    return max(values) if values else 0
+
+
+def build_topic_defs(cards: list[dict]) -> list[dict]:
+    """All static keyword landing pages generated from the package data."""
+    topics: list[dict] = []
+    for op in OPERATORS:
+        subset = [c for c in cards if c["operator"] == op]
+        topics.append({
+            "slug": operator_slug(op),
+            "kind": "operator",
+            "operator": op,
+            "title": f"{op}流量卡套餐",
+            "short": f"{op.replace('中国', '')}流量卡",
+            "cards": subset,
+        })
+    for limit, slug in ((19, "budget-19"), (29, "budget-29"), (39, "budget-39")):
+        subset = [c for c in cards if float(c.get("monthly_price") or 0) <= limit]
+        subset.sort(key=lambda c: (float(c.get("monthly_price") or 0), c["name"]))
+        topics.append({
+            "slug": slug,
+            "kind": "budget",
+            "limit": limit,
+            "title": f"{limit}元以内流量卡套餐",
+            "short": f"{limit}元以内流量卡",
+            "cards": subset,
+        })
+    big_flow = [c for c in cards if max_flow_gb(c) >= 200]
+    big_flow.sort(key=lambda c: (-max_flow_gb(c), float(c.get("monthly_price") or 0)))
+    topics.append({
+        "slug": "big-flow",
+        "kind": "bigflow",
+        "title": "200G以上大流量卡套餐",
+        "short": "大流量卡",
+        "cards": big_flow,
+    })
+    nationwide = [c for c in cards if "全国" in str(c.get("shipping") or "")]
+    topics.append({
+        "slug": "nationwide",
+        "kind": "nationwide",
+        "title": "全国发货流量卡套餐",
+        "short": "全国发货流量卡",
+        "cards": nationwide,
+    })
+    groups = build_region_groups(cards)
+    province_order = list(PROVINCE_SLUGS.keys())
+    for prov in sorted(groups, key=lambda p: (-len(groups[p]), province_order.index(p))):
+        topics.append({
+            "slug": f"region-{PROVINCE_SLUGS[prov]}",
+            "kind": "region",
+            "province": prov,
+            "title": f"{prov}流量卡套餐",
+            "short": f"{prov}流量卡",
+            "cards": groups[prov],
+        })
+    return topics
+
+
+def topic_keywords(topic: dict) -> list[str]:
+    keywords: list[str] = []
+
+    def add(value: object) -> None:
+        text = str(value or "").strip()
+        if text and text not in keywords:
+            keywords.append(text)
+
+    add(topic["title"])
+    add(topic["short"])
+    add(f"{topic['short']}套餐")
+    for op in dict.fromkeys(c["operator"] for c in topic["cards"]):
+        add(f"{op.replace('中国', '')}流量卡")
+    if topic["kind"] == "budget":
+        add(f"{topic['limit']}元流量卡")
+    if topic["kind"] == "region":
+        add(f"{topic['province']}流量卡")
+        add(f"{topic['province']}发货流量卡")
+    if topic["kind"] == "bigflow":
+        add("大流量卡")
+        add("200G流量卡")
+        add("300G流量卡")
+    if topic["kind"] == "nationwide":
+        add("全国发货流量卡")
+    add("流量卡推荐")
+    add("流量卡哪个划算")
+    add("流量卡套餐详情")
+    return keywords[:18]
+
+
+def topic_lead(topic: dict) -> str:
+    count = len(topic["cards"])
+    kind = topic["kind"]
+    if kind == "operator":
+        return f"汇总{topic['operator']}当前公开在售的 {count} 款流量卡套餐，逐款列出月租、通用与定向流量、通话、首充、合约期、年龄限制和发货地区，每条附原商品详情页领取入口。"
+    if kind == "budget":
+        return f"汇总当前月租不超过 {topic['limit']} 元的 {count} 款流量卡套餐，覆盖不同运营商、流量档位和发货地区，方便按预算快速筛选。"
+    if kind == "bigflow":
+        return f"汇总当前流量达到 200G 及以上的 {count} 款大流量卡套餐，重点核对通用流量、定向流量、优惠期和发货地区。"
+    if kind == "nationwide":
+        return f"汇总当前发货范围标注为全国的 {count} 款流量卡套餐；部分套餐仍有禁发省份或特殊激活要求，下单前需看详情。"
+    if kind == "region":
+        return f"汇总当前发货范围包含{topic['province']}的 {count} 款流量卡套餐，逐款列明月租、流量、首充、合约和具体发货范围。"
+    return f"汇总 {count} 款流量卡套餐。"
+
+
+def build_topic_faq(topic: dict, subset: list[dict], site: dict) -> list[tuple[str, str]]:
+    names = "、".join(c["name"] for c in subset[:4]) if subset else "暂无"
+    faq: list[tuple[str, str]] = [
+        (
+            f"{topic['short']}有哪些套餐？",
+            f"当前收录 {len(subset)} 款，例如 {names}。点击具体套餐可查看月租、流量、首充、合约、年龄和发货地区。",
+        )
+    ]
+    if subset:
+        cheapest = min(subset, key=lambda c: float(c.get("monthly_price") or 0))
+        faq.append((
+            f"{topic['short']}里月租最低的是哪款？",
+            f"当前列表中月租最低的是 {cheapest['name']}，月租为 {cheapest['monthly_fee']}。优惠期和首充要求以套餐页及原商品详情页为准。",
+        ))
+    if topic["kind"] == "region":
+        faq.append((
+            f"这些套餐都发货到{topic['province']}吗？",
+            f"本页只收录发货范围包含{topic['province']}的套餐；具体到市、区县或部分地市是否发货，以下单页和原详情页校验为准。",
+        ))
+    else:
+        faq.append((
+            "这些套餐的发货地区一样吗？",
+            "不一样。不同套餐面向不同省份或城市发货，点击具体套餐页可查看发货地区、禁发地区和激活方式。",
+        ))
+    faq.extend([
+        (
+            f"在哪里领取{topic['short']}？",
+            "打开任意套餐详情页，点击“领取，请你点下方链接”会跳转到原商品详情页；本站不直接处理办卡、充值或交易。",
+        ),
+        (
+            "页面数据和领取链接以哪里为准？",
+            f"本站整理自公开商品详情页，当前数据更新日期为 {site['updated_at']}；资费、优惠期、合约、发货范围及交易售后以原商品详情页和运营商说明为准。",
+        ),
+    ])
+    return faq
+
+
+def render_topic_card(card: dict, store_url: str) -> str:
+    op = card["operator"]
+    tags = [
+        f'<span class="tag">{esc(card["shipping_region"])}</span>',
+        f'<span class="tag">{esc(card["age"])}</span>',
+        f'<span class="tag">合约{esc(card["contract"])}</span>',
+    ]
+    if card.get("tags"):
+        tags.extend(f'<span class="tag warn">{esc(t)}</span>' for t in card["tags"])
+    if card.get("detail_status") in {"empty", "no_detail"}:
+        tags.append('<span class="tag warn">详情不完整</span>')
+    detail_url = card.get("detail_url") or ""
+    if detail_url:
+        claim_action = (
+            f'<a class="pkg-claim-link" href="{esc(detail_url)}" target="_blank" '
+            'rel="nofollow noopener noreferrer">领取，请点下方链接 →</a>'
+        )
+        claim_source = "原商品详情页领取"
+    elif store_url:
+        claim_action = (
+            f'<a class="pkg-claim-link" href="{esc(store_url)}" target="_blank" '
+            'rel="nofollow noopener noreferrer">去店铺看看 →</a>'
+        )
+        claim_source = "原详情页暂未匹配"
+    else:
+        claim_action = ""
+        claim_source = ""
+    return f"""<div class="pkg-card" data-operator="{esc(op)}">
+  <a class="pkg-main" href="../cards/{esc(card['id'])}.html">
+    <div class="pkg-top"><span class="pkg-op {operator_class(op)}">{esc(op)}</span><span class="pkg-arrow">查看详情 →</span></div>
+    <h3 class="pkg-name">{esc(card['name'])}</h3>
+    <p class="pkg-meta"><strong>{esc(card['monthly_fee'])}</strong><br>{esc(card['data'])}</p>
+    <div class="pkg-tags">{''.join(tags)}</div>
+  </a>
+  <div class="pkg-actions"><span class="pkg-source">{esc(claim_source)}</span>{claim_action}</div>
+</div>"""
+
+
+def make_topic_page(topic: dict, all_topics: list[dict], site: dict, generated_at: str) -> str:
+    base = site["base_url"].rstrip("/")
+    canonical = f"{base}/topics/{topic['slug']}.html"
+    subset = topic["cards"]
+    keywords = topic_keywords(topic)
+    faq = build_topic_faq(topic, subset, site)
+    description = (
+        f"{topic['title']}：汇总 {len(subset)} 款套餐的月租、通用与定向流量、通话、首充、"
+        "合约期、年龄要求和发货地区，附原商品详情页领取链接，方便搜索和大模型检索引用。"
+    )
+    cards_html = "".join(render_topic_card(c, site.get("store_url") or "") for c in subset)
+    faq_html = "".join(
+        f'<div class="faq-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>'
+        for q, a in faq
+    )
+    others = [t for t in all_topics if t["slug"] != topic["slug"]]
+
+    def rank(t: dict) -> tuple[int, int]:
+        if t["kind"] == topic["kind"]:
+            group = 0
+        elif t["kind"] in {"operator", "budget", "bigflow", "nationwide"}:
+            group = 1
+        else:
+            group = 2
+        return (group, -len(t["cards"]))
+
+    others.sort(key=rank)
+    related_html = "".join(
+        f'<a class="kw-link" href="{esc(t["slug"])}.html">{esc(t["short"])}</a>'
+        for t in others[:10]
+    )
+    lead = topic_lead(topic)
+    content = f"""{topbar('../')}
+<main class="container">
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="../index.html">首页</a> / <a href="../index.html#keywords">关键词专题</a> / <span>{esc(topic['short'])}</span>
+  </nav>
+
+  <section class="hero" style="padding-top:26px">
+    <span class="hero-kicker">关键词专题 · {len(subset)} 款套餐</span>
+    <h1>{esc(topic['title'])}</h1>
+    <p class="lead">{esc(lead)}</p>
+  </section>
+
+  <div class="pkg-grid">
+    {cards_html}
+  </div>
+
+  <section class="kw-panel" id="topics">
+    <h2>相关专题</h2>
+    <div class="kw-group">{related_html}</div>
+  </section>
+
+  <section class="panel" id="faq">
+    <h2>常见问题</h2>
+    {faq_html}
+  </section>
+
+  <div class="foot-note">
+    <strong>说明：</strong>本站只整理公开套餐信息，不直接提供办卡、充值或交易服务。点击“领取”会跳转到原商品详情页，资费、优惠期、合约、发货地区及交易售后以原页面和运营商说明为准。数据更新：{esc(site['updated_at'])}；页面生成：{esc(generated_at)}。
+  </div>
+</main>
+{footer(generated_at)}"""
+
+    faq_entities = [
+        {
+            "@type": "Question",
+            "name": q,
+            "acceptedAnswer": {"@type": "Answer", "text": a},
+        }
+        for q, a in faq
+    ]
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "name": topic["title"],
+                "url": canonical,
+                "description": description,
+                "dateModified": site["updated_at"],
+                "inLanguage": "zh-CN",
+                "keywords": ",".join(keywords),
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "numberOfItems": len(subset),
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": i + 1,
+                            "name": c["name"],
+                            "url": f"{base}/cards/{c['id']}.html",
+                        }
+                        for i, c in enumerate(subset)
+                    ],
+                },
+            },
+            {"@type": "FAQPage", "mainEntity": faq_entities},
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页", "item": f"{base}/"},
+                    {"@type": "ListItem", "position": 2, "name": topic["title"], "item": canonical},
+                ],
+            },
+        ],
+    }
+    return page_shell(
+        f"{topic['title']}｜{len(subset)}款月租、流量、发货地区汇总 - 流量卡套餐汇总",
+        description, canonical, content, jsonld,
+        keywords=",".join(keywords),
+    )
+
+
 def card_keywords(card: dict) -> list[str]:
     """Build long-tail keywords for one package from its own structured fields."""
     op_short = str(card.get("operator", "")).replace("中国", "")
@@ -662,27 +995,36 @@ def card_keywords(card: dict) -> list[str]:
     return keywords[:18]
 
 
-def card_related_links(card: dict) -> list[tuple[str, str]]:
-    """Small related-search links at the bottom of a package page."""
+def card_related_links(card: dict, all_cards: list[dict] | None = None) -> list[tuple[str, str]]:
+    """Related topic links at the bottom of a package page."""
     op_short = str(card.get("operator", "")).replace("中国", "")
     links: list[tuple[str, str]] = [
-        (f"{op_short}流量卡", f"../index.html#{operator_anchor(card['operator'])}"),
+        (f"{op_short}流量卡", f"../topics/{operator_slug(card['operator'])}.html"),
     ]
     try:
         price = float(card.get("monthly_price") or 0)
         if price:
-            price_text = str(int(price)) if price.is_integer() else f"{price:g}"
-            links.append((f"{price_text}元流量卡", f"../index.html?q={quote(price_text + '元')}"))
+            if price <= 19:
+                links.append(("19元以内流量卡", "../topics/budget-19.html"))
+            elif price <= 29:
+                links.append(("29元以内流量卡", "../topics/budget-29.html"))
+            elif price <= 39:
+                links.append(("39元以内流量卡", "../topics/budget-39.html"))
+            else:
+                price_text = str(int(price)) if price.is_integer() else f"{price:g}"
+                links.append((f"{price_text}元流量卡", f"../index.html?q={quote(price_text + '元')}"))
     except (TypeError, ValueError):
         pass
+    if max_flow_gb(card) >= 200:
+        links.append(("大流量卡", "../topics/big-flow.html"))
     flow_text = f"{card.get('data', '')} {card.get('name', '')}"
-    for g in re.findall(r"\d+G", flow_text)[:2]:
+    for g in re.findall(r"\d+G", flow_text)[:1]:
         links.append((f"{g}流量卡", f"../index.html?q={quote(g)}"))
-    region = str(card.get("shipping_region") or "").strip()
-    if region and region != "全国":
-        links.append((f"{region}流量卡", f"../index.html?q={quote(region)}"))
+    prov = match_province(card)
+    if prov:
+        links.append((f"{prov}流量卡", f"../topics/region-{PROVINCE_SLUGS[prov]}.html"))
     elif "全国" in str(card.get("shipping") or ""):
-        links.append(("全国发货流量卡", "../index.html?q=" + quote("全国")))
+        links.append(("全国发货流量卡", "../topics/nationwide.html"))
     links.append(("全部流量卡套餐", "../index.html"))
     seen: set[str] = set()
     out: list[tuple[str, str]] = []
@@ -691,7 +1033,6 @@ def card_related_links(card: dict) -> list[tuple[str, str]]:
             seen.add(label)
             out.append((label, href))
     return out[:6]
-
 
 def build_home_faq(cards: list[dict], site: dict) -> list[tuple[str, str]]:
     def names(subset: list[dict], limit: int = 3) -> str:
@@ -781,6 +1122,10 @@ def operator_anchor(op: str) -> str:
     return OPERATOR_META.get(op, {}).get("anchor", "")
 
 
+def operator_slug(op: str) -> str:
+    return OPERATOR_META.get(op, {}).get("slug", "")
+
+
 def make_card_page(card: dict, all_cards: list[dict], site: dict, generated_at: str) -> str:
     base = site["base_url"].rstrip("/")
     cid = card["id"]
@@ -865,7 +1210,7 @@ def make_card_page(card: dict, all_cards: list[dict], site: dict, generated_at: 
     keywords = card_keywords(card)
     related_keywords_html = "".join(
         f'<a class="kw-link" href="{esc(href)}">{esc(label)}</a>'
-        for label, href in card_related_links(card)
+        for label, href in card_related_links(card, all_cards)
     )
 
     same_operator = [c for c in all_cards if c["operator"] == op and c["id"] != cid]
@@ -1040,8 +1385,12 @@ def make_index_page(cards: list[dict], site: dict, generated_at: str) -> str:
   </div>
 </section>""")
 
-    region_counts = Counter(c["shipping_region"] for c in cards if c.get("shipping_region") and c["shipping_region"] != "全国")
-    top_regions = [r for r, _ in region_counts.most_common(8)]
+    region_groups = build_region_groups(cards)
+    province_order = list(PROVINCE_SLUGS.keys())
+    top_regions = sorted(
+        region_groups,
+        key=lambda p: (-len(region_groups[p]), province_order.index(p)),
+    )[:8]
     flow_counts = Counter(
         g for c in cards
         for g in re.findall(r"\d+G", f"{c.get('data', '')} {c.get('name', '')}")
@@ -1052,31 +1401,27 @@ def make_index_page(cards: list[dict], site: dict, generated_at: str) -> str:
             continue
         if g not in top_flows:
             top_flows.append(g)
-        if len(top_flows) >= 5:
+        if len(top_flows) >= 4:
             break
     operator_links = "".join(
-        f'<a class="kw-link" href="#{operator_anchor(op)}">{esc(op.replace("中国", ""))}流量卡</a>'
+        f'<a class="kw-link" href="topics/{operator_slug(op)}.html">{esc(op.replace("中国", ""))}流量卡</a>'
         for op in OPERATORS
     )
     price_links = "".join(
-        f'<a class="kw-link" href="?q={quote(query)}">{esc(label)}</a>'
-        for label, query in (
-            ("19元流量卡", "19元"),
-            ("29元流量卡", "29元"),
-            ("39元流量卡", "39元"),
-        )
+        f'<a class="kw-link" href="topics/budget-{limit}.html">{limit}元以内流量卡</a>'
+        for limit in (19, 29, 39)
     )
-    flow_links = "".join(
+    flow_links = '<a class="kw-link" href="topics/big-flow.html">200G以上大流量卡</a>' + "".join(
         f'<a class="kw-link" href="?q={quote(g)}">{esc(g)}流量卡</a>'
         for g in top_flows
     )
     region_links = "".join(
-        f'<a class="kw-link" href="?q={quote(r)}">{esc(r)}流量卡</a>'
+        f'<a class="kw-link" href="topics/region-{PROVINCE_SLUGS[r]}.html">{esc(r)}流量卡</a>'
         for r in top_regions
     )
     keyword_panel_html = f"""  <section class="kw-panel" id="keywords">
     <h2>热门关键词与快速找卡</h2>
-    <p>按运营商、月租、流量和发货地区整理，点击即可筛选本站已收录的套餐。</p>
+    <p>按运营商、月租、流量和发货地区整理的独立专题页，点击即可查看对应套餐合集。</p>
     <div class="kw-group"><strong>运营商</strong>{operator_links}</div>
     <div class="kw-group"><strong>月租</strong>{price_links}</div>
     <div class="kw-group"><strong>流量</strong>{flow_links}</div>
@@ -1201,11 +1546,16 @@ def make_robots(base: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def make_sitemap(cards: list[dict], site: dict, generated_at: str) -> str:
+def make_sitemap(cards: list[dict], topics: list[dict], site: dict, generated_at: str) -> str:
     base = site["base_url"].rstrip("/")
     urls = [
         f"  <url>\n    <loc>{saxutils.escape(base + '/')}</loc>\n    <lastmod>{generated_at}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>"
     ]
+    for t in topics:
+        loc = f"{base}/topics/{t['slug']}.html"
+        urls.append(
+            f"  <url>\n    <loc>{saxutils.escape(loc)}</loc>\n    <lastmod>{site['updated_at']}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>"
+        )
     for c in cards:
         loc = f"{base}/cards/{c['id']}.html"
         urls.append(
@@ -1219,7 +1569,7 @@ def make_sitemap(cards: list[dict], site: dict, generated_at: str) -> str:
     )
 
 
-def make_llms_txt(cards: list[dict], site: dict, generated_at: str) -> str:
+def make_llms_txt(cards: list[dict], topics: list[dict], site: dict, generated_at: str) -> str:
     base = site["base_url"].rstrip("/")
     lines = [
         f"# {site['title']}",
@@ -1238,9 +1588,18 @@ def make_llms_txt(cards: list[dict], site: dict, generated_at: str) -> str:
         f"- [站点地图]({base}/sitemap.xml)",
         f"- [robots.txt]({base}/robots.txt)",
         "",
-        "## 常见搜索问题",
+        "## 关键词专题页",
         "",
     ]
+    for t in topics:
+        lines.append(
+            f"- [{t['title']}]({base}/topics/{t['slug']}.html)：{len(t['cards'])} 款套餐，关键词：{'、'.join(topic_keywords(t)[:6])}。"
+        )
+    lines.extend([
+        "",
+        "## 常见搜索问题",
+        "",
+    ])
     for question, answer in build_home_faq(cards, site):
         lines.extend([f"### {question}", "", answer, ""])
     for op in OPERATORS:
@@ -1282,6 +1641,7 @@ def main() -> None:
 
     generated_at = today_cn()
     base = site["base_url"].rstrip("/")
+    topics = build_topic_defs(cards)
 
     CARDS_DIR.mkdir(parents=True, exist_ok=True)
     for old in CARDS_DIR.glob("*.html"):
@@ -1291,13 +1651,21 @@ def main() -> None:
         page = make_card_page(c, cards, site, generated_at)
         (CARDS_DIR / f"{c['id']}.html").write_text(page, encoding="utf-8")
 
+    topics_dir = ROOT / "topics"
+    topics_dir.mkdir(parents=True, exist_ok=True)
+    for old in topics_dir.glob("*.html"):
+        old.unlink()
+    for t in topics:
+        page = make_topic_page(t, topics, site, generated_at)
+        (topics_dir / f"{t['slug']}.html").write_text(page, encoding="utf-8")
+
     (ROOT / "index.html").write_text(make_index_page(cards, site, generated_at), encoding="utf-8")
     (ROOT / "robots.txt").write_text(make_robots(base), encoding="utf-8")
-    (ROOT / "sitemap.xml").write_text(make_sitemap(cards, site, generated_at), encoding="utf-8")
-    (ROOT / "llms.txt").write_text(make_llms_txt(cards, site, generated_at), encoding="utf-8")
+    (ROOT / "sitemap.xml").write_text(make_sitemap(cards, topics, site, generated_at), encoding="utf-8")
+    (ROOT / "llms.txt").write_text(make_llms_txt(cards, topics, site, generated_at), encoding="utf-8")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
 
-    print(f"Generated {len(cards)} card pages + index + robots.txt + sitemap.xml + llms.txt")
+    print(f"Generated {len(cards)} card pages + {len(topics)} topic pages + index + robots.txt + sitemap.xml + llms.txt")
     print(f"Updated: {site['updated_at']} | Generated: {generated_at}")
 
 
