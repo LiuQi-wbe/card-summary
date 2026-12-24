@@ -1,0 +1,922 @@
+#!/usr/bin/env python3
+"""Generate the static card-summary site for GitHub Pages.
+
+Reads:
+  data/cards.json
+  data/raw/telecom.json
+  data/raw/guangdian.json
+
+Writes:
+  index.html
+  cards/<id>.html
+  robots.txt
+  sitemap.xml
+  llms.txt
+  .nojekyll
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import xml.sax.saxutils as saxutils
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+CARDS_DIR = ROOT / "cards"
+
+
+def esc(value: object) -> str:
+    return html.escape(str(value or ""), quote=True)
+
+
+def load_json(path: Path):
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def today_cn() -> str:
+    return datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d")
+
+
+BASE_CSS = r"""
+:root {
+  --ink: #17332c;
+  --muted: #607a72;
+  --paper: #f4faf7;
+  --card: #ffffff;
+  --accent: #0d8f6c;
+  --accent-dark: #08684f;
+  --accent-soft: #e6f7f0;
+  --line: #dcefe7;
+  --warm: #f2a23a;
+  --danger: #b45309;
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(102, 211, 168, .22), transparent 28%),
+    radial-gradient(circle at 95% 100%, rgba(13, 143, 108, .10), transparent 30%),
+    var(--paper);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.container { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+.topbar {
+  border-bottom: 1px solid rgba(220, 239, 231, .9);
+  background: rgba(244, 250, 247, .86);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.topbar-inner {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #0d8f6c, #52c99d);
+  color: #fff;
+  font-size: 16px;
+  box-shadow: 0 6px 18px rgba(13, 143, 108, .25);
+}
+.nav-links { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover { color: var(--accent-dark); }
+.hero { padding: 46px 0 28px; }
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+.hero h1 {
+  margin: 18px 0 12px;
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  max-width: 900px;
+}
+.hero p.lead {
+  margin: 0;
+  max-width: 760px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 26px;
+}
+.stat {
+  background: rgba(255, 255, 255, .82);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+.stat strong { display: block; font-size: 24px; line-height: 1.25; }
+.stat span { color: var(--muted); font-size: 13px; }
+.toolbar {
+  margin: 10px 0 24px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .86);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.search-input {
+  flex: 1 1 280px;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0 15px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  outline: none;
+}
+.search-input:focus { border-color: #7cd2b2; box-shadow: 0 0 0 4px rgba(13, 143, 108, .10); }
+.filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.result-line { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.operator-section { margin: 30px 0 42px; }
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.section-head h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+.section-head span { color: var(--muted); font-size: 14px; }
+.pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.pkg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 220px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .9);
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(23, 51, 44, .04);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.pkg-card:hover {
+  transform: translateY(-3px);
+  border-color: #9bdcc4;
+  box-shadow: 0 16px 36px rgba(23, 51, 44, .10);
+}
+.pkg-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pkg-op {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+.pkg-op.telecom { background: #e8f0ff; color: #2857a4; }
+.pkg-op.guangdian { background: #fff1e2; color: #9c5610; }
+.pkg-name { margin: 0; font-size: 19px; line-height: 1.35; letter-spacing: -.02em; }
+.pkg-meta { margin: 0; color: var(--muted); font-size: 13.5px; }
+.pkg-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.tag {
+  display: inline-block;
+  border-radius: 8px;
+  padding: 4px 8px;
+  background: #f3f8f6;
+  border: 1px solid #e3f0eb;
+  color: #47665d;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.tag.warn { background: #fff7e8; border-color: #ffe3b8; color: #a35a08; }
+.pkg-arrow { color: var(--accent); font-size: 13px; font-weight: 700; }
+.empty-state {
+  display: none;
+  margin: 26px 0;
+  padding: 28px;
+  text-align: center;
+  border: 1px dashed #b9dfd0;
+  border-radius: 18px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, .7);
+}
+.foot-note {
+  margin: 12px 0 46px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #17332c;
+  color: rgba(255, 255, 255, .86);
+  font-size: 13px;
+}
+.foot-note strong { color: #fff; }
+.breadcrumb { padding: 22px 0 0; color: var(--muted); font-size: 13px; }
+.breadcrumb a { text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent-dark); }
+.article { padding: 18px 0 44px; }
+.article-head { margin-bottom: 18px; }
+.article-head h1 { margin: 12px 0 10px; font-size: clamp(28px, 5vw, 44px); line-height: 1.2; letter-spacing: -.03em; }
+.article-head .highlight { margin: 0; color: var(--muted); font-size: 16px; }
+.pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+.pill.secondary { background: #fff; border: 1px solid var(--line); color: var(--muted); }
+.pill.warn { background: #fff5e4; color: var(--danger); }
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.fact {
+  background: rgba(255, 255, 255, .9);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 15px;
+}
+.fact .label { margin: 0 0 5px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.fact .value { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.5; }
+.fact.wide { grid-column: span 2; }
+.fact.full { grid-column: 1 / -1; }
+.panel {
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 16px 0;
+  box-shadow: 0 12px 32px rgba(23, 51, 44, .04);
+}
+.panel h2 { margin: 0 0 12px; font-size: 21px; letter-spacing: -.02em; }
+.panel h3 { margin: 18px 0 6px; font-size: 16px; }
+.panel p { margin: 0 0 10px; }
+.note-list { margin: 0; padding-left: 1.25em; }
+.note-list li { margin: 8px 0; }
+.raw-detail {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #36564d;
+}
+.faq-item { padding: 14px 0; border-top: 1px solid #e8f3ee; }
+.faq-item:first-of-type { border-top: 0; padding-top: 0; }
+.faq-item h3 { margin: 0 0 4px; }
+.faq-item p { margin: 0; color: #36564d; }
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.related-link {
+  display: block;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none;
+  background: #fff;
+}
+.related-link strong { display: block; font-size: 15px; }
+.related-link span { color: var(--muted); font-size: 12.5px; }
+.disclaimer {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px dashed #c6e4d8;
+  color: var(--muted);
+  font-size: 13px;
+  background: rgba(255, 255, 255, .65);
+}
+footer { padding: 22px 0 36px; color: var(--muted); font-size: 13px; }
+.footer-inner { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+@media (max-width: 820px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pkg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .container { width: min(100% - 24px, 1080px); }
+  .nav-links { display: none; }
+  .hero { padding-top: 30px; }
+  .pkg-grid { grid-template-columns: 1fr; }
+  .fact-grid { grid-template-columns: 1fr 1fr; }
+  .fact.wide { grid-column: span 2; }
+  .related-grid { grid-template-columns: 1fr; }
+  .panel { padding: 18px; }
+  .pkg-card { min-height: 0; }
+}
+"""
+
+INDEX_JS = r"""
+(function () {
+  var input = document.getElementById('search');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.pkg-card'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.operator-section'));
+  var resultLine = document.getElementById('result-line');
+  var emptyState = document.getElementById('empty-state');
+  var operator = 'all';
+
+  function normalize(s) {
+    return (s || '').toLowerCase().replace(/\s+/g, '');
+  }
+
+  function applyFilter() {
+    var q = normalize(input ? input.value : '');
+    var shown = 0;
+    cards.forEach(function (card) {
+      var matchesOperator = operator === 'all' || card.dataset.operator === operator;
+      var haystack = normalize(card.dataset.search || card.textContent);
+      var visible = matchesOperator && (!q || haystack.indexOf(q) !== -1);
+      card.style.display = visible ? '' : 'none';
+      if (visible) shown += 1;
+    });
+    sections.forEach(function (section) {
+      var hasVisible = section.querySelector('.pkg-card:not([style*="display: none"])');
+      section.style.display = hasVisible ? '' : 'none';
+    });
+    if (resultLine) resultLine.textContent = '当前显示 ' + shown + ' 款套餐';
+    if (emptyState) emptyState.style.display = shown ? 'none' : 'block';
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      operator = btn.dataset.filter || 'all';
+      buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      applyFilter();
+    });
+  });
+  if (input) input.addEventListener('input', applyFilter);
+
+  var params = new URLSearchParams(window.location.search);
+  var initialQ = params.get('q');
+  if (initialQ && input) input.value = initialQ;
+  applyFilter();
+})();
+"""
+
+
+def page_shell(title: str, description: str, canonical: str, content: str, jsonld: dict | None = None) -> str:
+    jsonld_html = ""
+    if jsonld is not None:
+        raw = json.dumps(jsonld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        jsonld_html = f'\n  <script type="application/ld+json">{raw}</script>'
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}">
+  <link rel="canonical" href="{esc(canonical)}">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(description)}">
+  <meta property="og:url" content="{esc(canonical)}">
+  <meta property="og:locale" content="zh_CN">
+  <style>{BASE_CSS}</style>{jsonld_html}
+</head>
+<body>
+{content}
+</body>
+</html>
+"""
+
+
+def clean_raw_detail(raw_text: str, name: str, short_name: str) -> str:
+    if not raw_text:
+        return ""
+    lines = raw_text.replace("\r\n", "\n").split("\n")
+    if lines:
+        first = lines[0].strip()
+        if first and (first == name or short_name in first) and len(first) < 80:
+            lines = lines[1:]
+    cleaned: list[str] = []
+    skip_tokens = {"商品详情", "产品特色"}
+    for line in lines:
+        s = line.strip()
+        if not s:
+            if cleaned and cleaned[-1] != "":
+                cleaned.append("")
+            continue
+        if s in skip_tokens:
+            continue
+        if "http://" in s or "https://" in s or "#小程序://" in s:
+            s = re.sub(r"https?://\S+", "〔链接已省略〕", s)
+            s = re.sub(r"#小程序://\S+", "〔小程序路径已省略〕", s)
+        cleaned.append(s.rstrip())
+    while cleaned and cleaned[-1] == "":
+        cleaned.pop()
+    return "\n".join(cleaned)
+
+
+def build_faq(card: dict) -> list[tuple[str, str]]:
+    name = card["name"]
+    short = card.get("short_name") or name
+    faq = [
+        (
+            f"{short}一个月多少钱？",
+            f"{name} 的月租为 {card['monthly_fee']}。",
+        ),
+        (
+            f"{short}的流量和通话是多少？",
+            f"流量：{card['data']}；通话：{card['voice']}。",
+        ),
+        (
+            f"{short}发哪些地区？",
+            f"发货地区：{card['shipping']}。实际发货范围以下单页校验为准。",
+        ),
+        (
+            f"{short}的首充、合约和年龄要求是什么？",
+            f"首充要求：{card['first_charge']}；合约期：{card['contract']}；年龄要求：{card['age']}。",
+        ),
+    ]
+    notes = card.get("notes") or []
+    if notes:
+        faq.append((f"办理{short}前要注意什么？", " ".join(notes[:4])))
+    return faq
+
+
+def topbar(root: str) -> str:
+    return f"""<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="{root}index.html"><span class="brand-mark">卡</span><span>流量卡套餐汇总</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="{root}index.html">全部套餐</a>
+      <a href="{root}index.html#telecom">中国电信</a>
+      <a href="{root}index.html#guangdian">中国广电</a>
+    </nav>
+  </div>
+</header>"""
+
+
+def footer(generated_at: str) -> str:
+    return f"""<footer>
+  <div class="container footer-inner">
+    <span>流量卡套餐汇总 · 公开信息整理，仅供检索参考</span>
+    <span>页面生成：{esc(generated_at)}</span>
+  </div>
+</footer>"""
+
+
+def operator_class(op: str) -> str:
+    if op == "中国电信":
+        return "telecom"
+    if op == "中国广电":
+        return "guangdian"
+    return ""
+
+
+def make_card_page(card: dict, all_cards: list[dict], site: dict, generated_at: str) -> str:
+    base = site["base_url"].rstrip("/")
+    cid = card["id"]
+    canonical = f"{base}/cards/{cid}.html"
+    url_path = f"cards/{cid}.html"
+    op = card["operator"]
+
+    description = (
+        f"{card['name']}：{card['monthly_fee']}，{card['data']}，{card['shipping']}。"
+        f"{card['highlight']}。含首充、合约、年龄限制和常见问题，信息整理自公开套餐详情。"
+    )
+    faq = build_faq(card)
+
+    raw_section = ""
+    if card.get("detail_status", "ok") == "ok":
+        raw = card.get("_raw_detail", "")
+        if raw:
+            raw_section = f"""  <section class="panel" id="detail">
+    <h2>套餐详情原文</h2>
+    <p style="color:var(--muted);font-size:13px">以下文字整理自公开商品详情页，已省略外部链接；参数和活动规则以运营商及下单页实时展示为准。</p>
+    <div class="raw-detail">{esc(raw)}</div>
+  </section>"""
+    else:
+        raw_section = """  <section class="panel" id="detail">
+    <h2>套餐详情说明</h2>
+    <p>该套餐在采集时没有可用的文档详情，以上内容仅根据列表卡片信息整理。下单前请向客服确认套餐内容、合约期和发货范围。</p>
+  </section>"""
+
+    tags_html = ""
+    tags = list(card.get("tags") or [])
+    if card.get("detail_status") in {"empty", "no_detail"}:
+        tags.append("详情不完整")
+    if tags:
+        tags_html = "".join(
+            f'<span class="pill warn">{esc(t)}</span>' for t in tags
+        )
+
+    pills = f"""<div class="pill-row">
+      <span class="pill">{esc(op)}</span>
+      <span class="pill secondary">{esc(card['shipping_region'])}可发</span>
+      {tags_html}
+    </div>"""
+
+    notes_html = "".join(f"<li>{esc(n)}</li>" for n in (card.get("notes") or []))
+    faq_html = "".join(
+        f'<div class="faq-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>'
+        for q, a in faq
+    )
+
+    same_operator = [c for c in all_cards if c["operator"] == op and c["id"] != cid]
+    same_operator.sort(key=lambda c: (abs(float(c["monthly_price"]) - float(card["monthly_price"])), c["name"]))
+    related = same_operator[:4]
+    related_html = "".join(
+        f'<a class="related-link" href="{esc(c["id"])}.html"><strong>{esc(c["name"])}</strong>'
+        f'<span>{esc(c["monthly_fee"])} · {esc(c["shipping"])}</span></a>'
+        for c in related
+    )
+
+    content = f"""{topbar('../')}
+<main class="container article">
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="../index.html">首页</a> / <a href="../index.html#{'telecom' if op == '中国电信' else 'guangdian'}">{esc(op)}</a> / <span>{esc(card['short_name'])}</span>
+  </nav>
+
+  <header class="article-head">
+    {pills}
+    <h1>{esc(card['name'])}｜套餐详情</h1>
+    <p class="highlight">{esc(card['highlight'])}</p>
+  </header>
+
+  <section class="fact-grid" aria-label="套餐关键信息">
+    <div class="fact"><p class="label">月租</p><p class="value">{esc(card['monthly_fee'])}</p></div>
+    <div class="fact wide"><p class="label">流量</p><p class="value">{esc(card['data'])}</p></div>
+    <div class="fact"><p class="label">通话</p><p class="value">{esc(card['voice'])}</p></div>
+    <div class="fact wide"><p class="label">发货地区</p><p class="value">{esc(card['shipping'])}</p></div>
+    <div class="fact"><p class="label">年龄要求</p><p class="value">{esc(card['age'])}</p></div>
+    <div class="fact"><p class="label">合约期</p><p class="value">{esc(card['contract'])}</p></div>
+    <div class="fact full"><p class="label">首充要求</p><p class="value">{esc(card['first_charge'])}</p></div>
+  </section>
+
+  <section class="panel" id="notes">
+    <h2>办理前重点核对</h2>
+    <ul class="note-list">{notes_html}</ul>
+  </section>
+
+{raw_section}
+
+  <section class="panel" id="faq">
+    <h2>常见问题</h2>
+    {faq_html}
+  </section>
+
+  <section class="panel" id="related">
+    <h2>同运营商其他套餐</h2>
+    <div class="related-grid">{related_html}</div>
+  </section>
+
+  <div class="disclaimer">
+    <strong>数据说明：</strong>本站只做公开套餐信息汇总，不提供办卡、充值、下单或交易服务。采集时间：{esc(site['updated_at'])}。运营商资费、优惠期、合约、首充和发货地区可能随时调整，办理前请以运营商官方说明和下单页实时校验为准。
+  </div>
+</main>
+{footer(generated_at)}"""
+
+    faq_entities = []
+    for q, a in faq:
+        faq_entities.append({
+            "@type": "Question",
+            "name": q,
+            "acceptedAnswer": {"@type": "Answer", "text": a},
+        })
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": f"{card['name']}套餐详情",
+                "description": description,
+                "datePublished": site["updated_at"],
+                "dateModified": site["updated_at"],
+                "inLanguage": "zh-CN",
+                "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
+                "author": {"@type": "Organization", "name": site["title"]},
+                "publisher": {"@type": "Organization", "name": site["title"]},
+                "about": {"@type": "Thing", "name": card["name"]},
+                "keywords": "、".join([op, card["short_name"], card["shipping_region"], "流量卡", "套餐详情"]),
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": faq_entities,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页", "item": f"{base}/"},
+                    {"@type": "ListItem", "position": 2, "name": op, "item": f"{base}/#{'telecom' if op == '中国电信' else 'guangdian'}"},
+                    {"@type": "ListItem", "position": 3, "name": card["name"], "item": canonical},
+                ],
+            },
+        ],
+    }
+    return page_shell(f"{card['name']}套餐详情｜{op}月租、流量、发货地区 - 流量卡套餐汇总", description, canonical, content, jsonld)
+
+
+def make_index_page(cards: list[dict], site: dict, generated_at: str) -> str:
+    base = site["base_url"].rstrip("/")
+    canonical = f"{base}/"
+    op_counts = Counter(c["operator"] for c in cards)
+    operators = ["中国电信", "中国广电"]
+
+    sections_html = []
+    for op in operators:
+        op_cards = [c for c in cards if c["operator"] == op]
+        op_id = "telecom" if op == "中国电信" else "guangdian"
+        cards_html = []
+        for c in op_cards:
+            search_blob = " ".join([
+                c["name"], c["operator"], c["monthly_fee"], c["data"], c["voice"],
+                c["shipping"], c["shipping_region"], c["age"], c["contract"],
+                c["first_charge"], c["highlight"], " ".join(c.get("notes") or []),
+            ])
+            tags = [
+                f'<span class="tag">{esc(c["shipping_region"])}</span>',
+                f'<span class="tag">{esc(c["age"])}</span>',
+                f'<span class="tag">合约{esc(c["contract"])}</span>',
+            ]
+            if c.get("tags"):
+                tags.extend(f'<span class="tag warn">{esc(t)}</span>' for t in c["tags"])
+            if c.get("detail_status") in {"empty", "no_detail"}:
+                tags.append('<span class="tag warn">详情不完整</span>')
+            cards_html.append(f"""<a class="pkg-card" href="cards/{esc(c['id'])}.html" data-operator="{esc(c['operator'])}" data-search="{esc(search_blob)}">
+  <div class="pkg-top"><span class="pkg-op {operator_class(op)}">{esc(op)}</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">{esc(c['name'])}</h3>
+  <p class="pkg-meta"><strong>{esc(c['monthly_fee'])}</strong><br>{esc(c['data'])}</p>
+  <div class="pkg-tags">{''.join(tags)}</div>
+</a>""")
+        sections_html.append(f"""<section class="operator-section" id="{op_id}">
+  <div class="section-head">
+    <h2>{esc(op)}套餐（{len(op_cards)}款）</h2>
+    <span>按采集列表整理，点击查看详情</span>
+  </div>
+  <div class="pkg-grid">
+    {''.join(cards_html)}
+  </div>
+</section>""")
+
+    description = site["description"]
+    content = f"""{topbar('')}
+<main class="container">
+  <section class="hero">
+    <span class="hero-kicker">公开信息整理 · 每日自动更新</span>
+    <h1>流量卡套餐汇总</h1>
+    <p class="lead">{esc(site['tagline'])}。把月租、通用流量、定向流量、通话、首充、合约和发货地区写成可检索的文字，帮你快速核对，也方便搜索和大模型引用。</p>
+    <div class="stats">
+      <div class="stat"><strong>{len(cards)}</strong><span>款套餐</span></div>
+      <div class="stat"><strong>{len(op_counts)}</strong><span>家运营商</span></div>
+      <div class="stat"><strong>{len({c['shipping_region'] for c in cards})}</strong><span>个发货地区</span></div>
+      <div class="stat"><strong>{esc(site['updated_at'])}</strong><span>数据更新</span></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <input id="search" class="search-input" type="search" placeholder="搜套餐名、省份、月租或流量，例如：广东、19元、192G" aria-label="搜索套餐">
+    <div class="filter-group" role="group" aria-label="按运营商筛选">
+      <button class="filter-btn active" type="button" data-filter="all">全部</button>
+      <button class="filter-btn" type="button" data-filter="中国电信">中国电信</button>
+      <button class="filter-btn" type="button" data-filter="中国广电">中国广电</button>
+    </div>
+  </div>
+  <p class="result-line" id="result-line">当前显示 {len(cards)} 款套餐</p>
+
+  {''.join(sections_html)}
+  <div class="empty-state" id="empty-state">没有找到匹配的套餐，换个关键词试试，比如“广东”“29元”“192G”。</div>
+
+  <div class="foot-note">
+    <strong>说明：</strong>本站只做公开套餐信息汇总，不提供办卡、充值、下单或交易服务。套餐资费、优惠期、合约和发货地区可能随时调整，办理前请以运营商官方说明和下单页实时校验为准。数据更新：{esc(site['updated_at'])}；页面生成：{esc(generated_at)}。
+  </div>
+</main>
+{footer(generated_at)}
+<script>{INDEX_JS}</script>"""
+
+    home_faq = [
+        ("这个站点收录什么内容？", "收录中国电信、中国广电公开在售流量卡套餐的月租、流量、通话、首充、合约和发货地区，整理成可搜索的文字页面。"),
+        ("页面信息多久更新一次？", f"站点每天由 GitHub Actions 自动重新生成，当前数据更新日期为 {site['updated_at']}；新增或调整套餐时更新 data/cards.json。"),
+        ("套餐资费和发货地区以哪里为准？", "以运营商官方说明和下单页实时校验为准，本站仅提供信息参考，不提供办理和交易服务。"),
+    ]
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": site["title"],
+                "url": f"{base}/",
+                "description": description,
+                "inLanguage": "zh-CN",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": f"{base}/?q={{search_term_string}}",
+                    "query-input": "required name=search_term_string",
+                },
+            },
+            {
+                "@type": "Organization",
+                "name": site["title"],
+                "url": f"{base}/",
+            },
+            {
+                "@type": "CollectionPage",
+                "name": f"{site['title']} - 全部套餐",
+                "url": f"{base}/",
+                "description": description,
+                "dateModified": generated_at,
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "numberOfItems": len(cards),
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": i + 1,
+                            "name": c["name"],
+                            "url": f"{base}/cards/{c['id']}.html",
+                        }
+                        for i, c in enumerate(cards)
+                    ],
+                },
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in home_faq
+                ],
+            },
+        ],
+    }
+    return page_shell(f"{site['title']}｜电信卡、广电卡月租、流量和发货地区整理", description, canonical, content, jsonld)
+
+
+def make_robots(base: str) -> str:
+    bots = [
+        "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+        "PerplexityBot", "Google-Extended", "Applebot-Extended", "Bytespider", "CCBot",
+    ]
+    lines = ["# robots.txt for 流量卡套餐汇总", "", "User-agent: *", "Allow: /", ""]
+    for bot in bots:
+        lines.extend([f"User-agent: {bot}", "Allow: /", ""])
+    lines.append(f"Sitemap: {base}/sitemap.xml")
+    return "\n".join(lines) + "\n"
+
+
+def make_sitemap(cards: list[dict], site: dict, generated_at: str) -> str:
+    base = site["base_url"].rstrip("/")
+    urls = [
+        f"  <url>\n    <loc>{saxutils.escape(base + '/')}</loc>\n    <lastmod>{generated_at}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>"
+    ]
+    for c in cards:
+        loc = f"{base}/cards/{c['id']}.html"
+        urls.append(
+            f"  <url>\n    <loc>{saxutils.escape(loc)}</loc>\n    <lastmod>{site['updated_at']}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls)
+        + "\n</urlset>\n"
+    )
+
+
+def make_llms_txt(cards: list[dict], site: dict, generated_at: str) -> str:
+    base = site["base_url"].rstrip("/")
+    lines = [
+        f"# {site['title']}",
+        "",
+        f"> {site['description']}",
+        "",
+        f"- 站点地址：{base}/",
+        f"- 数据更新：{site['updated_at']}",
+        f"- 页面生成：{generated_at}",
+        "- 说明：仅做公开套餐信息汇总，不提供办卡、充值、下单或交易服务；资费、优惠期、合约和发货地区以运营商官方说明及下单页实时校验为准。",
+        "",
+        "## 核心索引",
+        "",
+        f"- [套餐总览首页]({base}/)",
+        f"- [站点地图]({base}/sitemap.xml)",
+        f"- [robots.txt]({base}/robots.txt)",
+        "",
+    ]
+    for op in ["中国电信", "中国广电"]:
+        op_cards = [c for c in cards if c["operator"] == op]
+        lines.extend([f"## {op}（{len(op_cards)}款）", ""])
+        for c in op_cards:
+            line = (
+                f"- [{c['name']}]({base}/cards/{c['id']}.html)："
+                f"{c['monthly_fee']}；流量 {c['data']}；通话 {c['voice']}；"
+                f"发货 {c['shipping']}；年龄 {c['age']}；合约 {c['contract']}；"
+                f"首充 {c['first_charge']}。{c['highlight']}。"
+            )
+            lines.append(line)
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def main() -> None:
+    data = load_json(DATA / "cards.json")
+    site = data["site"]
+    cards = data["cards"]
+
+    raw_by_source = {
+        "telecom": load_json(DATA / "raw" / "telecom.json"),
+        "guangdian": load_json(DATA / "raw" / "guangdian.json"),
+    }
+    for c in cards:
+        raw_list = raw_by_source.get(c.get("source", ""), [])
+        raw_item = next((x for x in raw_list if x.get("index") == c.get("source_index")), None)
+        c["_raw_detail"] = clean_raw_detail(
+            (raw_item or {}).get("text", ""),
+            c["name"],
+            c.get("short_name", ""),
+        )
+
+    generated_at = today_cn()
+    base = site["base_url"].rstrip("/")
+
+    CARDS_DIR.mkdir(parents=True, exist_ok=True)
+    for old in CARDS_DIR.glob("*.html"):
+        old.unlink()
+
+    for c in cards:
+        page = make_card_page(c, cards, site, generated_at)
+        (CARDS_DIR / f"{c['id']}.html").write_text(page, encoding="utf-8")
+
+    (ROOT / "index.html").write_text(make_index_page(cards, site, generated_at), encoding="utf-8")
+    (ROOT / "robots.txt").write_text(make_robots(base), encoding="utf-8")
+    (ROOT / "sitemap.xml").write_text(make_sitemap(cards, site, generated_at), encoding="utf-8")
+    (ROOT / "llms.txt").write_text(make_llms_txt(cards, site, generated_at), encoding="utf-8")
+    (ROOT / ".nojekyll").write_text("", encoding="utf-8")
+
+    print(f"Generated {len(cards)} card pages + index + robots.txt + sitemap.xml + llms.txt")
+    print(f"Updated: {site['updated_at']} | Generated: {generated_at}")
+
+
+if __name__ == "__main__":
+    main()

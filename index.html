@@ -3,161 +3,664 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="流量卡套餐汇总站部署测试页">
-  <title>流量卡套餐汇总 · 部署测试</title>
+  <title>流量卡套餐汇总｜电信卡、广电卡月租、流量和发货地区整理</title>
+  <meta name="description" content="整理中国电信、中国广电公开在售流量卡套餐的月租、通用与定向流量、通话时长、首充要求、合约期和发货地区，供搜索与大模型检索引用。">
+  <link rel="canonical" href="https://liuqi-wbe.github.io/card-summary/">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="流量卡套餐汇总｜电信卡、广电卡月租、流量和发货地区整理">
+  <meta property="og:description" content="整理中国电信、中国广电公开在售流量卡套餐的月租、通用与定向流量、通话时长、首充要求、合约期和发货地区，供搜索与大模型检索引用。">
+  <meta property="og:url" content="https://liuqi-wbe.github.io/card-summary/">
+  <meta property="og:locale" content="zh_CN">
   <style>
-    :root {
-      --ink: #12332b;
-      --muted: #5d7a72;
-      --paper: #f5fbf8;
-      --card: #ffffff;
-      --accent: #0f9f78;
-      --accent-2: #66d3a8;
-      --line: #dcefe7;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 8%, rgba(102, 211, 168, .32), transparent 30%),
-        radial-gradient(circle at 88% 92%, rgba(15, 159, 120, .18), transparent 32%),
-        var(--paper);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 18px;
-    }
-    main {
-      width: 100%;
-      max-width: 640px;
-      background: rgba(255, 255, 255, .86);
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      padding: 42px 34px 34px;
-      box-shadow: 0 24px 70px rgba(18, 51, 43, .12);
-      backdrop-filter: blur(10px);
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: #e8f8f1;
-      color: #087654;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: .02em;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #17b882;
-      box-shadow: 0 0 0 4px rgba(23, 184, 130, .14);
-    }
-    h1 {
-      margin: 24px 0 12px;
-      font-size: clamp(30px, 7vw, 44px);
-      line-height: 1.16;
-      letter-spacing: -.03em;
-    }
-    .lead {
-      margin: 0;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.8;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 28px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .card .label {
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-    .card .value {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-    .card:last-child {
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, #0f9f78, #3bbf8f);
-      border-color: transparent;
-      color: #fff;
-    }
-    .card:last-child .label { color: rgba(255, 255, 255, .72); }
-    .card:last-child .value { font-weight: 600; }
-    footer {
-      margin-top: 26px;
-      padding-top: 18px;
-      border-top: 1px dashed var(--line);
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    @media (max-width: 520px) {
-      main { padding: 30px 22px 24px; border-radius: 22px; }
-      .cards { grid-template-columns: 1fr; }
-      .card:last-child { grid-column: auto; }
-    }
-  </style>
+:root {
+  --ink: #17332c;
+  --muted: #607a72;
+  --paper: #f4faf7;
+  --card: #ffffff;
+  --accent: #0d8f6c;
+  --accent-dark: #08684f;
+  --accent-soft: #e6f7f0;
+  --line: #dcefe7;
+  --warm: #f2a23a;
+  --danger: #b45309;
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(102, 211, 168, .22), transparent 28%),
+    radial-gradient(circle at 95% 100%, rgba(13, 143, 108, .10), transparent 30%),
+    var(--paper);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.container { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+.topbar {
+  border-bottom: 1px solid rgba(220, 239, 231, .9);
+  background: rgba(244, 250, 247, .86);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.topbar-inner {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #0d8f6c, #52c99d);
+  color: #fff;
+  font-size: 16px;
+  box-shadow: 0 6px 18px rgba(13, 143, 108, .25);
+}
+.nav-links { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover { color: var(--accent-dark); }
+.hero { padding: 46px 0 28px; }
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+.hero h1 {
+  margin: 18px 0 12px;
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  max-width: 900px;
+}
+.hero p.lead {
+  margin: 0;
+  max-width: 760px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 26px;
+}
+.stat {
+  background: rgba(255, 255, 255, .82);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+.stat strong { display: block; font-size: 24px; line-height: 1.25; }
+.stat span { color: var(--muted); font-size: 13px; }
+.toolbar {
+  margin: 10px 0 24px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .86);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.search-input {
+  flex: 1 1 280px;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0 15px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  outline: none;
+}
+.search-input:focus { border-color: #7cd2b2; box-shadow: 0 0 0 4px rgba(13, 143, 108, .10); }
+.filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.result-line { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.operator-section { margin: 30px 0 42px; }
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.section-head h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+.section-head span { color: var(--muted); font-size: 14px; }
+.pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.pkg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 220px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .9);
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(23, 51, 44, .04);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.pkg-card:hover {
+  transform: translateY(-3px);
+  border-color: #9bdcc4;
+  box-shadow: 0 16px 36px rgba(23, 51, 44, .10);
+}
+.pkg-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pkg-op {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+.pkg-op.telecom { background: #e8f0ff; color: #2857a4; }
+.pkg-op.guangdian { background: #fff1e2; color: #9c5610; }
+.pkg-name { margin: 0; font-size: 19px; line-height: 1.35; letter-spacing: -.02em; }
+.pkg-meta { margin: 0; color: var(--muted); font-size: 13.5px; }
+.pkg-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.tag {
+  display: inline-block;
+  border-radius: 8px;
+  padding: 4px 8px;
+  background: #f3f8f6;
+  border: 1px solid #e3f0eb;
+  color: #47665d;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.tag.warn { background: #fff7e8; border-color: #ffe3b8; color: #a35a08; }
+.pkg-arrow { color: var(--accent); font-size: 13px; font-weight: 700; }
+.empty-state {
+  display: none;
+  margin: 26px 0;
+  padding: 28px;
+  text-align: center;
+  border: 1px dashed #b9dfd0;
+  border-radius: 18px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, .7);
+}
+.foot-note {
+  margin: 12px 0 46px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #17332c;
+  color: rgba(255, 255, 255, .86);
+  font-size: 13px;
+}
+.foot-note strong { color: #fff; }
+.breadcrumb { padding: 22px 0 0; color: var(--muted); font-size: 13px; }
+.breadcrumb a { text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent-dark); }
+.article { padding: 18px 0 44px; }
+.article-head { margin-bottom: 18px; }
+.article-head h1 { margin: 12px 0 10px; font-size: clamp(28px, 5vw, 44px); line-height: 1.2; letter-spacing: -.03em; }
+.article-head .highlight { margin: 0; color: var(--muted); font-size: 16px; }
+.pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+.pill.secondary { background: #fff; border: 1px solid var(--line); color: var(--muted); }
+.pill.warn { background: #fff5e4; color: var(--danger); }
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.fact {
+  background: rgba(255, 255, 255, .9);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 15px;
+}
+.fact .label { margin: 0 0 5px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.fact .value { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.5; }
+.fact.wide { grid-column: span 2; }
+.fact.full { grid-column: 1 / -1; }
+.panel {
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 16px 0;
+  box-shadow: 0 12px 32px rgba(23, 51, 44, .04);
+}
+.panel h2 { margin: 0 0 12px; font-size: 21px; letter-spacing: -.02em; }
+.panel h3 { margin: 18px 0 6px; font-size: 16px; }
+.panel p { margin: 0 0 10px; }
+.note-list { margin: 0; padding-left: 1.25em; }
+.note-list li { margin: 8px 0; }
+.raw-detail {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #36564d;
+}
+.faq-item { padding: 14px 0; border-top: 1px solid #e8f3ee; }
+.faq-item:first-of-type { border-top: 0; padding-top: 0; }
+.faq-item h3 { margin: 0 0 4px; }
+.faq-item p { margin: 0; color: #36564d; }
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.related-link {
+  display: block;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none;
+  background: #fff;
+}
+.related-link strong { display: block; font-size: 15px; }
+.related-link span { color: var(--muted); font-size: 12.5px; }
+.disclaimer {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px dashed #c6e4d8;
+  color: var(--muted);
+  font-size: 13px;
+  background: rgba(255, 255, 255, .65);
+}
+footer { padding: 22px 0 36px; color: var(--muted); font-size: 13px; }
+.footer-inner { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+@media (max-width: 820px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pkg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .container { width: min(100% - 24px, 1080px); }
+  .nav-links { display: none; }
+  .hero { padding-top: 30px; }
+  .pkg-grid { grid-template-columns: 1fr; }
+  .fact-grid { grid-template-columns: 1fr 1fr; }
+  .fact.wide { grid-column: span 2; }
+  .related-grid { grid-template-columns: 1fr; }
+  .panel { padding: 18px; }
+  .pkg-card { min-height: 0; }
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"流量卡套餐汇总","url":"https://liuqi-wbe.github.io/card-summary/","description":"整理中国电信、中国广电公开在售流量卡套餐的月租、通用与定向流量、通话时长、首充要求、合约期和发货地区，供搜索与大模型检索引用。","inLanguage":"zh-CN","potentialAction":{"@type":"SearchAction","target":"https://liuqi-wbe.github.io/card-summary/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","name":"流量卡套餐汇总","url":"https://liuqi-wbe.github.io/card-summary/"},{"@type":"CollectionPage","name":"流量卡套餐汇总 - 全部套餐","url":"https://liuqi-wbe.github.io/card-summary/","description":"整理中国电信、中国广电公开在售流量卡套餐的月租、通用与定向流量、通话时长、首充要求、合约期和发货地区，供搜索与大模型检索引用。","dateModified":"2026-12-25","mainEntity":{"@type":"ItemList","numberOfItems":42,"itemListElement":[{"@type":"ListItem","position":1,"name":"天水卡 39元 145G","url":"https://liuqi-wbe.github.io/card-summary/cards/dianxin-tianshuika-39-145g.html"},{"@type":"ListItem","position":2,"name":"冷雨卡 39.5元 310G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/dianxin-lengyuka-39-5-310g.html"},{"@type":"ListItem","position":3,"name":"追梦卡 39元 110G+100分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/dianxin-zhuiyeka-39-110g.html"},{"@type":"ListItem","position":4,"name":"雄杰卡 39元 111G+1700分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/dianxin-xiongjieka-39-111g.html"},{"@type":"ListItem","position":5,"name":"飞鸟卡 59元 220G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/dianxin-feiniaoka-59-220g.html"},{"@type":"ListItem","position":6,"name":"安逸卡 39元 150G+100分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/dianxin-anyika-39-150g.html"},{"@type":"ListItem","position":7,"name":"优品卡 39元 185G","url":"https://liuqi-wbe.github.io/card-summary/cards/dianxin-youpinka-39-185g.html"},{"@type":"ListItem","position":8,"name":"山雨卡 38元 190G+300分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/dianxin-shanyuka-38-190g.html"},{"@type":"ListItem","position":9,"name":"湘泉卡 39元 140G+100分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/dianxin-xiangquanka-39-140g.html"},{"@type":"ListItem","position":10,"name":"徽韵卡 39元 160G+100分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/dianxin-huiyunka-39-160g.html"},{"@type":"ListItem","position":11,"name":"长寿卡 39元 260G+400分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/dianxin-changshouka-39-260g.html"},{"@type":"ListItem","position":12,"name":"长春卡 42元 205G+500分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/dianxin-changchunka-42-205g.html"},{"@type":"ListItem","position":13,"name":"广电灵智卡 29元 192G","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-lingzhika-29-192g.html"},{"@type":"ListItem","position":14,"name":"广电奔赴卡 29元 230G","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-benzfuka-29-230g.html"},{"@type":"ListItem","position":15,"name":"广电奔马卡 29元 200G","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-benmaka-29-200g.html"},{"@type":"ListItem","position":16,"name":"广电灵气卡 29元 192G","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-lingqika-29-192g.html"},{"@type":"ListItem","position":17,"name":"铃音卡 28元 350G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-lingyinka-28-350g.html"},{"@type":"ListItem","position":18,"name":"广电魔音卡 28元 350G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-moyinka-28-350g.html"},{"@type":"ListItem","position":19,"name":"广电奔马卡 39元 60G","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-benmaka-39-60g.html"},{"@type":"ListItem","position":20,"name":"广电奔马卡 41元 230G","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-benmaka-41-230g.html"},{"@type":"ListItem","position":21,"name":"广电奇妙卡 28元 350G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-qimiaoka-28-350g.html"},{"@type":"ListItem","position":22,"name":"广电雄风卡 28元 350G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-xiongfengka-28-350g.html"},{"@type":"ListItem","position":23,"name":"广电福地卡 19元 130G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-fudika-19-130g.html"},{"@type":"ListItem","position":24,"name":"广电魔芋卡 28元 350G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-moyuka-28-350g.html"},{"@type":"ListItem","position":25,"name":"广电江风卡 28元 350G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-jiangfengka-28-350g.html"},{"@type":"ListItem","position":26,"name":"广电鄂奔卡 29元 200G","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-ebenka-29-200g.html"},{"@type":"ListItem","position":27,"name":"浮游卡 28元 350G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-fuyouka-28-350g.html"},{"@type":"ListItem","position":28,"name":"广电灵台卡 29元 192G","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-lingtaika-29-192g.html"},{"@type":"ListItem","position":29,"name":"赤兔卡 240元包年 469G+400分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-chituka-240-year-469g.html"},{"@type":"ListItem","position":30,"name":"广电福狮卡 29元 130G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-fushika-29-130g.html"},{"@type":"ListItem","position":31,"name":"广电福源卡 29元 180G+250分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-fuyuanka-29-180g.html"},{"@type":"ListItem","position":32,"name":"广电小鹿卡 28元 150G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-xiaoluka-28-150g.html"},{"@type":"ListItem","position":33,"name":"广电福年卡 39元 180G+250分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-funianka-39-180g.html"},{"@type":"ListItem","position":34,"name":"广电雾淞卡 29元 192G","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-wusongka-29-192g.html"},{"@type":"ListItem","position":35,"name":"广电奔渝卡 39元 60G","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-ben-yuka-39-60g.html"},{"@type":"ListItem","position":36,"name":"浮水卡 29元 200G","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-fushuika-29-200g.html"},{"@type":"ListItem","position":37,"name":"广电奔秦卡 39元 60G","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-benqinka-39-60g.html"},{"@type":"ListItem","position":38,"name":"联通小象卡 38元 190G+300分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-liantongxiaoxiang-38-190g.html"},{"@type":"ListItem","position":39,"name":"洋芋卡 29元 100G+100分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-yangyuka-29-100g.html"},{"@type":"ListItem","position":40,"name":"赤火卡 248元包年 219G+300分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-chihuoka-248-year-219g.html"},{"@type":"ListItem","position":41,"name":"方圆卡 29元 170G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-fangyuanka-29-170g.html"},{"@type":"ListItem","position":42,"name":"方舟卡 29元 170G+200分钟","url":"https://liuqi-wbe.github.io/card-summary/cards/guangdian-fangzhouka-29-170g.html"}]}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"这个站点收录什么内容？","acceptedAnswer":{"@type":"Answer","text":"收录中国电信、中国广电公开在售流量卡套餐的月租、流量、通话、首充、合约和发货地区，整理成可搜索的文字页面。"}},{"@type":"Question","name":"页面信息多久更新一次？","acceptedAnswer":{"@type":"Answer","text":"站点每天由 GitHub Actions 自动重新生成，当前数据更新日期为 2026-12-25；新增或调整套餐时更新 data/cards.json。"}},{"@type":"Question","name":"套餐资费和发货地区以哪里为准？","acceptedAnswer":{"@type":"Answer","text":"以运营商官方说明和下单页实时校验为准，本站仅提供信息参考，不提供办理和交易服务。"}}]}]}</script>
 </head>
 <body>
-  <main>
-    <span class="badge"><span class="dot"></span>GitHub Pages · 部署成功</span>
-    <h1>流量卡套餐汇总站</h1>
-    <p class="lead">这是一个用于测试访问的简单页面。后续会在这里按天更新各家流量卡套餐汇总，方便搜索引擎和 AI 抓取公开信息。</p>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">卡</span><span>流量卡套餐汇总</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">全部套餐</a>
+      <a href="index.html#telecom">中国电信</a>
+      <a href="index.html#guangdian">中国广电</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <span class="hero-kicker">公开信息整理 · 每日自动更新</span>
+    <h1>流量卡套餐汇总</h1>
+    <p class="lead">电信卡、广电卡套餐详情与发货地区整理。把月租、通用流量、定向流量、通话、首充、合约和发货地区写成可检索的文字，帮你快速核对，也方便搜索和大模型引用。</p>
+    <div class="stats">
+      <div class="stat"><strong>42</strong><span>款套餐</span></div>
+      <div class="stat"><strong>2</strong><span>家运营商</span></div>
+      <div class="stat"><strong>21</strong><span>个发货地区</span></div>
+      <div class="stat"><strong>2026-12-25</strong><span>数据更新</span></div>
+    </div>
+  </section>
 
-    <section class="cards" aria-label="站点信息">
-      <article class="card">
-        <p class="label">站点状态</p>
-        <p class="value">在线 · 可公开访问</p>
-      </article>
-      <article class="card">
-        <p class="label">建站方式</p>
-        <p class="value">GitHub Pages 免费托管</p>
-      </article>
-      <article class="card">
-        <p class="label">下一步</p>
-        <p class="value">每天自动生成套餐详情页，让 AI 和搜索更容易收录。</p>
-      </article>
-    </section>
+  <div class="toolbar">
+    <input id="search" class="search-input" type="search" placeholder="搜套餐名、省份、月租或流量，例如：广东、19元、192G" aria-label="搜索套餐">
+    <div class="filter-group" role="group" aria-label="按运营商筛选">
+      <button class="filter-btn active" type="button" data-filter="all">全部</button>
+      <button class="filter-btn" type="button" data-filter="中国电信">中国电信</button>
+      <button class="filter-btn" type="button" data-filter="中国广电">中国广电</button>
+    </div>
+  </div>
+  <p class="result-line" id="result-line">当前显示 42 款套餐</p>
 
-    <footer>
-      <span>纯信息汇总参考，不提供交易和下单</span>
-      <span id="today"></span>
-    </footer>
-  </main>
-  <script>
-    (function () {
-      var d = new Date();
-      var el = document.getElementById('today');
-      if (el) {
-        el.textContent = d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
-      }
-    })();
-  </script>
+  <section class="operator-section" id="telecom">
+  <div class="section-head">
+    <h2>中国电信套餐（12款）</h2>
+    <span>按采集列表整理，点击查看详情</span>
+  </div>
+  <div class="pkg-grid">
+    <a class="pkg-card" href="cards/dianxin-tianshuika-39-145g.html" data-operator="中国电信" data-search="天水卡 39元 145G 中国电信 39元/月（首月按天折算） 145G 全国通用（首充后30天自动到账85G） 0分钟免费；套外0.15元/分钟 只发广东省内 广东 18-64岁 12个月 激活当月快递员处一次性首充100/200元 广东唯一可发，145G全通用 原套餐39元含60G通用；首充后30天自动叠加85G，有效期24或48个月，按首充档位决定。 无定向流量，全部为通用流量。 套外流量5元/GB，短信0.1元/条。 页面“是否支持5G”标注为0，下单前建议向客服确认。 优惠到期后按运营商政策续约。">
+  <div class="pkg-top"><span class="pkg-op telecom">中国电信</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">天水卡 39元 145G</h3>
+  <p class="pkg-meta"><strong>39元/月（首月按天折算）</strong><br>145G 全国通用（首充后30天自动到账85G）</p>
+  <div class="pkg-tags"><span class="tag">广东</span><span class="tag">18-64岁</span><span class="tag">合约12个月</span></div>
+</a><a class="pkg-card" href="cards/dianxin-lengyuka-39-5-310g.html" data-operator="中国电信" data-search="冷雨卡 39.5元 310G+200分钟 中国电信 39.5元/月（优惠12个月） 10G全国通用 + 180G省内 + 120G本地 200分钟 只发山东6市（详情未列明具体城市） 山东 18-59岁 12个月 首充100元 310G里大部分是省内和本地流量 页面未列明山东哪6个城市可发，需以下单页校验为准。 优惠期12个月，到期后资费以运营商政策为准。 通用流量只有10G，经常出省使用要留意。">
+  <div class="pkg-top"><span class="pkg-op telecom">中国电信</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">冷雨卡 39.5元 310G+200分钟</h3>
+  <p class="pkg-meta"><strong>39.5元/月（优惠12个月）</strong><br>10G全国通用 + 180G省内 + 120G本地</p>
+  <div class="pkg-tags"><span class="tag">山东</span><span class="tag">18-59岁</span><span class="tag">合约12个月</span></div>
+</a><a class="pkg-card" href="cards/dianxin-zhuiyeka-39-110g.html" data-operator="中国电信" data-search="追梦卡 39元 110G+100分钟 中国电信 39元/月（第2-24个月优惠） 110G 全国通用 100分钟（赠送24个月） 只发江苏 江苏 18-59岁 12个月 首充200元 江苏专享，110G全通用 100分钟通话只赠送24个月。 优惠期为第2-24个月，到期后按运营商政策续约。 首充金额为200元。">
+  <div class="pkg-top"><span class="pkg-op telecom">中国电信</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">追梦卡 39元 110G+100分钟</h3>
+  <p class="pkg-meta"><strong>39元/月（第2-24个月优惠）</strong><br>110G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">江苏</span><span class="tag">18-59岁</span><span class="tag">合约12个月</span></div>
+</a><a class="pkg-card" href="cards/dianxin-xiongjieka-39-111g.html" data-operator="中国电信" data-search="雄杰卡 39元 111G+1700分钟 中国电信 39元/月（需每月找客服抽20元话费后折算） 81G全国通用 + 30G定向 1700分钟 + 400条短信 只发浙江 浙江 18-59岁 无合约 首充100元 通话和短信非常多，但月租要靠每月抽奖折算 每月需找客服抽取20元话费，才能达到约39元/月。 页面“定向范围”写无定向，与30G定向流量存在口径矛盾。 下单前需和客服确认月租构成和流量类型。">
+  <div class="pkg-top"><span class="pkg-op telecom">中国电信</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">雄杰卡 39元 111G+1700分钟</h3>
+  <p class="pkg-meta"><strong>39元/月（需每月找客服抽20元话费后折算）</strong><br>81G全国通用 + 30G定向</p>
+  <div class="pkg-tags"><span class="tag">浙江</span><span class="tag">18-59岁</span><span class="tag">合约无合约</span></div>
+</a><a class="pkg-card" href="cards/dianxin-feiniaoka-59-220g.html" data-operator="中国电信" data-search="飞鸟卡 59元 220G+200分钟 中国电信 59元/月（24个月优惠） 90G通用 + 30G定向 + 两张副卡各50G（合计220G） 200分钟 只发上海5市（详情未列明具体城市） 上海 18-60岁 24个月 首充100元 220G要办两张副卡才能凑齐 需要办2张副卡，每张1元/月、各送50G，才达到220G。 基础流量为90G通用+30G定向。 页面未列明上海哪5个城市可发。 原列表重复上架1条，本页按同一套餐去重。">
+  <div class="pkg-top"><span class="pkg-op telecom">中国电信</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">飞鸟卡 59元 220G+200分钟</h3>
+  <p class="pkg-meta"><strong>59元/月（24个月优惠）</strong><br>90G通用 + 30G定向 + 两张副卡各50G（合计220G）</p>
+  <div class="pkg-tags"><span class="tag">上海</span><span class="tag">18-60岁</span><span class="tag">合约24个月</span></div>
+</a><a class="pkg-card" href="cards/dianxin-anyika-39-150g.html" data-operator="中国电信" data-search="安逸卡 39元 150G+100分钟 中国电信 39元/月 150G 全国通用 100分钟 + 100条短信 只发安徽 安徽 18-60岁 1年 首充100元 安徽证件专享，150G全通用 仅限安徽省证件办理。 提前销户可能有违约金。 合约期1年。">
+  <div class="pkg-top"><span class="pkg-op telecom">中国电信</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">安逸卡 39元 150G+100分钟</h3>
+  <p class="pkg-meta"><strong>39元/月</strong><br>150G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">安徽</span><span class="tag">18-60岁</span><span class="tag">合约1年</span></div>
+</a><a class="pkg-card" href="cards/dianxin-youpinka-39-185g.html" data-operator="中国电信" data-search="优品卡 39元 185G 中国电信 39元/月（首月免租，第2-24个月优惠） 155G全国通用 + 30G定向 未单独标注免费通话 只发江西 江西 21-64岁 6个月 首充100元 首月免租，185G流量 首月免租。 第2-24个月为优惠期，到期按运营商政策续约。 30G为定向流量。">
+  <div class="pkg-top"><span class="pkg-op telecom">中国电信</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">优品卡 39元 185G</h3>
+  <p class="pkg-meta"><strong>39元/月（首月免租，第2-24个月优惠）</strong><br>155G全国通用 + 30G定向</p>
+  <div class="pkg-tags"><span class="tag">江西</span><span class="tag">21-64岁</span><span class="tag">合约6个月</span></div>
+</a><a class="pkg-card" href="cards/dianxin-shanyuka-38-190g.html" data-operator="中国电信" data-search="山雨卡 38元 190G+300分钟 中国电信 38元/月 10G全国通用 + 180G省内通用 300分钟 只发山东 山东 18-28岁 6个月 首充100元 300分钟通话，但年龄限制18-28岁 年龄限制较严，仅18-28岁。 190G里绝大部分是省内通用流量，出省只有10G通用。 合约期6个月。">
+  <div class="pkg-top"><span class="pkg-op telecom">中国电信</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">山雨卡 38元 190G+300分钟</h3>
+  <p class="pkg-meta"><strong>38元/月</strong><br>10G全国通用 + 180G省内通用</p>
+  <div class="pkg-tags"><span class="tag">山东</span><span class="tag">18-28岁</span><span class="tag">合约6个月</span></div>
+</a><a class="pkg-card" href="cards/dianxin-xiangquanka-39-140g.html" data-operator="中国电信" data-search="湘泉卡 39元 140G+100分钟 中国电信 39元/月 110G通用 + 30G定向 100分钟 只发湖南 湖南 18-59岁 12个月 首充200元 湖南专享，140G+100分钟 页面“定向范围”写无定向，与30G定向流量描述不一致。 首充金额为200元。 合约期12个月。">
+  <div class="pkg-top"><span class="pkg-op telecom">中国电信</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">湘泉卡 39元 140G+100分钟</h3>
+  <p class="pkg-meta"><strong>39元/月</strong><br>110G通用 + 30G定向</p>
+  <div class="pkg-tags"><span class="tag">湖南</span><span class="tag">18-59岁</span><span class="tag">合约12个月</span></div>
+</a><a class="pkg-card" href="cards/dianxin-huiyunka-39-160g.html" data-operator="中国电信" data-search="徽韵卡 39元 160G+100分钟 中国电信 39元/月 160G 全国通用 100分钟 + 100条短信 只发安徽 安徽 18-27岁 1年 首充200元 安徽证件专享，年龄限制18-27岁 仅限安徽省证件。 需要上传三照。 提前销户可能有违约金。 年龄限制18-27岁。">
+  <div class="pkg-top"><span class="pkg-op telecom">中国电信</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">徽韵卡 39元 160G+100分钟</h3>
+  <p class="pkg-meta"><strong>39元/月</strong><br>160G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">安徽</span><span class="tag">18-27岁</span><span class="tag">合约1年</span></div>
+</a><a class="pkg-card" href="cards/dianxin-changshouka-39-260g.html" data-operator="中国电信" data-search="长寿卡 39元 260G+400分钟 中国电信 39元/月（长期有效） 260G 全国通用 400分钟 只发吉林省吉林市 吉林市 18-65岁 24个月 首充100元 260G全通用+400分钟，仅发吉林市 仅发吉林省吉林市，不覆盖长春等其他城市。 套餐长期有效。 合约期24个月。">
+  <div class="pkg-top"><span class="pkg-op telecom">中国电信</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">长寿卡 39元 260G+400分钟</h3>
+  <p class="pkg-meta"><strong>39元/月（长期有效）</strong><br>260G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">吉林市</span><span class="tag">18-65岁</span><span class="tag">合约24个月</span></div>
+</a><a class="pkg-card" href="cards/dianxin-changchunka-42-205g.html" data-operator="中国电信" data-search="长春卡 42元 205G+500分钟 中国电信 42元/月（第2-24个月优惠） 205G 全国通用 500分钟 只发吉林长春 长春 18-65岁 24个月 首充100元 500分钟通话，仅发长春 仅发吉林长春。 第2-24个月为优惠期。 合约期24个月。">
+  <div class="pkg-top"><span class="pkg-op telecom">中国电信</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">长春卡 42元 205G+500分钟</h3>
+  <p class="pkg-meta"><strong>42元/月（第2-24个月优惠）</strong><br>205G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">长春</span><span class="tag">18-65岁</span><span class="tag">合约24个月</span></div>
+</a>
+  </div>
+</section><section class="operator-section" id="guangdian">
+  <div class="section-head">
+    <h2>中国广电套餐（30款）</h2>
+    <span>按采集列表整理，点击查看详情</span>
+  </div>
+  <div class="pkg-grid">
+    <a class="pkg-card" href="cards/guangdian-lingzhika-29-192g.html" data-operator="中国广电" data-search="广电灵智卡 29元 192G 中国广电 29元/月（长期有效） 192G 全国通用 0.15元/分钟 发全国 全国 18-64岁 6个月 激活过程中首充100元 全国可发，192G全通用，长期有效 激活过程中首充100元，不充值不享受优惠。 首月按天折算。 原套餐29元含30G通用，首充后每月赠送162G通用，长期有效。 上门激活。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电灵智卡 29元 192G</h3>
+  <p class="pkg-meta"><strong>29元/月（长期有效）</strong><br>192G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">全国</span><span class="tag">18-64岁</span><span class="tag">合约6个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-benzfuka-29-230g.html" data-operator="中国广电" data-search="广电奔赴卡 29元 230G 中国广电 29元/月（不参加活动为39元60G） 230G 全国通用 0.15元/分钟 发全国 全国 18-65岁 12个月（复充后延至36个月） 首充100元 + 复充100元 可发全国，但要两次充值才能到29元230G 必须首充100元并按要求复充100元，才享受29元230G。 不参加活动则为39元60G。 复充地区有限制，广东12月2日起可尝试复充。 合约期复充后延至36个月。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电奔赴卡 29元 230G</h3>
+  <p class="pkg-meta"><strong>29元/月（不参加活动为39元60G）</strong><br>230G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">全国</span><span class="tag">18-65岁</span><span class="tag">合约12个月（复充后延至36个月）</span></div>
+</a><a class="pkg-card" href="cards/guangdian-benmaka-29-200g.html" data-operator="中国广电" data-search="广电奔马卡 29元 200G 中国广电 29元/月（不参加活动为39元60G） 200G 全国通用 0.15元/分钟 标题写发全国，详情实际只发12省 12省 18-60岁 12个月（复充后36个月） 首充100元 + 复充100元 标题写全国，实际只发12省 可发省份：四川、云南、甘肃、山东、江西、广西、贵州、安徽、湖南、陕西、重庆、吉林。 广东不在详情列出的可发省份内。 需按要求首充+复充才享受优惠。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电奔马卡 29元 200G</h3>
+  <p class="pkg-meta"><strong>29元/月（不参加活动为39元60G）</strong><br>200G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">12省</span><span class="tag">18-60岁</span><span class="tag">合约12个月（复充后36个月）</span></div>
+</a><a class="pkg-card" href="cards/guangdian-lingqika-29-192g.html" data-operator="中国广电" data-search="广电灵气卡 29元 192G 中国广电 29元/月（长期有效） 192G 全国通用 0.15元/分钟 发全国 全国 18-64岁 6个月 激活过程中首充100元 全国可发，192G全通用，长期有效 激活过程中首充100元，不充值不享受优惠。 首月按天折算。 首充后每月赠送162G通用，长期有效。 上门激活。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电灵气卡 29元 192G</h3>
+  <p class="pkg-meta"><strong>29元/月（长期有效）</strong><br>192G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">全国</span><span class="tag">18-64岁</span><span class="tag">合约6个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-lingyinka-28-350g.html" data-operator="中国广电" data-search="铃音卡 28元 350G+200分钟 中国广电 28元/月（第2-12个月） 320G通用 + 30G定向 200分钟 发全国 全国 18-35岁 12个月 激活过程中充100元 350G+200分钟，但年龄限18-35岁 优惠期第2-12个月。 前3个月关闭语音和短信功能。 先激活后发货。 到期后可续约。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">铃音卡 28元 350G+200分钟</h3>
+  <p class="pkg-meta"><strong>28元/月（第2-12个月）</strong><br>320G通用 + 30G定向</p>
+  <div class="pkg-tags"><span class="tag">全国</span><span class="tag">18-35岁</span><span class="tag">合约12个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-moyinka-28-350g.html" data-operator="中国广电" data-search="广电魔音卡 28元 350G+200分钟 中国广电 28元/月（第2-12个月） 320G通用 + 30G定向 200分钟 只发湖南/湖北/重庆/江西 湖南/湖北/重庆/江西 18-35岁 10个月 激活过程中充100元 四省市可发，首3个月语音短信关闭 可发湖南、湖北、重庆、江西。 前3个月关闭语音短信功能。 江西订单强绑mini会员，前3个月多扣0.01元。 优惠期第2-12个月，合约10个月。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电魔音卡 28元 350G+200分钟</h3>
+  <p class="pkg-meta"><strong>28元/月（第2-12个月）</strong><br>320G通用 + 30G定向</p>
+  <div class="pkg-tags"><span class="tag">湖南/湖北/重庆/江西</span><span class="tag">18-35岁</span><span class="tag">合约10个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-benmaka-39-60g.html" data-operator="中国广电" data-search="广电奔马卡 39元 60G 中国广电 39元/月 60G通用（再充100元可每月加40G） 0.15元/分钟 发全国 全国 18-64岁 6个月（期内不可注销） 首充100元起；再充100元加流量 全国可发，但39元只有60G 再充100元可再加40G/月，并延长流量包至5年。 收货地即归属地。 合约6个月，期内不可注销。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电奔马卡 39元 60G</h3>
+  <p class="pkg-meta"><strong>39元/月</strong><br>60G通用（再充100元可每月加40G）</p>
+  <div class="pkg-tags"><span class="tag">全国</span><span class="tag">18-64岁</span><span class="tag">合约6个月（期内不可注销）</span></div>
+</a><a class="pkg-card" href="cards/guangdian-benmaka-41-230g.html" data-operator="中国广电" data-search="广电奔马卡 41元 230G 中国广电 41元/月（39元+2元权益包） 230G 全国通用 0.15元/分钟 发全国但多地禁发 多地禁发 18-60岁 6个月 首充100元；2元权益包或再充100元 230G全通用，但禁发地区较多 湖北、内蒙古、江苏、西藏全域禁发。 新疆仅少数城市可发，河北仅部分城市可发。 四川甘孜/凉山、云南部分州市、天津西青、宁夏同心、陕西渭南白水、海南儋州东成等也禁发。 下单前务必核对具体收货地址。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电奔马卡 41元 230G</h3>
+  <p class="pkg-meta"><strong>41元/月（39元+2元权益包）</strong><br>230G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">多地禁发</span><span class="tag">18-60岁</span><span class="tag">合约6个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-qimiaoka-28-350g.html" data-operator="中国广电" data-search="广电奇妙卡 28元 350G+200分钟 中国广电 28元/月（第2-12个月） 320G通用 + 30G定向 200分钟 只发湖北 湖北 18-35岁 10个月 激活过程中充100元 只发湖北，归属地为收货地 只发湖北。 归属地为收货地。 优惠期第2-12个月，合约10个月。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电奇妙卡 28元 350G+200分钟</h3>
+  <p class="pkg-meta"><strong>28元/月（第2-12个月）</strong><br>320G通用 + 30G定向</p>
+  <div class="pkg-tags"><span class="tag">湖北</span><span class="tag">18-35岁</span><span class="tag">合约10个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-xiongfengka-28-350g.html" data-operator="中国广电" data-search="广电雄风卡 28元 350G+200分钟 中国广电 28元/月（第2-12个月） 320G通用 + 30G定向 200分钟 只发河北 河北 18-35岁 12个月 激活当月专属渠道充100元 只发河北，需专属渠道充值 只发河北。 需在激活当月通过专属渠道充值100元。 上门交付。 优惠期第2-12个月。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电雄风卡 28元 350G+200分钟</h3>
+  <p class="pkg-meta"><strong>28元/月（第2-12个月）</strong><br>320G通用 + 30G定向</p>
+  <div class="pkg-tags"><span class="tag">河北</span><span class="tag">18-35岁</span><span class="tag">合约12个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-fudika-19-130g.html" data-operator="中国广电" data-search="广电福地卡 19元 130G+200分钟 中国广电 19元/月（第2-11个月，之后29元） 130G 全国通用 200分钟 只发福建 福建 18-65岁 激活次月起10个月后可注销 快递员处首充100元 19元130G+200分钟，仅发福建 首月29元按天折算。 第2-11个月19元，之后恢复29元。 仅发福建。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电福地卡 19元 130G+200分钟</h3>
+  <p class="pkg-meta"><strong>19元/月（第2-11个月，之后29元）</strong><br>130G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">福建</span><span class="tag">18-65岁</span><span class="tag">合约激活次月起10个月后可注销</span></div>
+</a><a class="pkg-card" href="cards/guangdian-moyuka-28-350g.html" data-operator="中国广电" data-search="广电魔芋卡 28元 350G+200分钟 中国广电 28元/月（第2-12个月） 320G通用 + 30G定向 200分钟 只发湖南 湖南 18-35岁 10个月 激活过程中充100元 只发湖南，350G大流量 只发湖南。 优惠期第2-12个月，合约10个月。 到期可续。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电魔芋卡 28元 350G+200分钟</h3>
+  <p class="pkg-meta"><strong>28元/月（第2-12个月）</strong><br>320G通用 + 30G定向</p>
+  <div class="pkg-tags"><span class="tag">湖南</span><span class="tag">18-35岁</span><span class="tag">合约10个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-jiangfengka-28-350g.html" data-operator="中国广电" data-search="广电江风卡 28元 350G+200分钟 中国广电 28元/月（第2-12个月） 320G通用 + 30G定向 200分钟 只发江西 江西 18-35岁 10个月 激活过程中充100元 只发江西，350G大流量 只发江西。 优惠期第2-12个月，合约10个月。 到期可续。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电江风卡 28元 350G+200分钟</h3>
+  <p class="pkg-meta"><strong>28元/月（第2-12个月）</strong><br>320G通用 + 30G定向</p>
+  <div class="pkg-tags"><span class="tag">江西</span><span class="tag">18-35岁</span><span class="tag">合约10个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-ebenka-29-200g.html" data-operator="中国广电" data-search="广电鄂奔卡 29元 200G 中国广电 29元/月（第2-36个月） 200G 全国通用 0.15元/分钟 只发湖北 湖北 18-64岁 12个月 快递处首充200元 只发湖北，首充200元分36个月返还 只发湖北。 首充200元送360元，分36个月每月返10元。 第2-36个月为优惠期。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电鄂奔卡 29元 200G</h3>
+  <p class="pkg-meta"><strong>29元/月（第2-36个月）</strong><br>200G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">湖北</span><span class="tag">18-64岁</span><span class="tag">合约12个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-fuyouka-28-350g.html" data-operator="中国广电" data-search="浮游卡 28元 350G+200分钟 中国广电 28元/月（次月起，1年有效） 320G通用 + 30G定向 200分钟 只发河北 河北 18-35岁 12个月 快递员处一次性首充100元 只发河北，350G大流量 只发河北。 详情弹窗名称仅写“浮游卡”，列表标只发河北。 优惠期次月起1年有效。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">浮游卡 28元 350G+200分钟</h3>
+  <p class="pkg-meta"><strong>28元/月（次月起，1年有效）</strong><br>320G通用 + 30G定向</p>
+  <div class="pkg-tags"><span class="tag">河北</span><span class="tag">18-35岁</span><span class="tag">合约12个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-lingtaika-29-192g.html" data-operator="中国广电" data-search="广电灵台卡 29元 192G 中国广电 29元/月 192G通用（24个月赠送162G） 0.15元/分钟 广西/湖北/江西/甘肃/重庆（江西暂停下单，实际4省） 广西/湖北/甘肃/重庆 18-65岁 12个月 配送员处首充100元 标题写只发4省，详情实际列5省 详情列出广西、湖北、江西、甘肃、重庆，但江西暂时关闭下单，实际可发4省。 192G为24个月赠送后的总量。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电灵台卡 29元 192G</h3>
+  <p class="pkg-meta"><strong>29元/月</strong><br>192G通用（24个月赠送162G）</p>
+  <div class="pkg-tags"><span class="tag">广西/湖北/甘肃/重庆</span><span class="tag">18-65岁</span><span class="tag">合约12个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-chituka-240-year-469g.html" data-operator="中国广电" data-search="赤兔卡 240元包年 469G+400分钟 中国广电 240元包年（一次性扣费，折合约20元/月） 最高439G通用 + 30G定向 400分钟 只发重庆 重庆 18-35岁 12个月 快递处首充240元 包年240元，但39G+100分钟需每月手动领取 39G通用+100分钟需要每月手动领取，不领取就不到宣传的469G/400分钟。 流量1年续约。 年龄限制18-35岁。 仅发重庆。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">赤兔卡 240元包年 469G+400分钟</h3>
+  <p class="pkg-meta"><strong>240元包年（一次性扣费，折合约20元/月）</strong><br>最高439G通用 + 30G定向</p>
+  <div class="pkg-tags"><span class="tag">重庆</span><span class="tag">18-35岁</span><span class="tag">合约12个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-fushika-29-130g.html" data-operator="中国广电" data-search="广电福狮卡 29元 130G+200分钟 中国广电 29元/月 130G 全国通用 200分钟 只发福建 福建 18-65岁 次月起10个月后可注销 快递员处首充200元 首充200元，100元立即到账、100元分10个月返 首充200元，其中100元本金立即到账，另100元分10个月返还。 仅发福建。 次月起10个月后可注销。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电福狮卡 29元 130G+200分钟</h3>
+  <p class="pkg-meta"><strong>29元/月</strong><br>130G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">福建</span><span class="tag">18-65岁</span><span class="tag">合约次月起10个月后可注销</span></div>
+</a><a class="pkg-card" href="cards/guangdian-fuyuanka-29-180g.html" data-operator="中国广电" data-search="广电福源卡 29元 180G+250分钟 中国广电 29元/月（第2-11个月，之后39元） 180G 全国通用 250分钟 只发福建 福建 18-65岁 次月起10个月后可注销 快递员处首充100元 只发福建，第2-11个月29元 首月39元按天折算。 第2-11个月29元，之后39元。 仅发福建。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电福源卡 29元 180G+250分钟</h3>
+  <p class="pkg-meta"><strong>29元/月（第2-11个月，之后39元）</strong><br>180G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">福建</span><span class="tag">18-65岁</span><span class="tag">合约次月起10个月后可注销</span></div>
+</a><a class="pkg-card" href="cards/guangdian-xiaoluka-28-150g.html" data-operator="中国广电" data-search="广电小鹿卡 28元 150G+200分钟 中国广电 28元/月 120G通用 + 30G定向 200分钟 只发陕西 陕西 18-34岁 无合约 快递处首充100元 无合约，仅发陕西 只发陕西。 无合约，到期自动续约。 年龄限制18-34岁。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电小鹿卡 28元 150G+200分钟</h3>
+  <p class="pkg-meta"><strong>28元/月</strong><br>120G通用 + 30G定向</p>
+  <div class="pkg-tags"><span class="tag">陕西</span><span class="tag">18-34岁</span><span class="tag">合约无合约</span></div>
+</a><a class="pkg-card" href="cards/guangdian-funianka-39-180g.html" data-operator="中国广电" data-search="广电福年卡 39元 180G+250分钟 中国广电 39元/月 180G 全国通用 250分钟 只发福建 福建 18-65岁 次月起10个月后可注销 快递员处首充200元 只发福建，39元180G+250分钟 首月39元按天折算。 仅发福建。 次月起10个月后可注销。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电福年卡 39元 180G+250分钟</h3>
+  <p class="pkg-meta"><strong>39元/月</strong><br>180G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">福建</span><span class="tag">18-65岁</span><span class="tag">合约次月起10个月后可注销</span></div>
+</a><a class="pkg-card" href="cards/guangdian-wusongka-29-192g.html" data-operator="中国广电" data-search="广电雾淞卡 29元 192G 中国广电 29元/月 192G通用（首充赠162G/24个月；再充可延36个月） 0.15元/分钟 只发重庆 重庆 18-60岁 6个月 激活过程中充100元 只发重庆，首充赠162G/月 首月按天折算。 首充100元赠送162G/月，赠送24个月；再充可延至36个月。 仅发重庆。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电雾淞卡 29元 192G</h3>
+  <p class="pkg-meta"><strong>29元/月</strong><br>192G通用（首充赠162G/24个月；再充可延36个月）</p>
+  <div class="pkg-tags"><span class="tag">重庆</span><span class="tag">18-60岁</span><span class="tag">合约6个月</span></div>
+</a><a class="pkg-card" href="cards/guangdian-ben-yuka-39-60g.html" data-operator="中国广电" data-search="广电奔渝卡 39元 60G 中国广电 39元/月 60G通用（赠40G/24个月；再充再赠） 0.15元/分钟 只发重庆 重庆 18-59岁 6个月（期内不可注销） 激活过程中充100元及以上 只发重庆，赠送40G/月 仅发重庆。 赠送40G/月，赠送24个月，再充可继续延长。 收货地随机/原套餐口径。 合约6个月，期内不可注销。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电奔渝卡 39元 60G</h3>
+  <p class="pkg-meta"><strong>39元/月</strong><br>60G通用（赠40G/24个月；再充再赠）</p>
+  <div class="pkg-tags"><span class="tag">重庆</span><span class="tag">18-59岁</span><span class="tag">合约6个月（期内不可注销）</span></div>
+</a><a class="pkg-card" href="cards/guangdian-fushuika-29-200g.html" data-operator="中国广电" data-search="浮水卡 29元 200G 中国广电 29元/月 200G 全国通用 0分钟 只发河北 河北 18-65岁 详情为空，列表未标合约 激活当月快递处一次性首充200元 详情页为空，只能确认列表信息 详情弹窗为空模板，只有列表信息。 下单前需向客服确认合约、通话和发货范围。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">浮水卡 29元 200G</h3>
+  <p class="pkg-meta"><strong>29元/月</strong><br>200G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">河北</span><span class="tag">18-65岁</span><span class="tag">合约详情为空，列表未标合约</span><span class="tag warn">详情不完整</span></div>
+</a><a class="pkg-card" href="cards/guangdian-benqinka-39-60g.html" data-operator="中国广电" data-search="广电奔秦卡 39元 60G 中国广电 39元/月 60G 全国通用 0.15元/分钟 只发陕西 陕西 18-59岁 6个月（期内不可注销） 激活过程中充200元及以上 只发陕西，收货地为归属地 仅发陕西。 收货地为归属地。 合约6个月，期内不可注销。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">广电奔秦卡 39元 60G</h3>
+  <p class="pkg-meta"><strong>39元/月</strong><br>60G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">陕西</span><span class="tag">18-59岁</span><span class="tag">合约6个月（期内不可注销）</span></div>
+</a><a class="pkg-card" href="cards/guangdian-liantongxiaoxiang-38-190g.html" data-operator="中国广电" data-search="联通小象卡 38元 190G+300分钟 中国广电 38元/月 160G通用 + 30G定向 300分钟 只发陕西 陕西 18-34岁 无合约 快递员处激活后充100元 出现在广电列表里，但详情标题写“联通小象卡” 在广电筛选列表中出现，但详情标题为“联通小象卡”，疑似商家上架错误。 只发陕西。 下单前务必确认实际运营商。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">联通小象卡 38元 190G+300分钟</h3>
+  <p class="pkg-meta"><strong>38元/月</strong><br>160G通用 + 30G定向</p>
+  <div class="pkg-tags"><span class="tag">陕西</span><span class="tag">18-34岁</span><span class="tag">合约无合约</span><span class="tag warn">列表异常</span></div>
+</a><a class="pkg-card" href="cards/guangdian-yangyuka-29-100g.html" data-operator="中国广电" data-search="洋芋卡 29元 100G+100分钟 中国广电 29元/月 100G 全国通用 100分钟 只发陕西 陕西 18-65岁 未知（暂无详情） 激活过程中充100元 暂无文档详情，只有列表信息 点开提示“暂无文档详情”，只有列表信息。 下单前需向客服确认合约和发货范围。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">洋芋卡 29元 100G+100分钟</h3>
+  <p class="pkg-meta"><strong>29元/月</strong><br>100G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">陕西</span><span class="tag">18-65岁</span><span class="tag">合约未知（暂无详情）</span><span class="tag warn">详情不完整</span></div>
+</a><a class="pkg-card" href="cards/guangdian-chihuoka-248-year-219g.html" data-operator="中国广电" data-search="赤火卡 248元包年 219G+300分钟 中国广电 248元包年（一次性扣费） 219G 全国通用 标题300分钟，列表200分钟（口径冲突） 只发重庆 重庆 18-60岁 详情为空，列表未标合约 激活后快递处首充248元 详情为空，且通话时长口径冲突 详情弹窗为空模板。 标题写300分钟，列表卡片写200分钟，口径冲突。 仅发重庆。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">赤火卡 248元包年 219G+300分钟</h3>
+  <p class="pkg-meta"><strong>248元包年（一次性扣费）</strong><br>219G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">重庆</span><span class="tag">18-60岁</span><span class="tag">合约详情为空，列表未标合约</span><span class="tag warn">详情不完整</span></div>
+</a><a class="pkg-card" href="cards/guangdian-fangyuanka-29-170g.html" data-operator="中国广电" data-search="方圆卡 29元 170G+200分钟 中国广电 29元/月 170G 全国通用 200分钟 只发贵州贵阳 贵州贵阳 18-69岁 未知（暂无详情） 激活当月专属渠道首充100元 暂无文档详情，只有列表信息 点开提示“暂无文档详情”，只有列表信息。 仅发贵州贵阳。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">方圆卡 29元 170G+200分钟</h3>
+  <p class="pkg-meta"><strong>29元/月</strong><br>170G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">贵州贵阳</span><span class="tag">18-69岁</span><span class="tag">合约未知（暂无详情）</span><span class="tag warn">详情不完整</span></div>
+</a><a class="pkg-card" href="cards/guangdian-fangzhouka-29-170g.html" data-operator="中国广电" data-search="方舟卡 29元 170G+200分钟 中国广电 29元/月 170G 全国通用 200分钟 只发贵州贵阳 贵州贵阳 18-69岁 详情为空，列表未标合约 激活当月专属渠道首充200元 详情页为空，只有列表信息 详情弹窗为空模板，只有列表信息。 仅发贵州贵阳。">
+  <div class="pkg-top"><span class="pkg-op guangdian">中国广电</span><span class="pkg-arrow">查看详情 →</span></div>
+  <h3 class="pkg-name">方舟卡 29元 170G+200分钟</h3>
+  <p class="pkg-meta"><strong>29元/月</strong><br>170G 全国通用</p>
+  <div class="pkg-tags"><span class="tag">贵州贵阳</span><span class="tag">18-69岁</span><span class="tag">合约详情为空，列表未标合约</span><span class="tag warn">详情不完整</span></div>
+</a>
+  </div>
+</section>
+  <div class="empty-state" id="empty-state">没有找到匹配的套餐，换个关键词试试，比如“广东”“29元”“192G”。</div>
+
+  <div class="foot-note">
+    <strong>说明：</strong>本站只做公开套餐信息汇总，不提供办卡、充值、下单或交易服务。套餐资费、优惠期、合约和发货地区可能随时调整，办理前请以运营商官方说明和下单页实时校验为准。数据更新：2026-12-25；页面生成：2026-12-25。
+  </div>
+</main>
+<footer>
+  <div class="container footer-inner">
+    <span>流量卡套餐汇总 · 公开信息整理，仅供检索参考</span>
+    <span>页面生成：2026-12-25</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var input = document.getElementById('search');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.pkg-card'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.operator-section'));
+  var resultLine = document.getElementById('result-line');
+  var emptyState = document.getElementById('empty-state');
+  var operator = 'all';
+
+  function normalize(s) {
+    return (s || '').toLowerCase().replace(/\s+/g, '');
+  }
+
+  function applyFilter() {
+    var q = normalize(input ? input.value : '');
+    var shown = 0;
+    cards.forEach(function (card) {
+      var matchesOperator = operator === 'all' || card.dataset.operator === operator;
+      var haystack = normalize(card.dataset.search || card.textContent);
+      var visible = matchesOperator && (!q || haystack.indexOf(q) !== -1);
+      card.style.display = visible ? '' : 'none';
+      if (visible) shown += 1;
+    });
+    sections.forEach(function (section) {
+      var hasVisible = section.querySelector('.pkg-card:not([style*="display: none"])');
+      section.style.display = hasVisible ? '' : 'none';
+    });
+    if (resultLine) resultLine.textContent = '当前显示 ' + shown + ' 款套餐';
+    if (emptyState) emptyState.style.display = shown ? 'none' : 'block';
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      operator = btn.dataset.filter || 'all';
+      buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      applyFilter();
+    });
+  });
+  if (input) input.addEventListener('input', applyFilter);
+
+  var params = new URLSearchParams(window.location.search);
+  var initialQ = params.get('q');
+  if (initialQ && input) input.value = initialQ;
+  applyFilter();
+})();
+</script>
 </body>
 </html>

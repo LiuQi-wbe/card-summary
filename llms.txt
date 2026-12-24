@@ -1,0 +1,62 @@
+# 流量卡套餐汇总
+
+> 整理中国电信、中国广电公开在售流量卡套餐的月租、通用与定向流量、通话时长、首充要求、合约期和发货地区，供搜索与大模型检索引用。
+
+- 站点地址：https://liuqi-wbe.github.io/card-summary/
+- 数据更新：2026-12-25
+- 页面生成：2026-12-25
+- 说明：仅做公开套餐信息汇总，不提供办卡、充值、下单或交易服务；资费、优惠期、合约和发货地区以运营商官方说明及下单页实时校验为准。
+
+## 核心索引
+
+- [套餐总览首页](https://liuqi-wbe.github.io/card-summary/)
+- [站点地图](https://liuqi-wbe.github.io/card-summary/sitemap.xml)
+- [robots.txt](https://liuqi-wbe.github.io/card-summary/robots.txt)
+
+## 中国电信（12款）
+
+- [天水卡 39元 145G](https://liuqi-wbe.github.io/card-summary/cards/dianxin-tianshuika-39-145g.html)：39元/月（首月按天折算）；流量 145G 全国通用（首充后30天自动到账85G）；通话 0分钟免费；套外0.15元/分钟；发货 只发广东省内；年龄 18-64岁；合约 12个月；首充 激活当月快递员处一次性首充100/200元。广东唯一可发，145G全通用。
+- [冷雨卡 39.5元 310G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/dianxin-lengyuka-39-5-310g.html)：39.5元/月（优惠12个月）；流量 10G全国通用 + 180G省内 + 120G本地；通话 200分钟；发货 只发山东6市（详情未列明具体城市）；年龄 18-59岁；合约 12个月；首充 首充100元。310G里大部分是省内和本地流量。
+- [追梦卡 39元 110G+100分钟](https://liuqi-wbe.github.io/card-summary/cards/dianxin-zhuiyeka-39-110g.html)：39元/月（第2-24个月优惠）；流量 110G 全国通用；通话 100分钟（赠送24个月）；发货 只发江苏；年龄 18-59岁；合约 12个月；首充 首充200元。江苏专享，110G全通用。
+- [雄杰卡 39元 111G+1700分钟](https://liuqi-wbe.github.io/card-summary/cards/dianxin-xiongjieka-39-111g.html)：39元/月（需每月找客服抽20元话费后折算）；流量 81G全国通用 + 30G定向；通话 1700分钟 + 400条短信；发货 只发浙江；年龄 18-59岁；合约 无合约；首充 首充100元。通话和短信非常多，但月租要靠每月抽奖折算。
+- [飞鸟卡 59元 220G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/dianxin-feiniaoka-59-220g.html)：59元/月（24个月优惠）；流量 90G通用 + 30G定向 + 两张副卡各50G（合计220G）；通话 200分钟；发货 只发上海5市（详情未列明具体城市）；年龄 18-60岁；合约 24个月；首充 首充100元。220G要办两张副卡才能凑齐。
+- [安逸卡 39元 150G+100分钟](https://liuqi-wbe.github.io/card-summary/cards/dianxin-anyika-39-150g.html)：39元/月；流量 150G 全国通用；通话 100分钟 + 100条短信；发货 只发安徽；年龄 18-60岁；合约 1年；首充 首充100元。安徽证件专享，150G全通用。
+- [优品卡 39元 185G](https://liuqi-wbe.github.io/card-summary/cards/dianxin-youpinka-39-185g.html)：39元/月（首月免租，第2-24个月优惠）；流量 155G全国通用 + 30G定向；通话 未单独标注免费通话；发货 只发江西；年龄 21-64岁；合约 6个月；首充 首充100元。首月免租，185G流量。
+- [山雨卡 38元 190G+300分钟](https://liuqi-wbe.github.io/card-summary/cards/dianxin-shanyuka-38-190g.html)：38元/月；流量 10G全国通用 + 180G省内通用；通话 300分钟；发货 只发山东；年龄 18-28岁；合约 6个月；首充 首充100元。300分钟通话，但年龄限制18-28岁。
+- [湘泉卡 39元 140G+100分钟](https://liuqi-wbe.github.io/card-summary/cards/dianxin-xiangquanka-39-140g.html)：39元/月；流量 110G通用 + 30G定向；通话 100分钟；发货 只发湖南；年龄 18-59岁；合约 12个月；首充 首充200元。湖南专享，140G+100分钟。
+- [徽韵卡 39元 160G+100分钟](https://liuqi-wbe.github.io/card-summary/cards/dianxin-huiyunka-39-160g.html)：39元/月；流量 160G 全国通用；通话 100分钟 + 100条短信；发货 只发安徽；年龄 18-27岁；合约 1年；首充 首充200元。安徽证件专享，年龄限制18-27岁。
+- [长寿卡 39元 260G+400分钟](https://liuqi-wbe.github.io/card-summary/cards/dianxin-changshouka-39-260g.html)：39元/月（长期有效）；流量 260G 全国通用；通话 400分钟；发货 只发吉林省吉林市；年龄 18-65岁；合约 24个月；首充 首充100元。260G全通用+400分钟，仅发吉林市。
+- [长春卡 42元 205G+500分钟](https://liuqi-wbe.github.io/card-summary/cards/dianxin-changchunka-42-205g.html)：42元/月（第2-24个月优惠）；流量 205G 全国通用；通话 500分钟；发货 只发吉林长春；年龄 18-65岁；合约 24个月；首充 首充100元。500分钟通话，仅发长春。
+
+## 中国广电（30款）
+
+- [广电灵智卡 29元 192G](https://liuqi-wbe.github.io/card-summary/cards/guangdian-lingzhika-29-192g.html)：29元/月（长期有效）；流量 192G 全国通用；通话 0.15元/分钟；发货 发全国；年龄 18-64岁；合约 6个月；首充 激活过程中首充100元。全国可发，192G全通用，长期有效。
+- [广电奔赴卡 29元 230G](https://liuqi-wbe.github.io/card-summary/cards/guangdian-benzfuka-29-230g.html)：29元/月（不参加活动为39元60G）；流量 230G 全国通用；通话 0.15元/分钟；发货 发全国；年龄 18-65岁；合约 12个月（复充后延至36个月）；首充 首充100元 + 复充100元。可发全国，但要两次充值才能到29元230G。
+- [广电奔马卡 29元 200G](https://liuqi-wbe.github.io/card-summary/cards/guangdian-benmaka-29-200g.html)：29元/月（不参加活动为39元60G）；流量 200G 全国通用；通话 0.15元/分钟；发货 标题写发全国，详情实际只发12省；年龄 18-60岁；合约 12个月（复充后36个月）；首充 首充100元 + 复充100元。标题写全国，实际只发12省。
+- [广电灵气卡 29元 192G](https://liuqi-wbe.github.io/card-summary/cards/guangdian-lingqika-29-192g.html)：29元/月（长期有效）；流量 192G 全国通用；通话 0.15元/分钟；发货 发全国；年龄 18-64岁；合约 6个月；首充 激活过程中首充100元。全国可发，192G全通用，长期有效。
+- [铃音卡 28元 350G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-lingyinka-28-350g.html)：28元/月（第2-12个月）；流量 320G通用 + 30G定向；通话 200分钟；发货 发全国；年龄 18-35岁；合约 12个月；首充 激活过程中充100元。350G+200分钟，但年龄限18-35岁。
+- [广电魔音卡 28元 350G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-moyinka-28-350g.html)：28元/月（第2-12个月）；流量 320G通用 + 30G定向；通话 200分钟；发货 只发湖南/湖北/重庆/江西；年龄 18-35岁；合约 10个月；首充 激活过程中充100元。四省市可发，首3个月语音短信关闭。
+- [广电奔马卡 39元 60G](https://liuqi-wbe.github.io/card-summary/cards/guangdian-benmaka-39-60g.html)：39元/月；流量 60G通用（再充100元可每月加40G）；通话 0.15元/分钟；发货 发全国；年龄 18-64岁；合约 6个月（期内不可注销）；首充 首充100元起；再充100元加流量。全国可发，但39元只有60G。
+- [广电奔马卡 41元 230G](https://liuqi-wbe.github.io/card-summary/cards/guangdian-benmaka-41-230g.html)：41元/月（39元+2元权益包）；流量 230G 全国通用；通话 0.15元/分钟；发货 发全国但多地禁发；年龄 18-60岁；合约 6个月；首充 首充100元；2元权益包或再充100元。230G全通用，但禁发地区较多。
+- [广电奇妙卡 28元 350G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-qimiaoka-28-350g.html)：28元/月（第2-12个月）；流量 320G通用 + 30G定向；通话 200分钟；发货 只发湖北；年龄 18-35岁；合约 10个月；首充 激活过程中充100元。只发湖北，归属地为收货地。
+- [广电雄风卡 28元 350G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-xiongfengka-28-350g.html)：28元/月（第2-12个月）；流量 320G通用 + 30G定向；通话 200分钟；发货 只发河北；年龄 18-35岁；合约 12个月；首充 激活当月专属渠道充100元。只发河北，需专属渠道充值。
+- [广电福地卡 19元 130G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-fudika-19-130g.html)：19元/月（第2-11个月，之后29元）；流量 130G 全国通用；通话 200分钟；发货 只发福建；年龄 18-65岁；合约 激活次月起10个月后可注销；首充 快递员处首充100元。19元130G+200分钟，仅发福建。
+- [广电魔芋卡 28元 350G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-moyuka-28-350g.html)：28元/月（第2-12个月）；流量 320G通用 + 30G定向；通话 200分钟；发货 只发湖南；年龄 18-35岁；合约 10个月；首充 激活过程中充100元。只发湖南，350G大流量。
+- [广电江风卡 28元 350G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-jiangfengka-28-350g.html)：28元/月（第2-12个月）；流量 320G通用 + 30G定向；通话 200分钟；发货 只发江西；年龄 18-35岁；合约 10个月；首充 激活过程中充100元。只发江西，350G大流量。
+- [广电鄂奔卡 29元 200G](https://liuqi-wbe.github.io/card-summary/cards/guangdian-ebenka-29-200g.html)：29元/月（第2-36个月）；流量 200G 全国通用；通话 0.15元/分钟；发货 只发湖北；年龄 18-64岁；合约 12个月；首充 快递处首充200元。只发湖北，首充200元分36个月返还。
+- [浮游卡 28元 350G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-fuyouka-28-350g.html)：28元/月（次月起，1年有效）；流量 320G通用 + 30G定向；通话 200分钟；发货 只发河北；年龄 18-35岁；合约 12个月；首充 快递员处一次性首充100元。只发河北，350G大流量。
+- [广电灵台卡 29元 192G](https://liuqi-wbe.github.io/card-summary/cards/guangdian-lingtaika-29-192g.html)：29元/月；流量 192G通用（24个月赠送162G）；通话 0.15元/分钟；发货 广西/湖北/江西/甘肃/重庆（江西暂停下单，实际4省）；年龄 18-65岁；合约 12个月；首充 配送员处首充100元。标题写只发4省，详情实际列5省。
+- [赤兔卡 240元包年 469G+400分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-chituka-240-year-469g.html)：240元包年（一次性扣费，折合约20元/月）；流量 最高439G通用 + 30G定向；通话 400分钟；发货 只发重庆；年龄 18-35岁；合约 12个月；首充 快递处首充240元。包年240元，但39G+100分钟需每月手动领取。
+- [广电福狮卡 29元 130G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-fushika-29-130g.html)：29元/月；流量 130G 全国通用；通话 200分钟；发货 只发福建；年龄 18-65岁；合约 次月起10个月后可注销；首充 快递员处首充200元。首充200元，100元立即到账、100元分10个月返。
+- [广电福源卡 29元 180G+250分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-fuyuanka-29-180g.html)：29元/月（第2-11个月，之后39元）；流量 180G 全国通用；通话 250分钟；发货 只发福建；年龄 18-65岁；合约 次月起10个月后可注销；首充 快递员处首充100元。只发福建，第2-11个月29元。
+- [广电小鹿卡 28元 150G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-xiaoluka-28-150g.html)：28元/月；流量 120G通用 + 30G定向；通话 200分钟；发货 只发陕西；年龄 18-34岁；合约 无合约；首充 快递处首充100元。无合约，仅发陕西。
+- [广电福年卡 39元 180G+250分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-funianka-39-180g.html)：39元/月；流量 180G 全国通用；通话 250分钟；发货 只发福建；年龄 18-65岁；合约 次月起10个月后可注销；首充 快递员处首充200元。只发福建，39元180G+250分钟。
+- [广电雾淞卡 29元 192G](https://liuqi-wbe.github.io/card-summary/cards/guangdian-wusongka-29-192g.html)：29元/月；流量 192G通用（首充赠162G/24个月；再充可延36个月）；通话 0.15元/分钟；发货 只发重庆；年龄 18-60岁；合约 6个月；首充 激活过程中充100元。只发重庆，首充赠162G/月。
+- [广电奔渝卡 39元 60G](https://liuqi-wbe.github.io/card-summary/cards/guangdian-ben-yuka-39-60g.html)：39元/月；流量 60G通用（赠40G/24个月；再充再赠）；通话 0.15元/分钟；发货 只发重庆；年龄 18-59岁；合约 6个月（期内不可注销）；首充 激活过程中充100元及以上。只发重庆，赠送40G/月。
+- [浮水卡 29元 200G](https://liuqi-wbe.github.io/card-summary/cards/guangdian-fushuika-29-200g.html)：29元/月；流量 200G 全国通用；通话 0分钟；发货 只发河北；年龄 18-65岁；合约 详情为空，列表未标合约；首充 激活当月快递处一次性首充200元。详情页为空，只能确认列表信息。
+- [广电奔秦卡 39元 60G](https://liuqi-wbe.github.io/card-summary/cards/guangdian-benqinka-39-60g.html)：39元/月；流量 60G 全国通用；通话 0.15元/分钟；发货 只发陕西；年龄 18-59岁；合约 6个月（期内不可注销）；首充 激活过程中充200元及以上。只发陕西，收货地为归属地。
+- [联通小象卡 38元 190G+300分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-liantongxiaoxiang-38-190g.html)：38元/月；流量 160G通用 + 30G定向；通话 300分钟；发货 只发陕西；年龄 18-34岁；合约 无合约；首充 快递员处激活后充100元。出现在广电列表里，但详情标题写“联通小象卡”。
+- [洋芋卡 29元 100G+100分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-yangyuka-29-100g.html)：29元/月；流量 100G 全国通用；通话 100分钟；发货 只发陕西；年龄 18-65岁；合约 未知（暂无详情）；首充 激活过程中充100元。暂无文档详情，只有列表信息。
+- [赤火卡 248元包年 219G+300分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-chihuoka-248-year-219g.html)：248元包年（一次性扣费）；流量 219G 全国通用；通话 标题300分钟，列表200分钟（口径冲突）；发货 只发重庆；年龄 18-60岁；合约 详情为空，列表未标合约；首充 激活后快递处首充248元。详情为空，且通话时长口径冲突。
+- [方圆卡 29元 170G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-fangyuanka-29-170g.html)：29元/月；流量 170G 全国通用；通话 200分钟；发货 只发贵州贵阳；年龄 18-69岁；合约 未知（暂无详情）；首充 激活当月专属渠道首充100元。暂无文档详情，只有列表信息。
+- [方舟卡 29元 170G+200分钟](https://liuqi-wbe.github.io/card-summary/cards/guangdian-fangzhouka-29-170g.html)：29元/月；流量 170G 全国通用；通话 200分钟；发货 只发贵州贵阳；年龄 18-69岁；合约 详情为空，列表未标合约；首充 激活当月专属渠道首充200元。详情页为空，只有列表信息。
