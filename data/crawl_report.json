@@ -1,25 +1,15 @@
 {
-  "checked_at": "2026-12-25",
+  "checked_at": "2026-12-26",
   "list_total": 226,
   "active_haoka": 103,
   "matched_cards": 92,
   "cards_total": 92,
-  "missing_cards": [
-    "liantong-baimaoka-39-240g",
-    "dianxin-zhuiyeka-39-110g",
-    "dianxin-youpinka-39-185g"
-  ],
-  "removed_cards": [
-    "liantong-baimaoka-39-240g",
-    "dianxin-zhuiyeka-39-110g",
-    "dianxin-youpinka-39-185g"
-  ],
+  "missing_cards": [],
+  "removed_cards": [],
   "new_cards": [],
-  "changes_count": 3,
+  "changes_count": 1,
   "changes": [
-    "下架移除: 联通白猫卡 39元 240G+200分钟 (liantong-baimaoka-39-240g)",
-    "下架移除: 追梦卡 39元 110G+100分钟 (dianxin-zhuiyeka-39-110g)",
-    "下架移除: 优品卡 39元 185G (dianxin-youpinka-39-185g)"
+    "数据更新日期: 2026-12-25 -> 2026-12-26"
   ],
   "warnings": []
 }
