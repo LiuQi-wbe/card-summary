@@ -9,6 +9,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -150,12 +151,16 @@ def scan_local() -> dict:
 
 def run_script(name: str, allow_fail: bool = False) -> None:
     exe = sys.executable
+    env = os.environ.copy()
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
     try:
         r = subprocess.run(
             [exe, str(ROOT / "scripts" / name)],
             cwd=str(ROOT),
             capture_output=True,
             timeout=600,
+            env=env,
         )
         out = (r.stdout or b"").decode("utf-8", "replace").strip()
         err = (r.stderr or b"").decode("utf-8", "replace").strip()
