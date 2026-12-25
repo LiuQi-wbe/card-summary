@@ -673,9 +673,9 @@
       "source": "liantong",
       "source_index": 13,
       "detail_status": "ok",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75443201&share_id=1136424",
+      "detail_url": "",
       "detail_url_status": "matched",
-      "crawl_status": "ok"
+      "crawl_status": "missing"
     },
     {
       "id": "liantong-xiguika-39-200g",
@@ -1386,9 +1386,9 @@
       "source": "telecom",
       "source_index": 3,
       "detail_status": "ok",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75434849&share_id=1136424",
+      "detail_url": "",
       "detail_url_status": "matched",
-      "crawl_status": "ok"
+      "crawl_status": "missing"
     },
     {
       "id": "dianxin-xiongjieka-39-111g",
@@ -2450,6 +2450,387 @@
       "detail_status": "empty",
       "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75289869&share_id=1136424",
       "detail_url_status": "matched",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "liantong-auto-75473610",
+      "operator": "中国联通",
+      "name": "联通西通卡39元200G+300分钟【只发广西】",
+      "short_name": "西通卡",
+      "monthly_fee": "39元/月",
+      "monthly_price": 39,
+      "data": "170G通用+30G定向（合计200G）",
+      "voice": "300分钟",
+      "shipping": "只发广西",
+      "shipping_region": "广西",
+      "age": "18-60岁",
+      "contract": "无合约",
+      "first_charge": "下单预存200元",
+      "highlight": "170G通用流量，30G定向流量，300分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录",
+        "含定向流量"
+      ],
+      "source": "liantong",
+      "source_index": 33,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75473610&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "liantong-auto-74940764",
+      "operator": "中国联通",
+      "name": "N联通众心卡39元200G+200分钟【发全国】",
+      "short_name": "众心卡",
+      "monthly_fee": "39元/月",
+      "monthly_price": 39,
+      "data": "200G通用",
+      "voice": "200分钟",
+      "shipping": "发全国",
+      "shipping_region": "全国",
+      "age": "18-30岁",
+      "contract": "12个月",
+      "first_charge": "激活过程强充100元",
+      "highlight": "200G通用流量，200分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "liantong",
+      "source_index": 34,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=74940764&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "guangdian-auto-75402446",
+      "operator": "中国广电",
+      "name": "G1奔赴卡29元200G【发全国】",
+      "short_name": "奔赴卡",
+      "monthly_fee": "29元/月",
+      "monthly_price": 29,
+      "data": "200G通用",
+      "voice": "0分钟",
+      "shipping": "发全国",
+      "shipping_region": "全国",
+      "age": "18-65岁",
+      "contract": "12个月",
+      "first_charge": "快递员处专属渠道充值2个100元",
+      "highlight": "200G通用流量",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "guangdian",
+      "source_index": 39,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75402446&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "liantong-auto-75078817",
+      "operator": "中国联通",
+      "name": "G1联通金鱼卡39元180G+200分钟【发全国】",
+      "short_name": "金鱼卡",
+      "monthly_fee": "39元/月",
+      "monthly_price": 39,
+      "data": "180G通用",
+      "voice": "200分钟",
+      "shipping": "发全国",
+      "shipping_region": "全国",
+      "age": "18-60岁",
+      "contract": "12个月",
+      "first_charge": "激活过程中充值100元",
+      "highlight": "180G通用流量，200分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "liantong",
+      "source_index": 35,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75078817&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "guangdian-auto-75429281",
+      "operator": "中国广电",
+      "name": "G1斑马卡39元160G+200分钟【只发湖北】",
+      "short_name": "斑马卡",
+      "monthly_fee": "39元/月",
+      "monthly_price": 39,
+      "data": "130G通用+30G定向（合计160G）",
+      "voice": "200分钟",
+      "shipping": "只发湖北",
+      "shipping_region": "湖北",
+      "age": "21-60岁",
+      "contract": "12个月",
+      "first_charge": "快递员处激活后一次性首充100元",
+      "highlight": "130G通用流量，30G定向流量，200分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录",
+        "含定向流量"
+      ],
+      "source": "guangdian",
+      "source_index": 40,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75429281&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "guangdian-auto-75295206",
+      "operator": "中国广电",
+      "name": "万通卡19元150G+100分钟【只发天津】",
+      "short_name": "万通卡",
+      "monthly_fee": "19元/月",
+      "monthly_price": 19,
+      "data": "150G通用",
+      "voice": "100分钟",
+      "shipping": "只发天津",
+      "shipping_region": "天津",
+      "age": "18-65岁",
+      "contract": "12个月，到期根据运营商政策续约，提前拆机有违约金",
+      "first_charge": "激活过程中充值100元",
+      "highlight": "150G通用流量，100分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "guangdian",
+      "source_index": 41,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75295206&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "guangdian-auto-75433380",
+      "operator": "中国广电",
+      "name": "广电飞燕卡29元192G【只发陕西】",
+      "short_name": "飞燕卡",
+      "monthly_fee": "29元/月",
+      "monthly_price": 29,
+      "data": "192G通用",
+      "voice": "0分钟",
+      "shipping": "只发陕西",
+      "shipping_region": "陕西",
+      "age": "18-65岁",
+      "contract": "6个月",
+      "first_charge": "激活过程中充值100元",
+      "highlight": "192G通用流量",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "guangdian",
+      "source_index": 42,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75433380&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "guangdian-auto-75295207",
+      "operator": "中国广电",
+      "name": "万向卡29元200G+150分钟【只发天津】",
+      "short_name": "万向卡",
+      "monthly_fee": "29元/月",
+      "monthly_price": 29,
+      "data": "200G通用",
+      "voice": "150分钟",
+      "shipping": "只发天津",
+      "shipping_region": "天津",
+      "age": "18-65岁",
+      "contract": "12个月，到期根据运营商政策续约，提前拆机有违约金",
+      "first_charge": "激活过程中充值100元",
+      "highlight": "200G通用流量，150分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "guangdian",
+      "source_index": 43,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75295207&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "guangdian-auto-75362582",
+      "operator": "中国广电",
+      "name": "骏驰卡39元160G+200分钟【只发湖北武汉】",
+      "short_name": "骏驰卡",
+      "monthly_fee": "39元/月",
+      "monthly_price": 39,
+      "data": "130G通用+30G定向（合计160G）",
+      "voice": "200分钟",
+      "shipping": "只发湖北武汉",
+      "shipping_region": "湖北武汉",
+      "age": "21-60岁",
+      "contract": "24个月",
+      "first_charge": "快递员处激活后一次性首充100元",
+      "highlight": "130G通用流量，30G定向流量，200分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录",
+        "含定向流量"
+      ],
+      "source": "guangdian",
+      "source_index": 44,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75362582&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "yidong-auto-75430209",
+      "operator": "中国移动",
+      "name": "G1移动元气卡39元160G+100分钟【只发安徽合肥】",
+      "short_name": "元气卡",
+      "monthly_fee": "39元/月",
+      "monthly_price": 39,
+      "data": "160G通用",
+      "voice": "100分钟",
+      "shipping": "只发安徽合肥",
+      "shipping_region": "安徽合肥",
+      "age": "18-27岁",
+      "contract": "12个月",
+      "first_charge": "激活当月快递处一次性首充100元",
+      "highlight": "160G通用流量，100分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "yidong",
+      "source_index": 8,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75430209&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "yidong-auto-75260870",
+      "operator": "中国移动",
+      "name": "移动金乌卡39元150G+100分钟【只发安徽合肥】",
+      "short_name": "金乌卡",
+      "monthly_fee": "39元/月",
+      "monthly_price": 39,
+      "data": "150G通用",
+      "voice": "100分钟",
+      "shipping": "只发安徽合肥",
+      "shipping_region": "安徽合肥",
+      "age": "18-59岁",
+      "contract": "36个月",
+      "first_charge": "激活过程中一次性首充100元",
+      "highlight": "150G通用流量，100分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "yidong",
+      "source_index": 9,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75260870&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "liantong-auto-75368536",
+      "operator": "中国联通",
+      "name": "联通金山卡39元180G+200分钟【只发湖北】",
+      "short_name": "金山卡",
+      "monthly_fee": "39元/月",
+      "monthly_price": 39,
+      "data": "180G通用",
+      "voice": "200分钟",
+      "shipping": "只发湖北",
+      "shipping_region": "湖北",
+      "age": "18-60岁",
+      "contract": "12个月",
+      "first_charge": "激活过程中充值200元",
+      "highlight": "180G通用流量，200分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "liantong",
+      "source_index": 36,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75368536&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "liantong-auto-74880015",
+      "operator": "中国联通",
+      "name": "联通天星卡29元110G+100分钟【只发海南】",
+      "short_name": "天星卡",
+      "monthly_fee": "29元/月",
+      "monthly_price": 29,
+      "data": "110G通用",
+      "voice": "100分钟",
+      "shipping": "只发海南",
+      "shipping_region": "海南",
+      "age": "18-59岁",
+      "contract": "无合约",
+      "first_charge": "激活当月任意渠道一次性充值100元",
+      "highlight": "110G通用流量，100分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "liantong",
+      "source_index": 37,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=74880015&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "guangdian-auto-75167674",
+      "operator": "中国广电",
+      "name": "蓝莓卡29元100G+180分钟【只发天津】",
+      "short_name": "蓝莓卡",
+      "monthly_fee": "29元/月",
+      "monthly_price": 29,
+      "data": "100G通用",
+      "voice": "180分钟",
+      "shipping": "只发天津",
+      "shipping_region": "天津",
+      "age": "18-64岁",
+      "contract": "12个月",
+      "first_charge": "激活当月专属渠道首充100元",
+      "highlight": "100G通用流量，180分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "guangdian",
+      "source_index": 45,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75167674&share_id=1136424",
       "crawl_status": "ok"
     }
   ]
