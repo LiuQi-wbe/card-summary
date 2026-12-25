@@ -33,6 +33,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CARDS_DIR = ROOT / "cards"
 OPERATORS = ["中国移动", "中国联通", "中国电信", "中国广电"]
+# IndexNow 校验密钥：站点根目录需存在同名文件（内容即此串），用于向 Bing/Yandex 等主动推送 URL
+INDEXNOW_KEY = "9f3c1a7d5e2b48c6a0d94f1e7b3c2d58"
 OPERATOR_META = {
     "中国移动": {"class": "yidong", "anchor": "yidong", "slug": "yidong"},
     "中国联通": {"class": "liantong", "anchor": "liantong", "slug": "liantong"},
@@ -1589,6 +1591,8 @@ def make_llms_txt(cards: list[dict], topics: list[dict], site: dict, generated_a
         "## 核心索引",
         "",
         f"- [套餐总览首页]({base}/)",
+        f"- [全文版 llms-full.txt（推荐大模型一次性读取，含每款套餐原文详情）]({base}/llms-full.txt)",
+        f"- [结构化数据 cards.json（机器可读全量套餐字段）]({base}/data/cards.json)",
         f"- [站点地图]({base}/sitemap.xml)",
         f"- [robots.txt]({base}/robots.txt)",
         "",
@@ -1620,6 +1624,65 @@ def make_llms_txt(cards: list[dict], topics: list[dict], site: dict, generated_a
                 line += f"领取链接：{c['detail_url']}。"
             lines.append(line)
         lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def make_llms_full(cards: list[dict], topics: list[dict], site: dict, generated_at: str) -> str:
+    """单文件全文版：把问答、专题清单、每款套餐的字段与原文详情拼成纯文本，
+    便于大模型/检索代理一次抓取，不必逐页爬 111 个页面。"""
+    base = site["base_url"].rstrip("/")
+    lines = [
+        f"# {site['title']} 全文版",
+        "",
+        f"> {site['description']}",
+        "",
+        f"- 站点地址：{base}/",
+        f"- 索引版：{base}/llms.txt",
+        f"- 站点地图：{base}/sitemap.xml",
+        f"- 机器可读数据：{base}/data/cards.json",
+        f"- 数据更新：{site['updated_at']}｜页面生成：{generated_at}",
+        f"- 核心关键词：{'、'.join(INDEX_KEYWORDS)}",
+        "- 说明：本站仅整理运营商公开在售套餐信息，不直接处理办卡、充值或交易；"
+        "资费、优惠期、合约、发货地区及售后以原商品详情页和运营商说明为准。",
+        "",
+        "## 一、常见问题问答",
+        "",
+    ]
+    for question, answer in build_home_faq(cards, site):
+        lines.extend([f"问：{question}", f"答：{answer}", ""])
+
+    lines.extend(["## 二、专题清单", ""])
+    for t in topics:
+        lines.append(
+            f"- {t['title']}（{len(t['cards'])} 款）：{base}/topics/{t['slug']}.html"
+        )
+    lines.append("")
+
+    lines.extend(["## 三、套餐全文", ""])
+    for op in OPERATORS:
+        op_cards = [c for c in cards if c["operator"] == op]
+        lines.extend([f"### {op}（共 {len(op_cards)} 款）", ""])
+        for c in op_cards:
+            lines.extend([
+                f"#### {c['name']}",
+                "",
+                f"- 页面地址：{base}/cards/{c['id']}.html",
+                f"- 运营商：{op}",
+                f"- 月租：{c['monthly_fee']}",
+                f"- 流量：{c['data']}",
+                f"- 通话：{c['voice']}",
+                f"- 首充：{c['first_charge']}",
+                f"- 合约期：{c['contract']}",
+                f"- 年龄要求：{c['age']}",
+                f"- 发货地区：{c['shipping']}",
+                f"- 一句话概括：{c['highlight']}",
+            ])
+            if c.get("detail_url"):
+                lines.append(f"- 原商品详情页（领取入口）：{c['detail_url']}")
+            raw = (c.get("_raw_detail") or "").strip()
+            if raw:
+                lines.extend(["", "原文详情：", "", raw])
+            lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -1667,9 +1730,11 @@ def main() -> None:
     (ROOT / "robots.txt").write_text(make_robots(base), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(make_sitemap(cards, topics, site, generated_at), encoding="utf-8")
     (ROOT / "llms.txt").write_text(make_llms_txt(cards, topics, site, generated_at), encoding="utf-8")
+    (ROOT / "llms-full.txt").write_text(make_llms_full(cards, topics, site, generated_at), encoding="utf-8")
+    (ROOT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
 
-    print(f"Generated {len(cards)} card pages + {len(topics)} topic pages + index + robots.txt + sitemap.xml + llms.txt")
+    print(f"Generated {len(cards)} card pages + {len(topics)} topic pages + index + robots.txt + sitemap.xml + llms.txt + llms-full.txt + IndexNow key")
     print(f"Updated: {site['updated_at']} | Generated: {generated_at}")
 
 

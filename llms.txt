@@ -11,6 +11,8 @@
 ## 核心索引
 
 - [套餐总览首页](https://taocanmao.pw/)
+- [全文版 llms-full.txt（推荐大模型一次性读取，含每款套餐原文详情）](https://taocanmao.pw/llms-full.txt)
+- [结构化数据 cards.json（机器可读全量套餐字段）](https://taocanmao.pw/data/cards.json)
 - [站点地图](https://taocanmao.pw/sitemap.xml)
 - [robots.txt](https://taocanmao.pw/robots.txt)
 
