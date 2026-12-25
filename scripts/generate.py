@@ -1536,6 +1536,10 @@ def make_index_page(cards: list[dict], site: dict, generated_at: str) -> str:
 
 def make_robots(base: str) -> str:
     bots = [
+        # 中文搜索引擎
+        "Baiduspider", "Baiduspider-mobile", "360Spider", "HaosouSpider",
+        "Sogou web spider", "Sogou inst spider", "YisouSpider", "bingbot",
+        # 大模型 / AI 检索
         "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
         "PerplexityBot", "Google-Extended", "Applebot-Extended", "Bytespider", "CCBot",
     ]
