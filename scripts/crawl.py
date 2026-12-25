@@ -47,6 +47,8 @@ SOURCES = {
 }
 OPERATOR_TO_SOURCE = {v["operator"]: k for k, v in SOURCES.items()}
 SKIP_TITLE_WORDS = ("代客下单", "下单链接", "测试卡", "下架", "已下架")
+# 在售号卡少于这个数时，疑似店铺接口异常，本轮不做“下架移除”，防止误删全站
+MIN_ACTIVE_FOR_PRUNE = 30
 
 
 def today_cn() -> str:
@@ -590,6 +592,11 @@ def main() -> None:
         return doc_cache[parent_id]
 
     # Update existing cards.
+    # 规则：店铺里还能找到的 → 保留并更新；新出现的 → 按最新抓取值新增；
+    # 店铺里已经没有的（下架/删除）→ 从 data/cards.json 里移除，网站对应页面随之消失。
+    prune_missing = len(active_items) >= MIN_ACTIVE_FOR_PRUNE
+    removed_cards: list[dict] = []
+    removed_ids: set[str] = set()
     for card in cards:
         source = card.get("source", "")
         raw_list = raw_files.get(source, [])
@@ -602,13 +609,26 @@ def main() -> None:
             card["source_index"] = next_index
         item = card_to_item.get(card["id"])
         if not item:
-            card["crawl_status"] = "missing"
-            card["detail_url"] = ""
             missing_cards.append(card["id"])
-            raw_item["status"] = raw_item.get("status") or "no_document"
+            if prune_missing:
+                removed_ids.add(card["id"])
+                removed_cards.append({"id": card["id"], "name": card.get("name", "")})
+                raw_list[:] = [x for x in raw_list if x.get("index") != card.get("source_index")]
+                changes.append(f"下架移除: {card.get('name', '')} ({card['id']})")
+            else:
+                card["crawl_status"] = "missing"
+                card["detail_url"] = ""
+                raw_item["status"] = raw_item.get("status") or "no_document"
+                warnings.append(
+                    f"{card['id']}: 在售号卡仅 {len(active_items)} 条（<{MIN_ACTIVE_FOR_PRUNE}），疑似接口异常，本轮暂不移除"
+                )
             continue
         doc = get_doc(item)
         update_existing_card(card, item, doc, raw_item, today, changes, warnings)
+
+    if removed_ids:
+        cards = [c for c in cards if c["id"] not in removed_ids]
+        data["cards"] = cards
 
     # Add genuinely new cards (skip duplicate base names and internal links).
     existing_base = {normalize_title(c.get("name")) for c in cards}
@@ -645,7 +665,9 @@ def main() -> None:
         "list_total": len(all_items),
         "active_haoka": len(active_items),
         "matched_cards": len(card_to_item),
+        "cards_total": len(cards),
         "missing_cards": missing_cards,
+        "removed_cards": [c["id"] for c in removed_cards],
         "new_cards": [c["id"] for c in new_cards],
         "changes_count": len(changes),
         "changes": changes[:200],
@@ -657,7 +679,10 @@ def main() -> None:
         for source, meta in SOURCES.items():
             save_json(RAW_DIR / meta["file"], raw_files[source])
         save_json(DATA / "crawl_report.json", report)
-        print(f"Updated data: {len(changes)} changes, {len(new_cards)} new cards, {len(missing_cards)} missing cards")
+        print(
+            f"Updated data: {len(changes)} changes, {len(new_cards)} new cards, "
+            f"{len(removed_cards)} removed cards, {len(cards)} cards on site"
+        )
     else:
         print(json.dumps(report, ensure_ascii=False, indent=2))
 

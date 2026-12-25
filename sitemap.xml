@@ -61,13 +61,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://taocanmao.pw/topics/region-sichuan.html</loc>
+    <loc>https://taocanmao.pw/topics/region-chongqing.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://taocanmao.pw/topics/region-chongqing.html</loc>
+    <loc>https://taocanmao.pw/topics/region-sichuan.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -133,12 +133,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://taocanmao.pw/topics/region-jiangxi.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://taocanmao.pw/topics/region-guizhou.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -163,7 +157,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://taocanmao.pw/topics/region-jiangsu.html</loc>
+    <loc>https://taocanmao.pw/topics/region-jiangxi.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -307,12 +301,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://taocanmao.pw/cards/liantong-baimaoka-39-240g.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://taocanmao.pw/cards/liantong-xiguika-39-200g.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -439,12 +427,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://taocanmao.pw/cards/dianxin-zhuiyeka-39-110g.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://taocanmao.pw/cards/dianxin-xiongjieka-39-111g.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -458,12 +440,6 @@
   </url>
   <url>
     <loc>https://taocanmao.pw/cards/dianxin-anyika-39-150g.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://taocanmao.pw/cards/dianxin-youpinka-39-185g.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

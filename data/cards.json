@@ -643,41 +643,6 @@
       "crawl_status": "ok"
     },
     {
-      "id": "liantong-baimaoka-39-240g",
-      "operator": "中国联通",
-      "name": "联通白猫卡 39元 240G+200分钟",
-      "short_name": "白猫卡",
-      "monthly_fee": "39元/月（第2-36个月，到期可续约）",
-      "monthly_price": 39,
-      "data": "240G 全国通用",
-      "voice": "200分钟；套外0.15元/分钟",
-      "shipping": "只发四川",
-      "shipping_region": "四川",
-      "age": "18-60岁",
-      "contract": "36个月",
-      "first_charge": "激活当月任意渠道一次性充值200/300元（省内户籍200元，省外户籍300元）",
-      "highlight": "四川专属，240G全通用+200分钟，上门激活",
-      "notes": [
-        "原套餐39元含40G通用+50分钟；激活首充后次月享0元100G通用+0元100G通用+0元150分钟（有效期36个月，不结转，非正常状态无法叠加，不可自行取消；到期可续约）。",
-        "首月资费以运营商开卡为准（可能全量全价/半量半价/套外免费等）。",
-        "四川省内户籍预存200元，省外户籍预存300元。",
-        "150分钟语音包需自行拨打10010添加；如勾选不上，先取消100G流量包再加150分钟，次月再同时勾选。",
-        "年龄18-60岁，合约期36个月，归属地随机，上门激活，京东发货；仅发四川。",
-        "无定向流量，全部通用；套外流量5元/G，通话0.15元/分钟。"
-      ],
-      "tags": [
-        "上门激活",
-        "需联系10010加语音包",
-        "合约36个月"
-      ],
-      "source": "liantong",
-      "source_index": 13,
-      "detail_status": "ok",
-      "detail_url": "",
-      "detail_url_status": "matched",
-      "crawl_status": "missing"
-    },
-    {
       "id": "liantong-xiguika-39-200g",
       "operator": "中国联通",
       "name": "联通西贵卡 39元 200G+300分钟",
@@ -1364,33 +1329,6 @@
       "crawl_status": "ok"
     },
     {
-      "id": "dianxin-zhuiyeka-39-110g",
-      "operator": "中国电信",
-      "name": "追梦卡 39元 110G+100分钟",
-      "short_name": "追梦卡",
-      "monthly_fee": "39元/月（第2-24个月优惠）",
-      "monthly_price": 39,
-      "data": "110G 全国通用",
-      "voice": "100分钟（赠送24个月）",
-      "shipping": "只发江苏",
-      "shipping_region": "江苏",
-      "age": "18-59岁",
-      "contract": "12个月",
-      "first_charge": "首充200元",
-      "highlight": "江苏专享，110G全通用",
-      "notes": [
-        "100分钟通话只赠送24个月。",
-        "优惠期为第2-24个月，到期后按运营商政策续约。",
-        "首充金额为200元。"
-      ],
-      "source": "telecom",
-      "source_index": 3,
-      "detail_status": "ok",
-      "detail_url": "",
-      "detail_url_status": "matched",
-      "crawl_status": "missing"
-    },
-    {
       "id": "dianxin-xiongjieka-39-111g",
       "operator": "中国电信",
       "name": "雄杰卡 39元 111G+1700分钟",
@@ -1471,33 +1409,6 @@
       "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75448071&share_id=1136424",
       "detail_url_status": "matched",
       "crawl_status": "ok"
-    },
-    {
-      "id": "dianxin-youpinka-39-185g",
-      "operator": "中国电信",
-      "name": "优品卡 39元 185G",
-      "short_name": "优品卡",
-      "monthly_fee": "39元/月（首月免租，第2-24个月优惠）",
-      "monthly_price": 39,
-      "data": "155G全国通用 + 30G定向",
-      "voice": "未单独标注免费通话",
-      "shipping": "只发江西",
-      "shipping_region": "江西",
-      "age": "21-64岁",
-      "contract": "6个月",
-      "first_charge": "首充100元",
-      "highlight": "首月免租，185G流量",
-      "notes": [
-        "首月免租。",
-        "第2-24个月为优惠期，到期按运营商政策续约。",
-        "30G为定向流量。"
-      ],
-      "source": "telecom",
-      "source_index": 7,
-      "detail_status": "ok",
-      "detail_url": "",
-      "detail_url_status": "not_found",
-      "crawl_status": "missing"
     },
     {
       "id": "dianxin-shanyuka-38-190g",
