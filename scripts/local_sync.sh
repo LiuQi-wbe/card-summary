@@ -41,6 +41,9 @@ trap 'log "FAILED at line $LINENO"' ERR
   python3 scripts/crawl.py
   python3 scripts/generate.py
 
+  # 主动推送 URL：Google 之外的 Bing/Yandex 系（ChatGPT 搜索、Copilot 走 Bing 索引）
+  python3 scripts/indexnow_push.py || log "indexnow push failed (ignored)"
+
   git add -A
   if git diff --cached --quiet; then
     log "no changes to commit"
