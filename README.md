@@ -27,6 +27,21 @@
 30 7 * * * /home/user/Doubao/chats/14367790823426/card-summary/scripts/local_sync.sh
 ```
 
+### Windows 本地电脑（当前主用）
+
+- 脚本：`scripts/local_sync_win.py`（只用 Python 标准库，另需 `tzdata` 包）
+- 解释器：`C:\Users\刘\Doubao\tools\python\python.exe`（独立便携副本）
+- 定时：Windows 计划任务 `card-summary-daily-sync`，每天 07:30
+- 日志：`%USERPROFILE%\.local\state\card-summary-sync\sync.log`；远端快照状态：同目录 `remote_state.json`
+- 凭据：`%USERPROFILE%\.config\card-summary\github_token`、`baidu_token`（不写进仓库）
+- 本机到 github.com 经常被重置，所以拉取 / 提交走 GitHub REST API（`api.github.com`）：
+  同步远端变化 → crawl.py → generate.py → indexnow_push.py → baidu_push.py → 一次性 commit 提交
+- 手动执行：
+
+```powershell
+& "$env:USERPROFILE\Doubao\tools\python\python.exe" "$env:USERPROFILE\Doubao\card-summary\scripts\local_sync_win.py"
+```
+
 脚本会按原商品详情页更新原始详情文本、详情链接和状态；为保留人工核实过的优惠口径，抓取脚本不会用店铺列表里的 `current_monthly` 等字段覆盖已整理的月租、流量拆分和发货说明。
 
 手动编辑 `data/cards.json`：
