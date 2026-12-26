@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26",
+  "checked_at": "2026-12-27",
   "list_total": 226,
   "active_haoka": 103,
   "matched_cards": 92,
@@ -7,7 +7,9 @@
   "missing_cards": [],
   "removed_cards": [],
   "new_cards": [],
-  "changes_count": 0,
-  "changes": [],
+  "changes_count": 1,
+  "changes": [
+    "数据更新日期: 2026-12-26 -> 2026-12-27"
+  ],
   "warnings": []
 }
