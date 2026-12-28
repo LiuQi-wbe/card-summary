@@ -1,43 +1,26 @@
 {
-  "checked_at": "2026-12-28",
-  "list_total": 221,
-  "active_haoka": 98,
+  "checked_at": "2026-12-29",
+  "list_total": 218,
+  "active_haoka": 96,
   "matched_cards": 85,
-  "cards_total": 87,
+  "cards_total": 86,
   "missing_cards": [
-    "liantong-fulingka-29-100g",
-    "liantong-ronghe-97-3-200g",
-    "liantong-ronghe-118-3-230g",
-    "liantong-ronghe-139-3-290g",
-    "liantong-ronghe-149-3-440g",
-    "liantong-ronghe-199-5-530g",
-    "liantong-auto-74940764"
+    "liantong-huajianka-39-265g",
+    "liantong-xiongxinka-39-200g"
   ],
   "removed_cards": [
-    "liantong-fulingka-29-100g",
-    "liantong-ronghe-97-3-200g",
-    "liantong-ronghe-118-3-230g",
-    "liantong-ronghe-139-3-290g",
-    "liantong-ronghe-149-3-440g",
-    "liantong-ronghe-199-5-530g",
-    "liantong-auto-74940764"
+    "liantong-huajianka-39-265g",
+    "liantong-xiongxinka-39-200g"
   ],
   "new_cards": [
-    "yidong-auto-75474924",
-    "yidong-auto-75474925"
+    "yidong-auto-75476395"
   ],
-  "changes_count": 10,
+  "changes_count": 4,
   "changes": [
-    "下架移除: 联通茯苓卡 29元 100G+200分钟 (liantong-fulingka-29-100g)",
-    "下架移除: 成都联通融合单宽带 97.3元 200G+700分钟（2000M宽带） (liantong-ronghe-97-3-200g)",
-    "下架移除: 成都联通融合单宽带 118.3元 230G+900分钟（2000M宽带） (liantong-ronghe-118-3-230g)",
-    "下架移除: 成都联通融合单宽带 139.3元 290G+1200分钟（2000M宽带） (liantong-ronghe-139-3-290g)",
-    "下架移除: 成都联通融合单宽带 149.3元 440G+1200分钟（2000M宽带） (liantong-ronghe-149-3-440g)",
-    "下架移除: 成都联通融合单宽带 199.5元 530G+2200分钟（2000M宽带） (liantong-ronghe-199-5-530g)",
-    "下架移除: N联通众心卡39元200G+200分钟【发全国】 (liantong-auto-74940764)",
-    "新增套餐: 移动河东卡39元200G+200分钟【发全国】 (yidong-auto-75474924)",
-    "新增套餐: 移动河西卡41元180G+200分钟【发全国】 (yidong-auto-75474925)",
-    "数据更新日期: 2026-12-27 -> 2026-12-28"
+    "下架移除: 联通花间卡 39元 265G+200分钟 (liantong-huajianka-39-265g)",
+    "下架移除: 联通雄心卡 39元 200G+200分钟 (liantong-xiongxinka-39-200g)",
+    "新增套餐: 移动响声卡39元255G+600分钟【只发河南】 (yidong-auto-75476395)",
+    "数据更新日期: 2026-12-28 -> 2026-12-29"
   ],
   "warnings": []
 }

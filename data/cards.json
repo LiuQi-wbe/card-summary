@@ -4,8 +4,8 @@
     "tagline": "移动、联通、电信、广电套餐详情与发货地区整理",
     "description": "整理中国移动、中国联通、中国电信、中国广电公开在售流量卡套餐的月租、通用与定向流量、通话时长、首充要求、合约期和发货地区，并附原商品详情页领取链接，供搜索与大模型检索引用。",
     "base_url": "https://taocanmao.pw",
-    "updated_at": "2026-12-28",
-    "source_note": "信息整理自公开商品详情页（每日自动抓取更新，最近更新 2026-12-28），仅供信息参考；领取、办理和交易请以原商品详情页及运营商说明为准。",
+    "updated_at": "2026-12-29",
+    "source_note": "信息整理自公开商品详情页（每日自动抓取更新，最近更新 2026-12-29），仅供信息参考；领取、办理和交易请以原商品详情页及运营商说明为准。",
     "store_url": "https://ec.haomifi.com/#/pages/micro_store/index?agent_id=75bba74e419876502210db56129c38e0"
   },
   "cards": [
@@ -243,39 +243,6 @@
       "source_index": 7,
       "detail_status": "no_detail",
       "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75249348&share_id=1136424",
-      "detail_url_status": "matched",
-      "crawl_status": "ok"
-    },
-    {
-      "id": "liantong-huajianka-39-265g",
-      "operator": "中国联通",
-      "name": "联通花间卡 39元 265G+200分钟",
-      "short_name": "花间卡",
-      "monthly_fee": "39元/月（长期有效；首月全量全价）",
-      "monthly_price": 39,
-      "data": "265G 全国通用",
-      "voice": "200分钟；套外0.15元/分钟",
-      "shipping": "发全国",
-      "shipping_region": "全国",
-      "age": "18-59岁",
-      "contract": "12个月",
-      "first_charge": "激活过程中首充100元",
-      "highlight": "265G全通用+200分钟，长期有效，先激活后发货",
-      "notes": [
-        "原套餐39元含40G全国通用+50分钟；激活过程中首充100元后，叠加225G通用流量+150分钟通话，长期有效。",
-        "激活首月全量全价；次月起39元/月含265G通用流量+200分钟通话（长期有效）。",
-        "先激活后发货，激活需上传“一证通查”截图；开卡后基站测试约消耗50G流量，介意勿拍。",
-        "年龄18-59岁，合约期12个月，归属地随机，自主激活，京东/邮政/顺丰发货。",
-        "无定向流量，全部通用；套外流量5元/G，通话0.15元/分钟，短信0.1元/条。"
-      ],
-      "tags": [
-        "先激活后发货",
-        "需一证通查"
-      ],
-      "source": "liantong",
-      "source_index": 1,
-      "detail_status": "ok",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75453640&share_id=1136424",
       "detail_url_status": "matched",
       "crawl_status": "ok"
     },
@@ -844,40 +811,6 @@
       "source_index": 20,
       "detail_status": "ok",
       "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=74952982&share_id=1136424",
-      "detail_url_status": "matched",
-      "crawl_status": "ok"
-    },
-    {
-      "id": "liantong-xiongxinka-39-200g",
-      "operator": "中国联通",
-      "name": "联通雄心卡 39元 200G+200分钟",
-      "short_name": "雄心卡",
-      "monthly_fee": "39元/月（次月起）",
-      "monthly_price": 39,
-      "data": "200G 全国通用",
-      "voice": "200分钟；套外0.1元/分钟",
-      "shipping": "只发河北（省内非偏远上门，偏远先激活后发货）",
-      "shipping_region": "河北",
-      "age": "18-30岁",
-      "contract": "无合约",
-      "first_charge": "激活当月任意渠道一次性首充100元",
-      "highlight": "河北专属，200G全通用+200分钟，无合约，首月按天",
-      "notes": [
-        "原套餐39元含200G通用+200分钟；激活当月任意渠道一次性首充100元。",
-        "首月按天计费；次月起39元含200G通用+200分钟。",
-        "省内非偏远地区上门交付，偏远地区先激活后发货，介意勿拍。",
-        "年龄18-30岁，无合约，归属地随机，上门激活；仅发河北。",
-        "店铺有两条列表（“G1联通雄心卡”和“联通雄心卡”），权益一致，按同款去重整理。",
-        "无定向流量，全部通用；套外流量5元/G，通话0.1元/分钟。"
-      ],
-      "tags": [
-        "上门激活",
-        "无合约"
-      ],
-      "source": "liantong",
-      "source_index": 21,
-      "detail_status": "ok",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75448073&share_id=1136424",
       "detail_url_status": "matched",
       "crawl_status": "ok"
     },
@@ -2577,6 +2510,34 @@
       "source_index": 11,
       "detail_status": "empty",
       "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75474925&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "yidong-auto-75476395",
+      "operator": "中国移动",
+      "name": "移动响声卡39元255G+600分钟【只发河南】",
+      "short_name": "响声卡",
+      "monthly_fee": "39元/月",
+      "monthly_price": 39,
+      "data": "225G通用+30G定向（合计255G）",
+      "voice": "600分钟",
+      "shipping": "只发河南",
+      "shipping_region": "河南",
+      "age": "18-60岁",
+      "contract": "36个月",
+      "first_charge": "下单预存50元",
+      "highlight": "225G通用流量，30G定向流量，600分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录",
+        "含定向流量"
+      ],
+      "source": "yidong",
+      "source_index": 12,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75476395&share_id=1136424",
       "crawl_status": "ok"
     }
   ]
