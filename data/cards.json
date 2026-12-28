@@ -4,8 +4,8 @@
     "tagline": "移动、联通、电信、广电套餐详情与发货地区整理",
     "description": "整理中国移动、中国联通、中国电信、中国广电公开在售流量卡套餐的月租、通用与定向流量、通话时长、首充要求、合约期和发货地区，并附原商品详情页领取链接，供搜索与大模型检索引用。",
     "base_url": "https://taocanmao.pw",
-    "updated_at": "2026-12-27",
-    "source_note": "信息整理自公开商品详情页（每日自动抓取更新，最近更新 2026-12-27），仅供信息参考；领取、办理和交易请以原商品详情页及运营商说明为准。",
+    "updated_at": "2026-12-28",
+    "source_note": "信息整理自公开商品详情页（每日自动抓取更新，最近更新 2026-12-28），仅供信息参考；领取、办理和交易请以原商品详情页及运营商说明为准。",
     "store_url": "https://ec.haomifi.com/#/pages/micro_store/index?agent_id=75bba74e419876502210db56129c38e0"
   },
   "cards": [
@@ -475,38 +475,6 @@
       "source_index": 7,
       "detail_status": "ok",
       "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75453641&share_id=1136424",
-      "detail_url_status": "matched",
-      "crawl_status": "ok"
-    },
-    {
-      "id": "liantong-fulingka-29-100g",
-      "operator": "中国联通",
-      "name": "联通茯苓卡 29元 100G+200分钟",
-      "short_name": "茯苓卡",
-      "monthly_fee": "29元/月（优惠36个月，到期按运营商政策续约）",
-      "monthly_price": 29,
-      "data": "100G 全国通用",
-      "voice": "200分钟；套外0.15元/分钟",
-      "shipping": "发全国",
-      "shipping_region": "全国",
-      "age": "18-30岁",
-      "contract": "24个月",
-      "first_charge": "激活过程中充值100元",
-      "highlight": "100G全通用+200分钟，优惠期36个月",
-      "notes": [
-        "原套餐29元含30G通用+200分钟；激活过程中充值100元后，次月起优惠至29元/月含100G通用+200分钟（有效期36个月），到期按运营商政策续约。",
-        "首月29元按天折算。",
-        "先激活后发货，激活时需上传公安码扫码截图。",
-        "年龄18-30岁，合约期24个月，归属地随机，自主激活，京东/邮政/顺丰发货。",
-        "无定向流量，全部通用；套外流量5元/G，通话0.15元/分钟。"
-      ],
-      "tags": [
-        "先激活后发货"
-      ],
-      "source": "liantong",
-      "source_index": 8,
-      "detail_status": "ok",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75440263&share_id=1136424",
       "detail_url_status": "matched",
       "crawl_status": "ok"
     },
@@ -1109,166 +1077,6 @@
       "source_index": 27,
       "detail_status": "ok",
       "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75305956&share_id=1136424",
-      "detail_url_status": "matched",
-      "crawl_status": "ok"
-    },
-    {
-      "id": "liantong-ronghe-97-3-200g",
-      "operator": "中国联通",
-      "name": "成都联通融合单宽带 97.3元 200G+700分钟（2000M宽带）",
-      "short_name": "成都融合宽带 97.3元",
-      "monthly_fee": "97.3元/月",
-      "monthly_price": 97.3,
-      "data": "200G 全国通用",
-      "voice": "700分钟",
-      "shipping": "成都（商品名标注成都，详情为空未列发货范围）",
-      "shipping_region": "四川成都",
-      "age": "18-60岁",
-      "contract": "详情为空，列表未标合约",
-      "first_charge": "激活当月快递员处一次性首充200元",
-      "highlight": "成都联通融合单宽带，2000M宽带，详情为空",
-      "notes": [
-        "详情弹窗为空模板，只有列表名称和基础参数。",
-        "商品名标注成都联通融合单宽带、2000M宽带，具体宽带速率、安装费用和合约需向客服确认。",
-        "列表标注首充要求：激活当月快递员处一次性首充200元。",
-        "下单前需向客服确认合约、宽带安装条件和发货范围。"
-      ],
-      "tags": [
-        "融合宽带",
-        "详情不完整"
-      ],
-      "source": "liantong",
-      "source_index": 28,
-      "detail_status": "empty",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75351367&share_id=1136424",
-      "detail_url_status": "matched",
-      "crawl_status": "ok"
-    },
-    {
-      "id": "liantong-ronghe-118-3-230g",
-      "operator": "中国联通",
-      "name": "成都联通融合单宽带 118.3元 230G+900分钟（2000M宽带）",
-      "short_name": "成都融合宽带 118.3元",
-      "monthly_fee": "118.3元/月",
-      "monthly_price": 118.3,
-      "data": "230G 全国通用",
-      "voice": "900分钟",
-      "shipping": "成都（商品名标注成都，详情为空未列发货范围）",
-      "shipping_region": "四川成都",
-      "age": "18-60岁",
-      "contract": "详情为空，列表未标合约",
-      "first_charge": "激活当月快递员处一次性首充200元",
-      "highlight": "成都联通融合单宽带，2000M宽带，详情为空",
-      "notes": [
-        "详情弹窗为空模板，只有列表名称和基础参数。",
-        "商品名标注成都联通融合单宽带、2000M宽带，具体宽带速率、安装费用和合约需向客服确认。",
-        "列表标注首充要求：激活当月快递员处一次性首充200元。",
-        "下单前需向客服确认合约、宽带安装条件和发货范围。"
-      ],
-      "tags": [
-        "融合宽带",
-        "详情不完整"
-      ],
-      "source": "liantong",
-      "source_index": 29,
-      "detail_status": "empty",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75351368&share_id=1136424",
-      "detail_url_status": "matched",
-      "crawl_status": "ok"
-    },
-    {
-      "id": "liantong-ronghe-139-3-290g",
-      "operator": "中国联通",
-      "name": "成都联通融合单宽带 139.3元 290G+1200分钟（2000M宽带）",
-      "short_name": "成都融合宽带 139.3元",
-      "monthly_fee": "139.3元/月",
-      "monthly_price": 139.3,
-      "data": "290G 全国通用",
-      "voice": "1200分钟",
-      "shipping": "成都（商品名标注成都，详情为空未列发货范围）",
-      "shipping_region": "四川成都",
-      "age": "18-60岁",
-      "contract": "详情为空，列表未标合约",
-      "first_charge": "激活当月快递员处一次性首充200元",
-      "highlight": "成都联通融合单宽带，2000M宽带，详情为空",
-      "notes": [
-        "详情弹窗为空模板，只有列表名称和基础参数。",
-        "商品名标注成都联通融合单宽带、2000M宽带，具体宽带速率、安装费用和合约需向客服确认。",
-        "列表标注首充要求：激活当月快递员处一次性首充200元。",
-        "下单前需向客服确认合约、宽带安装条件和发货范围。"
-      ],
-      "tags": [
-        "融合宽带",
-        "详情不完整"
-      ],
-      "source": "liantong",
-      "source_index": 30,
-      "detail_status": "empty",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75351369&share_id=1136424",
-      "detail_url_status": "matched",
-      "crawl_status": "ok"
-    },
-    {
-      "id": "liantong-ronghe-149-3-440g",
-      "operator": "中国联通",
-      "name": "成都联通融合单宽带 149.3元 440G+1200分钟（2000M宽带）",
-      "short_name": "成都融合宽带 149.3元",
-      "monthly_fee": "149.3元/月",
-      "monthly_price": 149.3,
-      "data": "440G 全国通用",
-      "voice": "1200分钟",
-      "shipping": "成都（商品名标注成都，详情为空未列发货范围）",
-      "shipping_region": "四川成都",
-      "age": "18-60岁",
-      "contract": "详情为空，列表未标合约",
-      "first_charge": "激活当月快递员处一次性首充300元",
-      "highlight": "成都联通融合单宽带，2000M宽带，详情为空",
-      "notes": [
-        "详情弹窗为空模板，只有列表名称和基础参数。",
-        "商品名标注成都联通融合单宽带、2000M宽带，具体宽带速率、安装费用和合约需向客服确认。",
-        "列表标注首充要求：激活当月快递员处一次性首充300元。",
-        "下单前需向客服确认合约、宽带安装条件和发货范围。"
-      ],
-      "tags": [
-        "融合宽带",
-        "详情不完整"
-      ],
-      "source": "liantong",
-      "source_index": 31,
-      "detail_status": "empty",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75351370&share_id=1136424",
-      "detail_url_status": "matched",
-      "crawl_status": "ok"
-    },
-    {
-      "id": "liantong-ronghe-199-5-530g",
-      "operator": "中国联通",
-      "name": "成都联通融合单宽带 199.5元 530G+2200分钟（2000M宽带）",
-      "short_name": "成都融合宽带 199.5元",
-      "monthly_fee": "199.5元/月",
-      "monthly_price": 199.5,
-      "data": "530G 全国通用",
-      "voice": "2200分钟",
-      "shipping": "成都（商品名标注成都，详情为空未列发货范围）",
-      "shipping_region": "四川成都",
-      "age": "18-60岁",
-      "contract": "详情为空，列表未标合约",
-      "first_charge": "激活当月快递员处一次性首充300元",
-      "highlight": "成都联通融合单宽带，2000M宽带，详情为空",
-      "notes": [
-        "详情弹窗为空模板，只有列表名称和基础参数。",
-        "商品名标注成都联通融合单宽带、2000M宽带，具体宽带速率、安装费用和合约需向客服确认。",
-        "列表标注首充要求：激活当月快递员处一次性首充300元。",
-        "下单前需向客服确认合约、宽带安装条件和发货范围。"
-      ],
-      "tags": [
-        "融合宽带",
-        "详情不完整"
-      ],
-      "source": "liantong",
-      "source_index": 32,
-      "detail_status": "empty",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75351371&share_id=1136424",
       "detail_url_status": "matched",
       "crawl_status": "ok"
     },
@@ -2392,33 +2200,6 @@
       "crawl_status": "ok"
     },
     {
-      "id": "liantong-auto-74940764",
-      "operator": "中国联通",
-      "name": "N联通众心卡39元200G+200分钟【发全国】",
-      "short_name": "众心卡",
-      "monthly_fee": "39元/月",
-      "monthly_price": 39,
-      "data": "200G通用",
-      "voice": "200分钟",
-      "shipping": "发全国",
-      "shipping_region": "全国",
-      "age": "18-30岁",
-      "contract": "12个月",
-      "first_charge": "激活过程强充100元",
-      "highlight": "200G通用流量，200分钟通话",
-      "notes": [
-        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
-      ],
-      "tags": [
-        "自动收录"
-      ],
-      "source": "liantong",
-      "source_index": 34,
-      "detail_status": "ok",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=74940764&share_id=1136424",
-      "crawl_status": "ok"
-    },
-    {
       "id": "guangdian-auto-75402446",
       "operator": "中国广电",
       "name": "G1奔赴卡29元200G【发全国】",
@@ -2742,6 +2523,60 @@
       "source_index": 45,
       "detail_status": "ok",
       "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75167674&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "yidong-auto-75474924",
+      "operator": "中国移动",
+      "name": "移动河东卡39元200G+200分钟【发全国】",
+      "short_name": "河东卡",
+      "monthly_fee": "39元/月",
+      "monthly_price": 39,
+      "data": "200G通用",
+      "voice": "200分钟",
+      "shipping": "发全国",
+      "shipping_region": "全国",
+      "age": "18-29岁",
+      "contract": "以原页面为准",
+      "first_charge": "激活过程充值100元",
+      "highlight": "200G通用流量，200分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "yidong",
+      "source_index": 10,
+      "detail_status": "no_detail",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75474924&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "yidong-auto-75474925",
+      "operator": "中国移动",
+      "name": "移动河西卡41元180G+200分钟【发全国】",
+      "short_name": "河西卡",
+      "monthly_fee": "41元/月",
+      "monthly_price": 41,
+      "data": "180G通用",
+      "voice": "200分钟",
+      "shipping": "发全国",
+      "shipping_region": "全国",
+      "age": "30-59岁",
+      "contract": "无合约",
+      "first_charge": "激活过程充值100元",
+      "highlight": "180G通用流量，200分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "yidong",
+      "source_index": 11,
+      "detail_status": "empty",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75474925&share_id=1136424",
       "crawl_status": "ok"
     }
   ]
