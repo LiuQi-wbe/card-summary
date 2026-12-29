@@ -4,8 +4,8 @@
     "tagline": "移动、联通、电信、广电套餐详情与发货地区整理",
     "description": "整理中国移动、中国联通、中国电信、中国广电公开在售流量卡套餐的月租、通用与定向流量、通话时长、首充要求、合约期和发货地区，并附原商品详情页领取链接，供搜索与大模型检索引用。",
     "base_url": "https://taocanmao.pw",
-    "updated_at": "2026-12-29",
-    "source_note": "信息整理自公开商品详情页（每日自动抓取更新，最近更新 2026-12-29），仅供信息参考；领取、办理和交易请以原商品详情页及运营商说明为准。",
+    "updated_at": "2026-12-30",
+    "source_note": "信息整理自公开商品详情页（每日自动抓取更新，最近更新 2026-12-30），仅供信息参考；领取、办理和交易请以原商品详情页及运营商说明为准。",
     "store_url": "https://ec.haomifi.com/#/pages/micro_store/index?agent_id=75bba74e419876502210db56129c38e0"
   },
   "cards": [
@@ -243,38 +243,6 @@
       "source_index": 7,
       "detail_status": "no_detail",
       "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75249348&share_id=1136424",
-      "detail_url_status": "matched",
-      "crawl_status": "ok"
-    },
-    {
-      "id": "liantong-zhuqingka-39-200g",
-      "operator": "中国联通",
-      "name": "联通竹青卡 39元 200G+300分钟",
-      "short_name": "竹青卡",
-      "monthly_fee": "39元/月（长期有效）",
-      "monthly_price": 39,
-      "data": "200G 全国通用",
-      "voice": "300分钟；套外0.1元/分钟",
-      "shipping": "发全国",
-      "shipping_region": "全国",
-      "age": "18-60岁",
-      "contract": "12个月",
-      "first_charge": "激活过程充值200元",
-      "highlight": "200G全通用+300分钟，长期有效，先激活后发货",
-      "notes": [
-        "原套餐39元含30G通用+300分钟；激活过程充值200元后，当月起叠加170G通用流量（长期有效）。",
-        "首月按天折算；次月起长期39元/月含200G通用流量+300分钟通话。",
-        "先激活后发货，激活需上传公安码截图，部分订单另需一证通查截图（以链接要求为准）。",
-        "年龄18-60岁，合约期12个月，归属地随机，自主激活，京东/邮政/顺丰发货。",
-        "无定向流量，全部通用；套外流量5元/G，通话0.1元/分钟。"
-      ],
-      "tags": [
-        "先激活后发货"
-      ],
-      "source": "liantong",
-      "source_index": 2,
-      "detail_status": "ok",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75338300&share_id=1136424",
       "detail_url_status": "matched",
       "crawl_status": "ok"
     },
@@ -2459,60 +2427,6 @@
       "crawl_status": "ok"
     },
     {
-      "id": "yidong-auto-75474924",
-      "operator": "中国移动",
-      "name": "移动河东卡39元200G+200分钟【发全国】",
-      "short_name": "河东卡",
-      "monthly_fee": "39元/月",
-      "monthly_price": 39,
-      "data": "200G通用",
-      "voice": "200分钟",
-      "shipping": "发全国",
-      "shipping_region": "全国",
-      "age": "18-29岁",
-      "contract": "以原页面为准",
-      "first_charge": "激活过程充值100元",
-      "highlight": "200G通用流量，200分钟通话",
-      "notes": [
-        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
-      ],
-      "tags": [
-        "自动收录"
-      ],
-      "source": "yidong",
-      "source_index": 10,
-      "detail_status": "no_detail",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75474924&share_id=1136424",
-      "crawl_status": "ok"
-    },
-    {
-      "id": "yidong-auto-75474925",
-      "operator": "中国移动",
-      "name": "移动河西卡41元180G+200分钟【发全国】",
-      "short_name": "河西卡",
-      "monthly_fee": "41元/月",
-      "monthly_price": 41,
-      "data": "180G通用",
-      "voice": "200分钟",
-      "shipping": "发全国",
-      "shipping_region": "全国",
-      "age": "30-59岁",
-      "contract": "无合约",
-      "first_charge": "激活过程充值100元",
-      "highlight": "180G通用流量，200分钟通话",
-      "notes": [
-        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
-      ],
-      "tags": [
-        "自动收录"
-      ],
-      "source": "yidong",
-      "source_index": 11,
-      "detail_status": "empty",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75474925&share_id=1136424",
-      "crawl_status": "ok"
-    },
-    {
       "id": "yidong-auto-75476395",
       "operator": "中国移动",
       "name": "移动响声卡39元255G+600分钟【只发河南】",
@@ -2538,6 +2452,61 @@
       "source_index": 12,
       "detail_status": "ok",
       "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75476395&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "liantong-auto-75479023",
+      "operator": "中国联通",
+      "name": "联通东联卡39元200G+200分钟【发全国】",
+      "short_name": "东联卡",
+      "monthly_fee": "39元/月",
+      "monthly_price": 39,
+      "data": "170G通用+30G定向（合计200G）",
+      "voice": "200分钟",
+      "shipping": "发全国",
+      "shipping_region": "全国",
+      "age": "18-60岁",
+      "contract": "12个月",
+      "first_charge": "激活过程中充值200元",
+      "highlight": "170G通用流量，30G定向流量，200分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录",
+        "含定向流量"
+      ],
+      "source": "liantong",
+      "source_index": 38,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75479023&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "telecom-auto-75479024",
+      "operator": "中国电信",
+      "name": "电信程涛卡29元81G+100分钟【只发浙江】",
+      "short_name": "程涛卡",
+      "monthly_fee": "29元/月",
+      "monthly_price": 29,
+      "data": "81G通用",
+      "voice": "100分钟",
+      "shipping": "只发浙江",
+      "shipping_region": "浙江",
+      "age": "18-63岁",
+      "contract": "无",
+      "first_charge": "激活当月专属渠道首充50元",
+      "highlight": "81G通用流量，100分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "telecom",
+      "source_index": 14,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75479024&share_id=1136424",
       "crawl_status": "ok"
     }
   ]

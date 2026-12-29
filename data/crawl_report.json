@@ -1,26 +1,31 @@
 {
-  "checked_at": "2026-12-29",
+  "checked_at": "2026-12-30",
   "list_total": 218,
   "active_haoka": 96,
-  "matched_cards": 85,
-  "cards_total": 86,
+  "matched_cards": 83,
+  "cards_total": 85,
   "missing_cards": [
-    "liantong-huajianka-39-265g",
-    "liantong-xiongxinka-39-200g"
+    "liantong-zhuqingka-39-200g",
+    "yidong-auto-75474924",
+    "yidong-auto-75474925"
   ],
   "removed_cards": [
-    "liantong-huajianka-39-265g",
-    "liantong-xiongxinka-39-200g"
+    "liantong-zhuqingka-39-200g",
+    "yidong-auto-75474924",
+    "yidong-auto-75474925"
   ],
   "new_cards": [
-    "yidong-auto-75476395"
+    "liantong-auto-75479023",
+    "telecom-auto-75479024"
   ],
-  "changes_count": 4,
+  "changes_count": 6,
   "changes": [
-    "下架移除: 联通花间卡 39元 265G+200分钟 (liantong-huajianka-39-265g)",
-    "下架移除: 联通雄心卡 39元 200G+200分钟 (liantong-xiongxinka-39-200g)",
-    "新增套餐: 移动响声卡39元255G+600分钟【只发河南】 (yidong-auto-75476395)",
-    "数据更新日期: 2026-12-28 -> 2026-12-29"
+    "下架移除: 联通竹青卡 39元 200G+300分钟 (liantong-zhuqingka-39-200g)",
+    "下架移除: 移动河东卡39元200G+200分钟【发全国】 (yidong-auto-75474924)",
+    "下架移除: 移动河西卡41元180G+200分钟【发全国】 (yidong-auto-75474925)",
+    "新增套餐: 联通东联卡39元200G+200分钟【发全国】 (liantong-auto-75479023)",
+    "新增套餐: 电信程涛卡29元81G+100分钟【只发浙江】 (telecom-auto-75479024)",
+    "数据更新日期: 2026-12-29 -> 2026-12-30"
   ],
   "warnings": []
 }
