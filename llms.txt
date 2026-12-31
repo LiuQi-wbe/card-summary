@@ -3,7 +3,7 @@
 > 整理中国移动、中国联通、中国电信、中国广电公开在售流量卡套餐的月租、通用与定向流量、通话时长、首充要求、合约期和发货地区，并附原商品详情页领取链接，供搜索与大模型检索引用。
 
 - 站点地址：https://taocanmao.pw/
-- 数据更新：2026-12-30
+- 数据更新：2026-12-31
 - 页面生成：2026-12-31
 - 核心关键词：流量卡、流量卡套餐、手机流量卡、中国移动流量卡、中国联通流量卡、中国电信流量卡、中国广电流量卡、移动套餐、联通套餐、电信套餐、广电套餐、流量卡推荐、流量卡哪个划算、19元流量卡、29元流量卡、39元流量卡、大流量卡、200G流量卡、300G流量卡、全国发货流量卡、流量卡发货地区、流量卡套餐详情
 - 说明：本站仅整理公开套餐信息，不直接处理办卡、充值或交易；每条套餐页附原商品详情页领取链接，资费、优惠期、合约、发货地区及交易售后以原页面和运营商说明为准。
@@ -20,31 +20,29 @@
 
 - [中国移动流量卡套餐](https://taocanmao.pw/topics/yidong.html)：10 款套餐，关键词：中国移动流量卡套餐、移动流量卡、移动流量卡套餐、流量卡推荐、流量卡哪个划算、流量卡套餐详情。
 - [中国联通流量卡套餐](https://taocanmao.pw/topics/liantong.html)：27 款套餐，关键词：中国联通流量卡套餐、联通流量卡、联通流量卡套餐、流量卡推荐、流量卡哪个划算、流量卡套餐详情。
-- [中国电信流量卡套餐](https://taocanmao.pw/topics/telecom.html)：11 款套餐，关键词：中国电信流量卡套餐、电信流量卡、电信流量卡套餐、流量卡推荐、流量卡哪个划算、流量卡套餐详情。
+- [中国电信流量卡套餐](https://taocanmao.pw/topics/telecom.html)：9 款套餐，关键词：中国电信流量卡套餐、电信流量卡、电信流量卡套餐、流量卡推荐、流量卡哪个划算、流量卡套餐详情。
 - [中国广电流量卡套餐](https://taocanmao.pw/topics/guangdian.html)：37 款套餐，关键词：中国广电流量卡套餐、广电流量卡、广电流量卡套餐、流量卡推荐、流量卡哪个划算、流量卡套餐详情。
 - [19元以内流量卡套餐](https://taocanmao.pw/topics/budget-19.html)：4 款套餐，关键词：19元以内流量卡套餐、19元以内流量卡、广电流量卡、联通流量卡、19元流量卡、流量卡推荐。
-- [29元以内流量卡套餐](https://taocanmao.pw/topics/budget-29.html)：36 款套餐，关键词：29元以内流量卡套餐、29元以内流量卡、广电流量卡、联通流量卡、电信流量卡、29元流量卡。
-- [39元以内流量卡套餐](https://taocanmao.pw/topics/budget-39.html)：79 款套餐，关键词：39元以内流量卡套餐、39元以内流量卡、广电流量卡、联通流量卡、电信流量卡、移动流量卡。
+- [29元以内流量卡套餐](https://taocanmao.pw/topics/budget-29.html)：37 款套餐，关键词：29元以内流量卡套餐、29元以内流量卡、广电流量卡、联通流量卡、电信流量卡、29元流量卡。
+- [39元以内流量卡套餐](https://taocanmao.pw/topics/budget-39.html)：76 款套餐，关键词：39元以内流量卡套餐、39元以内流量卡、广电流量卡、联通流量卡、电信流量卡、移动流量卡。
 - [200G以上大流量卡套餐](https://taocanmao.pw/topics/big-flow.html)：37 款套餐，关键词：200G以上大流量卡套餐、大流量卡、大流量卡套餐、联通流量卡、广电流量卡、电信流量卡。
-- [全国发货流量卡套餐](https://taocanmao.pw/topics/nationwide.html)：15 款套餐，关键词：全国发货流量卡套餐、全国发货流量卡、联通流量卡、广电流量卡、流量卡推荐、流量卡哪个划算。
-- [重庆流量卡套餐](https://taocanmao.pw/topics/region-chongqing.html)：10 款套餐，关键词：重庆流量卡套餐、重庆流量卡、联通流量卡、广电流量卡、重庆发货流量卡、流量卡推荐。
-- [湖北流量卡套餐](https://taocanmao.pw/topics/region-hubei.html)：7 款套餐，关键词：湖北流量卡套餐、湖北流量卡、移动流量卡、联通流量卡、广电流量卡、湖北发货流量卡。
-- [陕西流量卡套餐](https://taocanmao.pw/topics/region-shaanxi.html)：6 款套餐，关键词：陕西流量卡套餐、陕西流量卡、联通流量卡、广电流量卡、陕西发货流量卡、流量卡推荐。
-- [四川流量卡套餐](https://taocanmao.pw/topics/region-sichuan.html)：5 款套餐，关键词：四川流量卡套餐、四川流量卡、联通流量卡、四川发货流量卡、流量卡推荐、流量卡哪个划算。
-- [河北流量卡套餐](https://taocanmao.pw/topics/region-hebei.html)：5 款套餐，关键词：河北流量卡套餐、河北流量卡、移动流量卡、联通流量卡、广电流量卡、河北发货流量卡。
+- [全国发货流量卡套餐](https://taocanmao.pw/topics/nationwide.html)：23 款套餐，关键词：全国发货流量卡套餐、全国发货流量卡、联通流量卡、广电流量卡、流量卡推荐、流量卡哪个划算。
+- [重庆流量卡套餐](https://taocanmao.pw/topics/region-chongqing.html)：9 款套餐，关键词：重庆流量卡套餐、重庆流量卡、联通流量卡、广电流量卡、重庆发货流量卡、流量卡推荐。
+- [湖北流量卡套餐](https://taocanmao.pw/topics/region-hubei.html)：6 款套餐，关键词：湖北流量卡套餐、湖北流量卡、移动流量卡、广电流量卡、联通流量卡、湖北发货流量卡。
+- [河北流量卡套餐](https://taocanmao.pw/topics/region-hebei.html)：6 款套餐，关键词：河北流量卡套餐、河北流量卡、移动流量卡、联通流量卡、广电流量卡、河北发货流量卡。
+- [陕西流量卡套餐](https://taocanmao.pw/topics/region-shaanxi.html)：5 款套餐，关键词：陕西流量卡套餐、陕西流量卡、联通流量卡、广电流量卡、陕西发货流量卡、流量卡推荐。
 - [福建流量卡套餐](https://taocanmao.pw/topics/region-fujian.html)：5 款套餐，关键词：福建流量卡套餐、福建流量卡、移动流量卡、广电流量卡、福建发货流量卡、流量卡推荐。
-- [安徽流量卡套餐](https://taocanmao.pw/topics/region-anhui.html)：5 款套餐，关键词：安徽流量卡套餐、安徽流量卡、移动流量卡、电信流量卡、安徽发货流量卡、流量卡推荐。
-- [浙江流量卡套餐](https://taocanmao.pw/topics/region-zhejiang.html)：4 款套餐，关键词：浙江流量卡套餐、浙江流量卡、移动流量卡、联通流量卡、电信流量卡、浙江发货流量卡。
-- [天津流量卡套餐](https://taocanmao.pw/topics/region-tianjin.html)：3 款套餐，关键词：天津流量卡套餐、天津流量卡、广电流量卡、天津发货流量卡、流量卡推荐、流量卡哪个划算。
-- [山东流量卡套餐](https://taocanmao.pw/topics/region-shandong.html)：3 款套餐，关键词：山东流量卡套餐、山东流量卡、联通流量卡、电信流量卡、山东发货流量卡、流量卡推荐。
+- [四川流量卡套餐](https://taocanmao.pw/topics/region-sichuan.html)：4 款套餐，关键词：四川流量卡套餐、四川流量卡、联通流量卡、四川发货流量卡、流量卡推荐、流量卡哪个划算。
+- [浙江流量卡套餐](https://taocanmao.pw/topics/region-zhejiang.html)：3 款套餐，关键词：浙江流量卡套餐、浙江流量卡、移动流量卡、联通流量卡、电信流量卡、浙江发货流量卡。
 - [广西流量卡套餐](https://taocanmao.pw/topics/region-guangxi.html)：3 款套餐，关键词：广西流量卡套餐、广西流量卡、移动流量卡、联通流量卡、广西发货流量卡、流量卡推荐。
+- [安徽流量卡套餐](https://taocanmao.pw/topics/region-anhui.html)：3 款套餐，关键词：安徽流量卡套餐、安徽流量卡、移动流量卡、安徽发货流量卡、流量卡推荐、流量卡哪个划算。
+- [山东流量卡套餐](https://taocanmao.pw/topics/region-shandong.html)：2 款套餐，关键词：山东流量卡套餐、山东流量卡、电信流量卡、山东发货流量卡、流量卡推荐、流量卡哪个划算。
 - [湖南流量卡套餐](https://taocanmao.pw/topics/region-hunan.html)：2 款套餐，关键词：湖南流量卡套餐、湖南流量卡、电信流量卡、广电流量卡、湖南发货流量卡、流量卡推荐。
+- [江西流量卡套餐](https://taocanmao.pw/topics/region-jiangxi.html)：2 款套餐，关键词：江西流量卡套餐、江西流量卡、广电流量卡、电信流量卡、江西发货流量卡、流量卡推荐。
 - [贵州流量卡套餐](https://taocanmao.pw/topics/region-guizhou.html)：2 款套餐，关键词：贵州流量卡套餐、贵州流量卡、广电流量卡、贵州发货流量卡、流量卡推荐、流量卡哪个划算。
 - [吉林流量卡套餐](https://taocanmao.pw/topics/region-jilin.html)：2 款套餐，关键词：吉林流量卡套餐、吉林流量卡、电信流量卡、吉林发货流量卡、流量卡推荐、流量卡哪个划算。
 - [上海流量卡套餐](https://taocanmao.pw/topics/region-shanghai.html)：1 款套餐，关键词：上海流量卡套餐、上海流量卡、电信流量卡、上海发货流量卡、流量卡推荐、流量卡哪个划算。
 - [广东流量卡套餐](https://taocanmao.pw/topics/region-guangdong.html)：1 款套餐，关键词：广东流量卡套餐、广东流量卡、电信流量卡、广东发货流量卡、流量卡推荐、流量卡哪个划算。
-- [河南流量卡套餐](https://taocanmao.pw/topics/region-henan.html)：1 款套餐，关键词：河南流量卡套餐、河南流量卡、移动流量卡、河南发货流量卡、流量卡推荐、流量卡哪个划算。
-- [江西流量卡套餐](https://taocanmao.pw/topics/region-jiangxi.html)：1 款套餐，关键词：江西流量卡套餐、江西流量卡、广电流量卡、江西发货流量卡、流量卡推荐、流量卡哪个划算。
 - [山西流量卡套餐](https://taocanmao.pw/topics/region-shanxi.html)：1 款套餐，关键词：山西流量卡套餐、山西流量卡、联通流量卡、山西发货流量卡、流量卡推荐、流量卡哪个划算。
 - [云南流量卡套餐](https://taocanmao.pw/topics/region-yunnan.html)：1 款套餐，关键词：云南流量卡套餐、云南流量卡、联通流量卡、云南发货流量卡、流量卡推荐、流量卡哪个划算。
 - [内蒙古流量卡套餐](https://taocanmao.pw/topics/region-neimenggu.html)：1 款套餐，关键词：内蒙古流量卡套餐、内蒙古流量卡、移动流量卡、内蒙古发货流量卡、流量卡推荐、流量卡哪个划算。
@@ -58,7 +56,7 @@
 
 ### 中国电信流量卡有哪些套餐？
 
-当前收录 11 款中国电信流量卡套餐，例如 天水卡 39元 145G、冷雨卡 39.5元 310G+200分钟、雄杰卡 39元 111G+1700分钟。可以查看首页中国电信专区，或点开套餐页核对月租、流量、首充、合约和发货地区。
+当前收录 9 款中国电信流量卡套餐，例如 天水卡 39元 145G、冷雨卡 39.5元 310G+200分钟、飞鸟卡 59元 220G+200分钟。可以查看首页中国电信专区，或点开套餐页核对月租、流量、首充、合约和发货地区。
 
 ### 中国广电流量卡有哪些套餐？
 
@@ -66,7 +64,7 @@
 
 ### 29元以内的流量卡有哪些？
 
-当前月租不超过 29 元的套餐有 36 款，例如 联通新天卡 19元 55G+100分钟、联通银光卡 19元 200G+300分钟、广电福地卡 19元 130G+200分钟。实际月租、优惠期和首充要求以各套餐详情页为准。
+当前月租不超过 29 元的套餐有 37 款，例如 联通新天卡 19元 55G+100分钟、联通银光卡 19元 200G+300分钟、广电福地卡 19元 130G+200分钟。实际月租、优惠期和首充要求以各套餐详情页为准。
 
 ### 哪些流量卡发货到广东？
 
@@ -74,7 +72,7 @@
 
 ### 页面信息多久更新一次？
 
-站点每天由 GitHub Actions 自动抓取并重新生成，当前数据更新日期为 2026-12-30；每条套餐的原始详情文字会随抓取同步更新。
+站点每天由 GitHub Actions 自动抓取并重新生成，当前数据更新日期为 2026-12-31；每条套餐的原始详情文字会随抓取同步更新。
 
 ### 套餐资费和发货地区以哪里为准？
 
@@ -91,7 +89,7 @@
 - [移动牧羊卡 39元 280G+200分钟](https://taocanmao.pw/cards/yidong-muyangka-39-280g.html)：39元/月；流量 280G 通用流量（列表标注）；通话 200分钟；发货 只发呼和浩特；年龄 18-29岁；合约 未知（暂无详情）；首充 激活当月一次性首充100元。暂无文档详情，仅列表信息。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75249348&share_id=1136424。
 - [G1移动元气卡39元160G+100分钟【只发安徽合肥】](https://taocanmao.pw/cards/yidong-auto-75430209.html)：39元/月；流量 160G通用；通话 100分钟；发货 只发安徽合肥；年龄 18-27岁；合约 12个月；首充 激活当月快递处一次性首充100元。160G通用流量，100分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75430209&share_id=1136424。
 - [移动金乌卡39元150G+100分钟【只发安徽合肥】](https://taocanmao.pw/cards/yidong-auto-75260870.html)：39元/月；流量 150G通用；通话 100分钟；发货 只发安徽合肥；年龄 18-59岁；合约 36个月；首充 激活过程中一次性首充100元。150G通用流量，100分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75260870&share_id=1136424。
-- [移动响声卡39元255G+600分钟【只发河南】](https://taocanmao.pw/cards/yidong-auto-75476395.html)：39元/月；流量 225G通用+30G定向（合计255G）；通话 600分钟；发货 只发河南；年龄 18-60岁；合约 36个月；首充 下单预存50元。225G通用流量，30G定向流量，600分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75476395&share_id=1136424。
+- [移动雄英卡39元200G+200分钟【只发河北】](https://taocanmao.pw/cards/yidong-auto-75488475.html)：39元/月；流量 200G通用；通话 200分钟；发货 只发河北；年龄 18-30岁；合约 12个月；首充 激活过程中首充100元。200G通用流量，200分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75488475&share_id=1136424。
 
 ## 中国联通（27款）
 
@@ -106,10 +104,7 @@
 - [联通狸猫卡 39元 200G+200分钟](https://taocanmao.pw/cards/liantong-limaoka-39-200g.html)：39元/月（次月起，到期自动续约）；流量 200G 全国通用；通话 200分钟；套外0.15元/分钟；发货 只发重庆；年龄 18-60岁；合约 24个月（提前拆机有违约金）；首充 激活当月任意渠道一次性首充100元。重庆专属，200G全通用+200分钟，上门激活。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75105343&share_id=1136424。
 - [联通西贵卡 39元 200G+300分钟](https://taocanmao.pw/cards/liantong-xiguika-39-200g.html)：39元/月（长期有效）；流量 170G全国通用+30G定向（合计200G）；通话 300分钟；套外0.1元/分钟；发货 只发广西南宁；年龄 18-60岁；合约 无合约；首充 激活当月任意渠道首充100/200元。南宁专属，200G（170G通用+30G定向）+300分钟，长期有效。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75456967&share_id=1136424。
 - [联通星秀卡 39元 150G+200分钟（会员权益）](https://taocanmao.pw/cards/liantong-xingxiuka-39-150g.html)：39元/月（第2-48个月；第7个月起可参加存100送120减至29元/月）；流量 150G 全国通用；通话 200分钟；套外0.15元/分钟；发货 发全国（新疆、西藏、云南暂不发货）；年龄 18-27岁；合约 12个月；首充 下单预存200元。150G全通用+200分钟，会员N选1（48个月），预存200元。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75342940&share_id=1136424。
-- [联通金锣卡 29元 180G+200分钟](https://taocanmao.pw/cards/liantong-jinluoka-29-180g.html)：29元/月（首年；第二年39元，24个月后49元）；流量 180G 全国通用；通话 200分钟；套外0.15元/分钟；发货 只发湖北6市（详情未列城市）；年龄 18-60岁；合约 24个月；首充 激活后配送员处预存200元。湖北6市专属，180G全通用+200分钟，首年29元。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75386710&share_id=1136424。
 - [联通天龙卡 39元 640G+200分钟（会员权益）](https://taocanmao.pw/cards/liantong-tianlongka-39-640g.html)：39元/月（4年内；首月11元）；流量 240G全国通用+400G省内通用（合计640G）；通话 200分钟；套外0.15元/分钟；发货 只发四川成都8区（双流、温江、郫县、青羊、武侯、金牛、成华、天府新区）；年龄 18-30岁；合约 48个月；首充 激活后快递员处一次性首充100元。成都8区专属，640G（240G全国+400G省内）+200分钟+会员N选1，优惠4年。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=74957080&share_id=1136424。
-- [联通东天卡 33元 285G+300分钟](https://taocanmao.pw/cards/liantong-dongtianka-33-285g.html)：33元/月（次月起；需取消会员权益5元和AI助手6元，否则39元/月）；流量 55G全国通用+230G省内通用（合计285G）；通话 300分钟；套外0.1元/分钟；发货 只发山东；年龄 18-54岁；合约 12个月；首充 下单过程中预存100元。山东专属，285G（55G全国+230G省内）+300分钟，次月起33元。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75410211&share_id=1136424。
-- [联通香橙卡 39元 550G+300分钟](https://taocanmao.pw/cards/liantong-xiangchengka-39-550g.html)：39元/月（次月起，优惠48个月）；流量 550G 全国通用；通话 300分钟（首月无语音）；套外0.15元/分钟；发货 只发四川（成都订单物流可能要求首充200元）；年龄 18-24岁；合约 48个月；首充 激活当月任意渠道一次性首充100元（成都订单可能要求200元）。四川专属，550G全通用+300分钟，优惠4年，含校园虚拟宽带。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75445985&share_id=1136424。
 - [联通从心卡 39元 200G+200分钟](https://taocanmao.pw/cards/liantong-congxinka-39-200g.html)：39元/月（次月起）；流量 200G 全国通用；通话 200分钟；套外0.1元/分钟；发货 只发河北石家庄；年龄 18-30岁；合约 12个月；首充 激活当月任意渠道一次性首充100元。石家庄专属，200G全通用+200分钟，面对面交付。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=74952982&share_id=1136424。
 - [联通天鹅卡 39元 60G+200分钟](https://taocanmao.pw/cards/liantong-tianeka-39-60g.html)：39元/月（优惠4年，到期自动续约）；流量 60G 全国通用；通话 200分钟；套外0.15元/分钟；发货 只发重庆；年龄 18-59岁；合约 36个月；首充 激活当月任意渠道一次性首充100元。重庆专属，60G全通用+200分钟，优惠4年。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=74930538&share_id=1136424。
 - [联通昆仑卡 43元 173G+200分钟](https://taocanmao.pw/cards/liantong-kunlunka-43-173g.html)：43元/月（第2-6个月；首月及第7个月起63元）；流量 88G全国通用+35G定向+50G闲时流量（合计173G）；通话 200分钟；套外0.1元/分钟；发货 只发云南昆明；年龄 18-60岁；合约 12个月；首充 激活后快递员处一次性首充200元。昆明专属，173G（88G通用+35G定向+50G闲时）+200分钟。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75459905&share_id=1136424。
@@ -122,24 +117,25 @@
 - [联通金山卡39元180G+200分钟【只发湖北】](https://taocanmao.pw/cards/liantong-auto-75368536.html)：39元/月；流量 180G通用；通话 200分钟；发货 只发湖北；年龄 18-60岁；合约 12个月；首充 激活过程中充值200元。180G通用流量，200分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75368536&share_id=1136424。
 - [联通天星卡29元110G+100分钟【只发海南】](https://taocanmao.pw/cards/liantong-auto-74880015.html)：29元/月；流量 110G通用；通话 100分钟；发货 只发海南；年龄 18-59岁；合约 无合约；首充 激活当月任意渠道一次性充值100元。110G通用流量，100分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=74880015&share_id=1136424。
 - [联通东联卡39元200G+200分钟【发全国】](https://taocanmao.pw/cards/liantong-auto-75479023.html)：39元/月；流量 170G通用+30G定向（合计200G）；通话 200分钟；发货 发全国；年龄 18-60岁；合约 12个月；首充 激活过程中充值200元。170G通用流量，30G定向流量，200分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75479023&share_id=1136424。
+- [G1联通花间卡39.1元265G+200分钟【发全国】](https://taocanmao.pw/cards/liantong-auto-75482891.html)：39.1元/月；流量 265G通用；通话 200分钟；发货 发全国；年龄 18-59岁；合约 12个月；首充 激活过程中首充100元。265G通用流量，200分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75482891&share_id=1136424。
+- [联通犀利卡39元200G+200分钟+会员权益【发全国】](https://taocanmao.pw/cards/liantong-auto-75485691.html)：39元/月；流量 200G通用；通话 200分钟；发货 发全国；年龄 18-30岁；合约 无合约；首充 激活过程中充值200元。200G通用流量，200分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75485691&share_id=1136424。
+- [联通星闪卡39元150G+200分钟+会员权益【发全国】](https://taocanmao.pw/cards/liantong-auto-75490562.html)：39元/月；流量 150G通用；通话 200分钟；发货 发全国；年龄 18-27岁；合约 12个月；首充 下单预存200元。150G通用流量，200分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75490562&share_id=1136424。
 
-## 中国电信（11款）
+## 中国电信（9款）
 
 - [天水卡 39元 145G](https://taocanmao.pw/cards/dianxin-tianshuika-39-145g.html)：39元/月（首月按天折算）；流量 145G 全国通用（首充后30天自动到账85G）；通话 0分钟免费；套外0.15元/分钟；发货 只发广东省内；年龄 18-64岁；合约 12个月；首充 激活当月快递员处一次性首充100/200元。广东唯一可发，145G全通用。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75456965&share_id=1136424。
 - [冷雨卡 39.5元 310G+200分钟](https://taocanmao.pw/cards/dianxin-lengyuka-39-5-310g.html)：39.5元/月（优惠12个月）；流量 10G全国通用 + 180G省内 + 120G本地；通话 200分钟；发货 只发山东6市（详情未列明具体城市）；年龄 18-59岁；合约 12个月；首充 首充100元。310G里大部分是省内和本地流量。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75289872&share_id=1136424。
-- [雄杰卡 39元 111G+1700分钟](https://taocanmao.pw/cards/dianxin-xiongjieka-39-111g.html)：39元/月（需每月找客服抽20元话费后折算）；流量 81G全国通用 + 30G定向；通话 1700分钟 + 400条短信；发货 只发浙江；年龄 18-59岁；合约 无合约；首充 首充100元。通话和短信非常多，但月租要靠每月抽奖折算。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75450625&share_id=1136424。
 - [飞鸟卡 59元 220G+200分钟](https://taocanmao.pw/cards/dianxin-feiniaoka-59-220g.html)：59元/月（24个月优惠）；流量 90G通用 + 30G定向 + 两张副卡各50G（合计220G）；通话 200分钟；发货 只发上海5市（详情未列明具体城市）；年龄 18-60岁；合约 24个月；首充 首充100元。220G要办两张副卡才能凑齐。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75464545&share_id=1136424。
-- [安逸卡 39元 150G+100分钟](https://taocanmao.pw/cards/dianxin-anyika-39-150g.html)：39元/月；流量 150G 全国通用；通话 100分钟 + 100条短信；发货 只发安徽；年龄 18-60岁；合约 1年；首充 首充100元。安徽证件专享，150G全通用。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75448071&share_id=1136424。
 - [山雨卡 38元 190G+300分钟](https://taocanmao.pw/cards/dianxin-shanyuka-38-190g.html)：38元/月；流量 10G全国通用 + 180G省内通用；通话 300分钟；发货 只发山东；年龄 18-28岁；合约 6个月；首充 首充100元。300分钟通话，但年龄限制18-28岁。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75384854&share_id=1136424。
 - [湘泉卡 39元 140G+100分钟](https://taocanmao.pw/cards/dianxin-xiangquanka-39-140g.html)：39元/月；流量 110G通用 + 30G定向；通话 100分钟；发货 只发湖南；年龄 18-59岁；合约 12个月；首充 首充200元。湖南专享，140G+100分钟。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75444516&share_id=1136424。
-- [徽韵卡 39元 160G+100分钟](https://taocanmao.pw/cards/dianxin-huiyunka-39-160g.html)：39元/月；流量 160G 全国通用；通话 100分钟 + 100条短信；发货 只发安徽；年龄 18-27岁；合约 1年；首充 首充200元。安徽证件专享，年龄限制18-27岁。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75297604&share_id=1136424。
 - [长寿卡 39元 260G+400分钟](https://taocanmao.pw/cards/dianxin-changshouka-39-260g.html)：39元/月（长期有效）；流量 260G 全国通用；通话 400分钟；发货 只发吉林省吉林市；年龄 18-65岁；合约 24个月；首充 首充100元。260G全通用+400分钟，仅发吉林市。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75468429&share_id=1136424。
 - [长春卡 42元 205G+500分钟](https://taocanmao.pw/cards/dianxin-changchunka-42-205g.html)：42元/月（第2-24个月优惠）；流量 205G 全国通用；通话 500分钟；发货 只发吉林长春；年龄 18-65岁；合约 24个月；首充 首充100元。500分钟通话，仅发长春。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75468428&share_id=1136424。
 - [电信程涛卡29元81G+100分钟【只发浙江】](https://taocanmao.pw/cards/telecom-auto-75479024.html)：29元/月；流量 81G通用；通话 100分钟；发货 只发浙江；年龄 18-63岁；合约 无；首充 激活当月专属渠道首充50元。81G通用流量，100分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75479024&share_id=1136424。
+- [G1电信优品卡39元185G【只发江西】](https://taocanmao.pw/cards/telecom-auto-75486619.html)：39元/月；流量 155G通用+30G定向（合计185G）；通话 0分钟；发货 只发江西；年龄 21-64岁；合约 6个月；首充 激活过程中首充100元。155G通用流量，30G定向流量。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75486619&share_id=1136424。
 
 ## 中国广电（37款）
 
-- [广电灵智卡 29元 192G](https://taocanmao.pw/cards/guangdian-lingzhika-29-192g.html)：29元/月（长期有效）；流量 192G 全国通用；通话 0.15元/分钟；发货 发全国；年龄 18-64岁；合约 6个月；首充 激活过程中首充100元。全国可发，192G全通用，长期有效。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75422074&share_id=1136424。
+- [广电灵智卡 29元 192G](https://taocanmao.pw/cards/guangdian-lingzhika-29-192g.html)：29元/月（长期有效）；流量 192G 全国通用；通话 0.15元/分钟；发货 发全国；年龄 18-64岁；合约 6个月；首充 激活过程中首充100元。全国可发，192G全通用，长期有效。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75481963&share_id=1136424。
 - [广电奔赴卡 29元 230G](https://taocanmao.pw/cards/guangdian-benzfuka-29-230g.html)：29元/月（不参加活动为39元60G）；流量 230G 全国通用；通话 0.15元/分钟；发货 发全国；年龄 18-65岁；合约 12个月（复充后延至36个月）；首充 首充100元 + 复充100元。可发全国，但要两次充值才能到29元230G。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75420218&share_id=1136424。
 - [广电奔马卡 29元 200G](https://taocanmao.pw/cards/guangdian-benmaka-29-200g.html)：29元/月（不参加活动为39元60G）；流量 200G 全国通用；通话 0.15元/分钟；发货 标题写发全国，详情实际只发12省；年龄 18-60岁；合约 12个月（复充后36个月）；首充 首充100元 + 复充100元。标题写全国，实际只发12省。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75086008&share_id=1136424。
 - [广电灵气卡 29元 192G](https://taocanmao.pw/cards/guangdian-lingqika-29-192g.html)：29元/月（长期有效）；流量 192G 全国通用；通话 0.15元/分钟；发货 发全国；年龄 18-64岁；合约 6个月；首充 激活过程中首充100元。全国可发，192G全通用，长期有效。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75419290&share_id=1136424。
@@ -161,9 +157,7 @@
 - [广电小鹿卡 28元 150G+200分钟](https://taocanmao.pw/cards/guangdian-xiaoluka-28-150g.html)：28元/月；流量 120G通用 + 30G定向；通话 200分钟；发货 只发陕西；年龄 18-34岁；合约 无合约；首充 快递处首充100元。无合约，仅发陕西。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75329174&share_id=1136424。
 - [广电福年卡 39元 180G+250分钟](https://taocanmao.pw/cards/guangdian-funianka-39-180g.html)：39元/月；流量 180G 全国通用；通话 250分钟；发货 只发福建；年龄 18-65岁；合约 次月起10个月后可注销；首充 快递员处首充200元。只发福建，39元180G+250分钟。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=74699558&share_id=1136424。
 - [广电雾淞卡 29元 192G](https://taocanmao.pw/cards/guangdian-wusongka-29-192g.html)：29元/月；流量 192G通用（首充赠162G/24个月；再充可延36个月）；通话 0.15元/分钟；发货 只发重庆；年龄 18-60岁；合约 6个月；首充 激活过程中充100元。只发重庆，首充赠162G/月。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75230785&share_id=1136424。
-- [广电奔渝卡 39元 60G](https://taocanmao.pw/cards/guangdian-ben-yuka-39-60g.html)：39元/月；流量 60G通用（赠40G/24个月；再充再赠）；通话 0.15元/分钟；发货 只发重庆；年龄 18-59岁；合约 6个月（期内不可注销）；首充 激活过程中充100元及以上。只发重庆，赠送40G/月。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=74926669&share_id=1136424。
 - [浮水卡 29元 200G](https://taocanmao.pw/cards/guangdian-fushuika-29-200g.html)：29元/月；流量 200G 全国通用；通话 0分钟；发货 只发河北；年龄 18-65岁；合约 详情为空，列表未标合约；首充 激活当月快递处一次性首充200元。详情页为空，只能确认列表信息。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75389960&share_id=1136424。
-- [广电奔秦卡 39元 60G](https://taocanmao.pw/cards/guangdian-benqinka-39-60g.html)：39元/月；流量 60G 全国通用；通话 0.15元/分钟；发货 只发陕西；年龄 18-59岁；合约 6个月（期内不可注销）；首充 激活过程中充200元及以上。只发陕西，收货地为归属地。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=74926670&share_id=1136424。
 - [联通小象卡 38元 190G+300分钟](https://taocanmao.pw/cards/guangdian-liantongxiaoxiang-38-190g.html)：38元/月；流量 160G通用 + 30G定向；通话 300分钟；发货 只发陕西；年龄 18-34岁；合约 无合约；首充 快递员处激活后充100元。出现在广电列表里，但详情标题写“联通小象卡”。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75108513&share_id=1136424。
 - [洋芋卡 29元 100G+100分钟](https://taocanmao.pw/cards/guangdian-yangyuka-29-100g.html)：29元/月；流量 100G 全国通用；通话 100分钟；发货 只发陕西；年龄 18-65岁；合约 未知（暂无详情）；首充 激活过程中充100元。暂无文档详情，只有列表信息。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75108515&share_id=1136424。
 - [赤火卡 248元包年 219G+300分钟](https://taocanmao.pw/cards/guangdian-chihuoka-248-year-219g.html)：248元包年（一次性扣费）；流量 219G 全国通用；通话 标题300分钟，列表200分钟（口径冲突）；发货 只发重庆；年龄 18-60岁；合约 详情为空，列表未标合约；首充 激活后快递处首充248元。详情为空，且通话时长口径冲突。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75269223&share_id=1136424。
@@ -171,8 +165,10 @@
 - [方舟卡 29元 170G+200分钟](https://taocanmao.pw/cards/guangdian-fangzhouka-29-170g.html)：29元/月；流量 170G 全国通用；通话 200分钟；发货 只发贵州贵阳；年龄 18-69岁；合约 详情为空，列表未标合约；首充 激活当月专属渠道首充200元。详情页为空，只有列表信息。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75289869&share_id=1136424。
 - [G1奔赴卡29元200G【发全国】](https://taocanmao.pw/cards/guangdian-auto-75402446.html)：29元/月；流量 200G通用；通话 0分钟；发货 发全国；年龄 18-65岁；合约 12个月；首充 快递员处专属渠道充值2个100元。200G通用流量。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75402446&share_id=1136424。
 - [G1斑马卡39元160G+200分钟【只发湖北】](https://taocanmao.pw/cards/guangdian-auto-75429281.html)：39元/月；流量 130G通用+30G定向（合计160G）；通话 200分钟；发货 只发湖北；年龄 21-60岁；合约 12个月；首充 快递员处激活后一次性首充100元。130G通用流量，30G定向流量，200分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75429281&share_id=1136424。
-- [万通卡19元150G+100分钟【只发天津】](https://taocanmao.pw/cards/guangdian-auto-75295206.html)：19元/月；流量 150G通用；通话 100分钟；发货 只发天津；年龄 18-65岁；合约 12个月，到期根据运营商政策续约，提前拆机有违约金；首充 激活过程中充值100元。150G通用流量，100分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75295206&share_id=1136424。
 - [广电飞燕卡29元192G【只发陕西】](https://taocanmao.pw/cards/guangdian-auto-75433380.html)：29元/月；流量 192G通用；通话 0分钟；发货 只发陕西；年龄 18-65岁；合约 6个月；首充 激活过程中充值100元。192G通用流量。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75433380&share_id=1136424。
-- [万向卡29元200G+150分钟【只发天津】](https://taocanmao.pw/cards/guangdian-auto-75295207.html)：29元/月；流量 200G通用；通话 150分钟；发货 只发天津；年龄 18-65岁；合约 12个月，到期根据运营商政策续约，提前拆机有违约金；首充 激活过程中充值100元。200G通用流量，150分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75295207&share_id=1136424。
 - [骏驰卡39元160G+200分钟【只发湖北武汉】](https://taocanmao.pw/cards/guangdian-auto-75362582.html)：39元/月；流量 130G通用+30G定向（合计160G）；通话 200分钟；发货 只发湖北武汉；年龄 21-60岁；合约 24个月；首充 快递员处激活后一次性首充100元。130G通用流量，30G定向流量，200分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75362582&share_id=1136424。
-- [蓝莓卡29元100G+180分钟【只发天津】](https://taocanmao.pw/cards/guangdian-auto-75167674.html)：29元/月；流量 100G通用；通话 180分钟；发货 只发天津；年龄 18-64岁；合约 12个月；首充 激活当月专属渠道首充100元。100G通用流量，180分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75167674&share_id=1136424。
+- [黄蜂卡19元100G+100分钟【发全国】](https://taocanmao.pw/cards/guangdian-auto-75490563.html)：19元/月；流量 100G通用；通话 100分钟；发货 发全国；年龄 18-65岁；合约 无合约；首充 激活过程中首充100元。100G通用流量，100分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75490563&share_id=1136424。
+- [樱桃卡29元192G【发全国】](https://taocanmao.pw/cards/guangdian-auto-75490564.html)：29元/月；流量 192G通用；通话 0分钟；发货 发全国；年龄 18-65岁；合约 无合约；首充 激活过程中首充100元。192G通用流量。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75490564&share_id=1136424。
+- [狐狸卡29元150G+150分钟【发全国】](https://taocanmao.pw/cards/guangdian-auto-75490565.html)：29元/月；流量 150G通用；通话 150分钟；发货 发全国；年龄 18-65岁；合约 无合约；首充 激活过程中首充100元。150G通用流量，150分钟通话。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75490565&share_id=1136424。
+- [G3奔赴卡29元200G【发全国】](https://taocanmao.pw/cards/guangdian-auto-75483835.html)：29元/月；流量 200G通用；通话 0分钟；发货 发全国；年龄 18-65岁；合约 12个月；首充 快递员处专属渠道充值2个100元。200G通用流量。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75483835&share_id=1136424。
+- [G3灵气卡29元192G【发全国】](https://taocanmao.pw/cards/guangdian-auto-75484763.html)：29元/月；流量 192G通用；通话 0分钟；发货 发全国；年龄 18-64岁；合约 6个月；首充 激活配送员处首充100元。192G通用流量。领取链接：https://ec.haomifi.com/#/pages/goods/details?goods_id=75484763&share_id=1136424。
