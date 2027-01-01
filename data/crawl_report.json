@@ -1,15 +1,37 @@
 {
-  "checked_at": "2027-01-01",
-  "list_total": 214,
-  "active_haoka": 93,
-  "matched_cards": 83,
-  "cards_total": 83,
-  "missing_cards": [],
-  "removed_cards": [],
-  "new_cards": [],
-  "changes_count": 1,
+  "checked_at": "2027-01-02",
+  "list_total": 211,
+  "active_haoka": 90,
+  "matched_cards": 78,
+  "cards_total": 80,
+  "missing_cards": [
+    "liantong-dangguika-29-150g",
+    "dianxin-shanyuka-38-190g",
+    "dianxin-changchunka-42-205g",
+    "guangdian-auto-75490564",
+    "liantong-auto-75485691"
+  ],
+  "removed_cards": [
+    "liantong-dangguika-29-150g",
+    "dianxin-shanyuka-38-190g",
+    "dianxin-changchunka-42-205g",
+    "guangdian-auto-75490564",
+    "liantong-auto-75485691"
+  ],
+  "new_cards": [
+    "telecom-auto-75434849",
+    "liantong-auto-75493116"
+  ],
+  "changes_count": 8,
   "changes": [
-    "数据更新日期: 2026-12-31 -> 2027-01-01"
+    "下架移除: 联通当归卡 29元 150G+300分钟 (liantong-dangguika-29-150g)",
+    "下架移除: 山雨卡 38元 190G+300分钟 (dianxin-shanyuka-38-190g)",
+    "下架移除: 长春卡 42元 205G+500分钟 (dianxin-changchunka-42-205g)",
+    "下架移除: 樱桃卡29元192G【发全国】 (guangdian-auto-75490564)",
+    "下架移除: 联通犀利卡39元200G+200分钟+会员权益【发全国】 (liantong-auto-75485691)",
+    "新增套餐: 电信追梦卡39元110G+100分钟【只发江苏】 (telecom-auto-75434849)",
+    "新增套餐: N联通清新卡29元430G+200分钟+会员权益【只发四川成都】 (liantong-auto-75493116)",
+    "数据更新日期: 2027-01-01 -> 2027-01-02"
   ],
   "warnings": []
 }

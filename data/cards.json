@@ -4,8 +4,8 @@
     "tagline": "移动、联通、电信、广电套餐详情与发货地区整理",
     "description": "整理中国移动、中国联通、中国电信、中国广电公开在售流量卡套餐的月租、通用与定向流量、通话时长、首充要求、合约期和发货地区，并附原商品详情页领取链接，供搜索与大模型检索引用。",
     "base_url": "https://taocanmao.pw",
-    "updated_at": "2027-01-01",
-    "source_note": "信息整理自公开商品详情页（每日自动抓取更新，最近更新 2027-01-01），仅供信息参考；领取、办理和交易请以原商品详情页及运营商说明为准。",
+    "updated_at": "2027-01-02",
+    "source_note": "信息整理自公开商品详情页（每日自动抓取更新，最近更新 2027-01-02），仅供信息参考；领取、办理和交易请以原商品详情页及运营商说明为准。",
     "store_url": "https://ec.haomifi.com/#/pages/micro_store/index?agent_id=75bba74e419876502210db56129c38e0"
   },
   "cards": [
@@ -278,39 +278,6 @@
       "source_index": 3,
       "detail_status": "ok",
       "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75438561&share_id=1136424",
-      "detail_url_status": "matched",
-      "crawl_status": "ok"
-    },
-    {
-      "id": "liantong-dangguika-29-150g",
-      "operator": "中国联通",
-      "name": "联通当归卡 29元 150G+300分钟",
-      "short_name": "当归卡",
-      "monthly_fee": "29元/月（优惠24个月，到期按运营商政策续约）",
-      "monthly_price": 29,
-      "data": "150G 全国通用",
-      "voice": "300分钟；套外0.15元/分钟",
-      "shipping": "发全国",
-      "shipping_region": "全国",
-      "age": "18-25岁",
-      "contract": "24个月",
-      "first_charge": "激活过程中充值100元",
-      "highlight": "150G全通用+300分钟，优惠期24个月",
-      "notes": [
-        "原套餐29元含30G通用+300分钟；激活过程中充值100元后，次月起优惠至29元/月含150G通用+300分钟（有效期24个月），到期按运营商政策续约。",
-        "首月29元按天折算。",
-        "先激活后发货，激活时需上传公安码扫码截图。",
-        "年龄18-25岁，合约期24个月，归属地随机，自主激活，京东/邮政/顺丰发货。",
-        "无定向流量，全部通用；套外流量5元/G，通话0.15元/分钟。"
-      ],
-      "tags": [
-        "先激活后发货",
-        "限18-25岁"
-      ],
-      "source": "liantong",
-      "source_index": 4,
-      "detail_status": "ok",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75440262&share_id=1136424",
       "detail_url_status": "matched",
       "crawl_status": "ok"
     },
@@ -963,33 +930,6 @@
       "crawl_status": "ok"
     },
     {
-      "id": "dianxin-shanyuka-38-190g",
-      "operator": "中国电信",
-      "name": "山雨卡 38元 190G+300分钟",
-      "short_name": "山雨卡",
-      "monthly_fee": "38元/月",
-      "monthly_price": 38,
-      "data": "10G全国通用 + 180G省内通用",
-      "voice": "300分钟",
-      "shipping": "只发山东",
-      "shipping_region": "山东",
-      "age": "18-28岁",
-      "contract": "6个月",
-      "first_charge": "首充100元",
-      "highlight": "300分钟通话，但年龄限制18-28岁",
-      "notes": [
-        "年龄限制较严，仅18-28岁。",
-        "190G里绝大部分是省内通用流量，出省只有10G通用。",
-        "合约期6个月。"
-      ],
-      "source": "telecom",
-      "source_index": 8,
-      "detail_status": "ok",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75384854&share_id=1136424",
-      "detail_url_status": "matched",
-      "crawl_status": "ok"
-    },
-    {
       "id": "dianxin-xiangquanka-39-140g",
       "operator": "中国电信",
       "name": "湘泉卡 39元 140G+100分钟",
@@ -1040,33 +980,6 @@
       "source_index": 12,
       "detail_status": "ok",
       "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75468429&share_id=1136424",
-      "detail_url_status": "matched",
-      "crawl_status": "ok"
-    },
-    {
-      "id": "dianxin-changchunka-42-205g",
-      "operator": "中国电信",
-      "name": "长春卡 42元 205G+500分钟",
-      "short_name": "长春卡",
-      "monthly_fee": "42元/月（第2-24个月优惠）",
-      "monthly_price": 42,
-      "data": "205G 全国通用",
-      "voice": "500分钟",
-      "shipping": "只发吉林长春",
-      "shipping_region": "长春",
-      "age": "18-65岁",
-      "contract": "24个月",
-      "first_charge": "首充100元",
-      "highlight": "500分钟通话，仅发长春",
-      "notes": [
-        "仅发吉林长春。",
-        "第2-24个月为优惠期。",
-        "合约期24个月。"
-      ],
-      "source": "telecom",
-      "source_index": 13,
-      "detail_status": "ok",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75468428&share_id=1136424",
       "detail_url_status": "matched",
       "crawl_status": "ok"
     },
@@ -2188,33 +2101,6 @@
       "crawl_status": "ok"
     },
     {
-      "id": "guangdian-auto-75490564",
-      "operator": "中国广电",
-      "name": "樱桃卡29元192G【发全国】",
-      "short_name": "樱桃卡",
-      "monthly_fee": "29元/月",
-      "monthly_price": 29,
-      "data": "192G通用",
-      "voice": "0分钟",
-      "shipping": "发全国",
-      "shipping_region": "全国",
-      "age": "18-65岁",
-      "contract": "无合约",
-      "first_charge": "激活过程中首充100元",
-      "highlight": "192G通用流量",
-      "notes": [
-        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
-      ],
-      "tags": [
-        "自动收录"
-      ],
-      "source": "guangdian",
-      "source_index": 46,
-      "detail_status": "ok",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75490564&share_id=1136424",
-      "crawl_status": "ok"
-    },
-    {
       "id": "guangdian-auto-75490565",
       "operator": "中国广电",
       "name": "狐狸卡29元150G+150分钟【发全国】",
@@ -2323,33 +2209,6 @@
       "crawl_status": "ok"
     },
     {
-      "id": "liantong-auto-75485691",
-      "operator": "中国联通",
-      "name": "联通犀利卡39元200G+200分钟+会员权益【发全国】",
-      "short_name": "犀利卡",
-      "monthly_fee": "39元/月",
-      "monthly_price": 39,
-      "data": "200G通用",
-      "voice": "200分钟",
-      "shipping": "发全国",
-      "shipping_region": "全国",
-      "age": "18-30岁",
-      "contract": "无合约",
-      "first_charge": "激活过程中充值200元",
-      "highlight": "200G通用流量，200分钟通话",
-      "notes": [
-        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
-      ],
-      "tags": [
-        "自动收录"
-      ],
-      "source": "liantong",
-      "source_index": 40,
-      "detail_status": "ok",
-      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75485691&share_id=1136424",
-      "crawl_status": "ok"
-    },
-    {
       "id": "telecom-auto-75486619",
       "operator": "中国电信",
       "name": "G1电信优品卡39元185G【只发江西】",
@@ -2429,6 +2288,60 @@
       "source_index": 41,
       "detail_status": "ok",
       "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75490562&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "telecom-auto-75434849",
+      "operator": "中国电信",
+      "name": "电信追梦卡39元110G+100分钟【只发江苏】",
+      "short_name": "追梦卡",
+      "monthly_fee": "39元/月",
+      "monthly_price": 39,
+      "data": "110G通用",
+      "voice": "100分钟",
+      "shipping": "只发江苏",
+      "shipping_region": "江苏",
+      "age": "18-59岁",
+      "contract": "12个月",
+      "first_charge": "激活当月快递处一次性首充200元",
+      "highlight": "110G通用流量，100分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "telecom",
+      "source_index": 16,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75434849&share_id=1136424",
+      "crawl_status": "ok"
+    },
+    {
+      "id": "liantong-auto-75493116",
+      "operator": "中国联通",
+      "name": "N联通清新卡29元430G+200分钟+会员权益【只发四川成都】",
+      "short_name": "清新卡",
+      "monthly_fee": "29元/月",
+      "monthly_price": 29,
+      "data": "430G通用",
+      "voice": "200分钟",
+      "shipping": "只发四川成都",
+      "shipping_region": "四川成都",
+      "age": "18-30岁",
+      "contract": "48个月",
+      "first_charge": "激活配送员处一次性首充200元（非四川户籍首充300）",
+      "highlight": "430G通用流量，200分钟通话",
+      "notes": [
+        "信息由每日抓取脚本自动整理，具体资费、合约和发货范围以原商品详情页为准。"
+      ],
+      "tags": [
+        "自动收录"
+      ],
+      "source": "liantong",
+      "source_index": 42,
+      "detail_status": "ok",
+      "detail_url": "https://ec.haomifi.com/#/pages/goods/details?goods_id=75493116&share_id=1136424",
       "crawl_status": "ok"
     }
   ]
